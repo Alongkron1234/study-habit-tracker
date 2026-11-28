@@ -120,3 +120,8 @@
 | วันที่ | การเปลี่ยนแปลง | เหตุผล | ผลกระทบ |
 |---|---|---|---|
 | 7 พ.ย. 2026 | เพิ่มงาน UI-01 (issue #6) ใน Sprint 1 และกำหนด frontend เป็น React + Vite | สเปก Sprint 1 ต้องมี journey UI → API → DB แผนเดิมไม่มีงาน UI | ไม่เพิ่ม requirement; เพิ่มงาน 1 รายการ ตัดการตกแต่ง UI ก่อนตัดเทสต์ตามข้อ §6; เหตุผลเลือก stack อยู่ใน `system-sds.md` §1.2 |
+| 27–28 พ.ย. 2026 | F-09, F-10, F-11 รวม UI (หน้าจอแก้ไข/ลบ/archive) ใน feature เดียวกัน พร้อม AC และ TEST ของ UI | สเปกต้องการ journey UI → API → DB ของงานแก้ไขข้อมูล ไม่ใช่แค่ API | เพิ่มงานต่อ feature แต่ไม่เพิ่ม feature; มี screenshot เป็นหลักฐานของ TEST-F09-10, TEST-F10-10, TEST-F11-10 |
+| 28 พ.ย. 2026 | เพิ่ม Issue #42 (แก้บั๊ก F-04: `target_minutes` เกินช่วง INTEGER ทำให้ตอบ 500) เป็นงานแยกใน Sprint 2 (PR #47) | เป็นบั๊กของ F-04 และ F-10 (แก้ไขเป้าหมาย) ต้องใช้กฎเพดานเดียวกัน จึงแก้ก่อน | ไม่เพิ่ม requirement; เพิ่มเพดาน 350400 และเทสต์ ใช้ร่วมกับ F-10 |
+| 28 พ.ย. 2026 | ข้อความใน UI ทั้งหมดเป็นภาษาอังกฤษ (contract F-09 v1.2, F-10 v1.2, F-11 v1.3 แก้ตาม) | ผล review PR #46 | ไม่กระทบ requirement |
+| 28 พ.ย. 2026 | F-12 มีรายการ endpoint 8 รายการ (login, me, templates, goals, entries, progress) ยังไม่รวม endpoint ใหม่ของ F-09/F-10/F-11 (contract F-12 S-2) | F-12 ไม่ควรรอ feature อื่นเสร็จ | NFR-09 วัดครบ endpoint หลักของ Sprint 1 แล้ว; การเพิ่ม endpoint ของ Sprint 2 รอตัดสินใจก่อน release หรือย้ายไป Sprint 3 |
+| 28 พ.ย. 2026 | ตั้งชื่อ tag ของ release Sprint 2 เป็น `v2.0-sprint2` (ต่อจาก `v1.0-sprint1`) | ใช้รูปแบบเดียวกับ Sprint 1 และกรอกใน DoD ของ contract ก่อน release | ใช้ติด tag หลัง release PR เข้า `main` |
