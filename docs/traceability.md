@@ -3,7 +3,7 @@
 **ผลิตภัณฑ์:** Study Habit Tracker | **อ้างอิง:** SRS v0.2 และ `features.md` v0.1 | **เวอร์ชัน:** 0.1 (ร่าง)
 
 อ่านตารางจากซ้ายไปขวา: ความต้องการ → feature ที่รับผิดชอบ → sprint ที่สร้าง → วิธีและ sprint ที่ตรวจสอบ
-สถานะ AC/Test ของ Sprint 1 จะกรอกเลขจริงและผลการรันใน Part E–F ส่วน Sprint 2–3 กรอกก่อน implement แต่ละ feature
+สถานะ AC/Test ของ Sprint 1 และ Sprint 2 กรอกเลขจริงและผลการรันแล้ว (Sprint 2: F-09 ถึง F-12 merge เข้า `sprint-2-staging` แล้ว รอ release เข้า `main`) ส่วน Sprint 3 กรอกก่อน implement แต่ละ feature
 
 ## 1. Functional Requirements
 
@@ -19,9 +19,9 @@
 | FR-08 บันทึกรายวัน | F-05 | 1 | API integration + E2E journey | 1 | ผ่าน — AC-F05-01 · TEST-F05-01 (@5370950) |
 | FR-09 ดูความคืบหน้า | F-06 | 1 | Unit (คำนวณ) + API | 1 | ผ่าน — AC-F06-01 · TEST-F06-01a–c (@5370950) |
 | FR-10 ดูประวัติ | F-06 | 1 | API integration | 1 | ผ่าน — AC-F06-02 · TEST-F06-02 (@5370950) |
-| FR-11 แก้ไข/archive แม่แบบ | F-09 | 2 | API integration + unit + UI (manual demo พร้อม screenshot) | 2 | implement แล้ว — AC-F09-01–07 · TEST-F09-01–09 ผ่าน (@cfa2c8a); AC-F09-08 · UI ผ่าน Vitest (@5c1f7e4), TEST-F09-10 demo พร้อม screenshot (`evidence/F-09-ui-*-43ea6e0.png`) รอ review |
-| FR-12 แก้ไขเป้าหมาย | F-10 | 2 | API integration + unit + UI (manual demo พร้อม screenshot) | 2 | implement แล้ว — AC-F10-01–08 · TEST-F10-01–09 ผ่าน (@41b5139); AC-F10-09 · UI ผ่าน Vitest (@471121f), TEST-F10-10 demo พร้อม screenshot (`evidence/F-10-ui-*-e50a248.png`) รอ review |
-| FR-13 แก้ไข/ลบ entry | F-11 | 2 | API integration + unit + UI (manual demo พร้อม screenshot) | 2 | implement แล้ว — AC-F11-01–08 · TEST-F11-01–09 ผ่าน (@7410808); AC-F11-09 · UI ผ่าน Vitest (@173a82a), TEST-F11-10 demo พร้อม screenshot (`evidence/F-11-ui-*-6786754.png`) รอ review |
+| FR-11 แก้ไข/archive แม่แบบ | F-09 | 2 | API integration + unit + UI (manual demo พร้อม screenshot) | 2 | implement แล้ว — AC-F09-01–07 · TEST-F09-01–09 ผ่าน (@cfa2c8a); AC-F09-08 · UI ผ่าน Vitest (@5c1f7e4), TEST-F09-10 demo พร้อม screenshot (`evidence/F-09-ui-*-43ea6e0.png`); review และ merge เข้า `sprint-2-staging` แล้ว (PR #49), รอ release |
+| FR-12 แก้ไขเป้าหมาย | F-10 | 2 | API integration + unit + UI (manual demo พร้อม screenshot) | 2 | implement แล้ว — AC-F10-01–08 · TEST-F10-01–09 ผ่าน (@41b5139); AC-F10-09 · UI ผ่าน Vitest (@471121f), TEST-F10-10 demo พร้อม screenshot (`evidence/F-10-ui-*-e50a248.png`); review และ merge เข้า `sprint-2-staging` แล้ว (PR #48), รอ release |
+| FR-13 แก้ไข/ลบ entry | F-11 | 2 | API integration + unit + UI (manual demo พร้อม screenshot) | 2 | implement แล้ว — AC-F11-01–08 · TEST-F11-01–09 ผ่าน (@7410808); AC-F11-09 · UI ผ่าน Vitest (@173a82a), TEST-F11-10 demo พร้อม screenshot (`evidence/F-11-ui-*-6786754.png`); review และ merge เข้า `sprint-2-staging` แล้ว (PR #46), รอ release |
 | FR-14 streak | F-13 | 3 | กำหนดก่อน implement | 3 | วางแผน |
 | FR-15 สรุปและกรอง | F-14 | 3 | กำหนดก่อน implement | 3 | วางแผน |
 | FR-16 ตารางเตือน | F-15 | 3 | กำหนดก่อน implement | 3 | วางแผน |
@@ -52,7 +52,7 @@
 | NFR-06 error ไม่เปิดเผยข้อมูลภายใน | F-02 | 1 | API test ตรวจรูปแบบ error | 1 | ผ่าน — AC-F02-04 · TEST-F02-04a–c (@c7c0508) |
 | NFR-07 ติดตั้งใน 15 นาที | F-08 | 1 | เพื่อนทำตาม README บนเครื่องสะอาด | 1 | ผ่านบางส่วน — AC-F08-01: clone ใหม่จาก staging → migrate → seed → start → login/logout → รันเทสต์ ผ่านบนเครื่องของ Alongkron1234 (7 พ.ย. 2026, @dcc34b6, ไม่ได้จับเวลา 15 นาที); รอ atiwit ลองซ้ำตามสเปก |
 | NFR-08 ไม่ commit secret | F-08 | 1 | สแกน repo + review | 1 | ผ่าน — AC-F08-02: สแกนทั้ง history ไม่พบ secret จริง มีเฉพาะ `.env.example` และ `backend/.env.test.example`, `.env*` อยู่ใน `.gitignore` (7 พ.ย. 2026, @dcc34b6) |
-| NFR-09 p95 < 500 ms | F-12 | 2 | สคริปต์จับเวลา (`npm run perf`) + unit/integration ของสคริปต์ | 2 | implement แล้ว — AC-F12-01–05 · TEST-F12-01a–07, 09 ผ่าน (@e57c9f0); AC-F12-06 · TEST-F12-08 รันด้วยมือ ผ่าน 8/8 endpoint, p95 สูงสุด 55.1 ms (login) กับ 1,095 entry (`evidence/F-12-perf-run.txt` @e57c9f0) ต้องรันซ้ำบน release candidate; รอ review |
+| NFR-09 p95 < 500 ms | F-12 | 2 | สคริปต์จับเวลา (`npm run perf`) + unit/integration ของสคริปต์ | 2 | implement แล้ว — AC-F12-01–05 · TEST-F12-01a–07, 09 ผ่าน (@e57c9f0); AC-F12-06 · TEST-F12-08 รันด้วยมือ ผ่าน 8/8 endpoint, p95 สูงสุด 55.1 ms (login) กับ 1,095 entry (`evidence/F-12-perf-run.txt` @e57c9f0); รันซ้ำบน `sprint-2-staging` @a462f7a (รวม F-09–F-12) ผ่าน 8/8, p95 สูงสุด 50.8 ms (login); review และ merge แล้ว (PR #50), รอ release |
 | NFR-10 รันใน container | F-16 | Lab 5 | Docker build/run | Lab 5 | วางแผน |
 
 ## 4. ตรวจความครอบคลุม (Coverage check)
@@ -68,6 +68,8 @@
 - BR-01, BR-02, BR-03 ถูกใช้ซ้ำใน F-11 (Sprint 2) จึงต้องมี regression test ว่ากฎยังบังคับหลังเพิ่มการแก้ไข entry
 - NFR-01 และ BR-08 ใช้กับ endpoint ใหม่ทุกตัวใน Sprint 2–3 ต้องเพิ่มการทดสอบทุกครั้งที่เพิ่ม endpoint
 - NFR-10 ไม่ใช่งานของ Deliverable 1 ประเมินใน Lab 5
+- **Sprint 2** ครอบคลุม FR-11 ถึง FR-13 และ NFR-09; endpoint ใหม่ของ F-09, F-10, F-11 อยู่ใน `PROTECTED_ENDPOINTS` (NFR-01, BR-08) และ regression ของ BR-01, BR-02, BR-03 ผ่านทั้ง suite (backend 357 tests, frontend 46 tests @a462f7a)
+- endpoint ใหม่ของ Sprint 2 ยังไม่อยู่ในรายการที่วัดโดย `npm run perf` (contract F-12 S-2) ต้องตัดสินใจว่าจะเพิ่มก่อน release หรือใน Sprint 3
 
 ## 5. การเปลี่ยนแปลงที่ตกลงกันแล้ว (Approved changes)
 
@@ -75,3 +77,6 @@
 |---|---|---|---|
 | 2 พ.ย. 2026 | SRS v0.1 → v0.2: เลข FR เปลี่ยนเป็น FR-01 ถึง FR-16, เพิ่ม BR-04/05 ใหม่ (นิยามเป้าหมาย), เพิ่ม NFR-05/06 | ปิดความกำกวมก่อนเริ่ม traceability | ตารางนี้อ้างเลขของ v0.2 ทั้งหมด |
 | 7 พ.ย. 2026 | เพิ่มงาน UI-01 (issue #6) ใน Sprint 1 | สเปก Sprint 1 ต้องมี journey UI → API → DB | ผ่าน — AC-UI-01 ถึง AC-UI-06 · TEST-UI-01 ถึง TEST-UI-06 (@0cc7e3e) ครอบคลุม login/logout/route guard/state feedback บนเบราว์เซอร์ |
+| 27 พ.ย. 2026 | F-11 นำ UI เข้ามาในขอบเขต (contract v1.1 S-14, AC-F11-09, TEST-F11-10) และ F-09/F-10 ทำ UI ในแนวเดียวกัน | สเปก Sprint 2 ต้องแสดงให้เห็นว่าการแก้ไขข้อมูลใช้งานได้จริงบนหน้าจอ ไม่ใช่แค่ API | เพิ่ม AC-F09-08, AC-F10-09, AC-F11-09 และ TEST-F09-10, TEST-F10-10, TEST-F11-10 (demo พร้อม screenshot) |
+| 28 พ.ย. 2026 | แก้บั๊ก #42: `POST /api/goals` จำกัด `target_minutes` ไม่เกิน 350400 (PR #47) | ค่าเกินช่วง INTEGER ทำให้ API ตอบ 500 แทนที่จะตอบ 400 พร้อมรายละเอียด field | เพิ่มกฎใน F-04 (BR-04) และ validation ใช้ร่วมกับ F-10; ผ่านทั้ง suite; ปิด Issue #42 ตอน release |
+| 28 พ.ย. 2026 | ข้อความ UI ทั้งหมดเป็นภาษาอังกฤษ; contract F-09 v1.2, F-10 v1.2, F-11 v1.3 แก้ชื่อปุ่มและข้อความให้ตรงกับ UI | ผล review PR #46: ทั้งแอปเป็นภาษาอังกฤษ | ไม่เปลี่ยน requirement หรือ AC ที่เป็นพฤติกรรม |

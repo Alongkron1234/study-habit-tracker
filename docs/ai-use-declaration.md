@@ -1,14 +1,14 @@
 # คำประกาศการใช้ AI
 
 ตามสเปก CPE 334 หัวข้อ 8.4 ระบุเครื่องมือและงานที่ AI ช่วย ไม่แนบ transcript
-อัปเดตล่าสุด: 2026-11-07 (Deliverable 1)
+อัปเดตล่าสุด: 2026-11-28 (Deliverable 2: ส่วนของ Alongkorn; ส่วนของ atiwit ยังเป็นของ Sprint 1)
 
 ## วิธีที่ทีมใช้ AI
 
 - ให้ AI ทำงานบน **Issue ที่มีขอบเขตชัดเจน** โดยส่ง contract (Feature SDS, AC, STS, DoD) หรือเอกสารที่เกี่ยวข้องให้ก่อน
 - ลำดับเดียวกับงานที่ไม่ใช้ AI: contract commit แยกก่อน → เทสต์ที่ fail (บันทึกหลักฐาน red) → โค้ดจนผ่าน (บันทึกหลักฐาน green)
 - ตรวจ output เอง ทั้งการอ่านโค้ดและเอกสาร รันเทสต์ และลองใช้งานหน้าเว็บ ก่อน commit หรือ push
-- ทุก PR เข้า `sprint-1-staging` ให้เพื่อนอีกคน review และ approve ก่อน merge
+- ทุก PR เข้า `sprint-1-staging` และ `sprint-2-staging` ให้เพื่อนอีกคน review และ approve ก่อน merge
 - ยึดผลรันเทสต์ที่ผูกกับ commit และ review ใน PR เป็นหลักฐาน ไม่ใช้คำยืนยันของ AI อย่างเดียว
 
 ## Alongkorn Kaewprom 67070501050, GitHub: Alongkron1234
@@ -22,6 +22,12 @@
 | Claude Code | Issue #3 / PR #9: contract, เทสต์, โค้ด และหลักฐานของ F-03 (แม่แบบ) และ F-04 (เป้าหมาย) | รันเทสต์เอง (red: 90 fail, 46 pass → green: 136/136 ผ่าน); ตัดสินใจกฎใน contract (S-1 ถึง S-11) ร่วมกับ AI; atiwit review |
 | Claude Code | Part C (System-Level SDS), อัปเดตสถานะใน README/SDS/traceability/plan, ร่างตาราง contributions และไฟล์นี้ | อ่านเทียบกับโค้ดจริง; ลองทำตาม README บนเครื่องสะอาดและพบว่าคำสั่ง DROP DATABASE ใช้ไม่ได้ จึงแก้; เลือก stack (React + Vite) เองพร้อมเหตุผลใน §1.2 ของ SDS |
 | Claude Code | ช่วย review PR ของเพื่อน (#5, #10, #11): อ่านโค้ด รันเทสต์ ชี้ประเด็น ร่างคอมเมนต์ และทดสอบ UI กับ backend จริง | รันเทสต์และกดทดสอบเอง ตัดสินใจเองว่าจะ approve หรือขอแก้ และพิมพ์คอมเมนต์บน GitHub เอง |
+| Claude Code | Sprint 2 / Issue #40 / PR #46: contract, เทสต์ (RED), โค้ด API + UI และหลักฐานของ F-11 (แก้ไข/ลบ entry) | รันเทสต์เอง (red: 38 fail → green: backend 217 ผ่าน, frontend 26 ผ่าน) และกดทดสอบบนเบราว์เซอร์จริงพร้อม screenshot; แก้ตาม review ของ atiwit (ใช้ `todayBangkok()` จุดเดียว, ข้อความ UI เป็นภาษาอังกฤษ) และตัดสินใจเองว่าข้อไหนของ review ถูกหรือไม่ต้องแก้ |
+| Claude Code | Sprint 2 / Issue #42 / PR #47: แก้บั๊ก `POST /api/goals` ตอบ 500 เมื่อ `target_minutes` เกินช่วง INTEGER (เพิ่มเพดาน 350400 พร้อมเทสต์ RED/GREEN) | รันเทสต์เอง ตรวจเลขเพดาน (960 นาที × 365 วัน) กับกฎใน contract และข้อความ error ที่ผู้ใช้เห็น |
+| Claude Code | Sprint 2 / Issue #43 / PR #48: contract, เทสต์, โค้ด API + UI และหลักฐานของ F-10 (แก้ไขเป้าหมาย: `target_minutes`, `end_date`) | รันเทสต์เอง (red: 55 fail → green: backend 280 ผ่าน, frontend 36 ผ่าน); ตัดสินใจกฎใน contract ร่วมกับ AI (เช่น UPDATE คำสั่งเดียวกันเป้าหมายที่สิ้นสุดแล้ว, ลำดับตรวจ error); กดทดสอบบนเบราว์เซอร์จริงพร้อม screenshot |
+| Claude Code | Sprint 2 / Issue #44 / PR #49: contract, เทสต์, โค้ด API + UI และหลักฐานของ F-09 (แก้ไข/archive แม่แบบ) | รันเทสต์เอง (red: 62 fail → green: backend 342 ผ่าน, frontend 46 ผ่าน); ทดสอบบนเบราว์เซอร์จริงว่าหลัง archive แม่แบบ เป้าหมายเดิมของ Participant ยังเปิดและบันทึก entry ได้ |
+| Claude Code | Sprint 2 / PR #50 (ของ atiwit): ดึง branch มารันเทสต์และ `npm run perf` บน macOS, ตรวจ exit code, การล้างข้อมูล และการไม่ใช้ `DATABASE_URL`, ร่างคอมเมนต์ review | รันเองทั้งหมดและยึดผลที่รันได้จริง; พิมพ์คอมเมนต์และกด Approve บน GitHub เอง |
+| Claude Code | ปิด Sprint 2: อัปเดต contributions, AI declaration, traceability, plan §7, DoD ของ contract และรัน `npm run perf` บน release candidate เพื่อบันทึกหลักฐาน | ตรวจตัวเลข PR, SHA และผลรันกับ GitHub และผลรันจริงก่อน commit |
 
 ## Atiwit Thongngoen 67070501048, GitHub: atiwit
 
