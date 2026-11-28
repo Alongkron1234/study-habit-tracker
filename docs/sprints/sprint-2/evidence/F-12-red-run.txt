@@ -1,0 +1,140 @@
+# RED run — F-12 performance baseline (tests written before implementation)
+base: 1afc63b (merge of sprint-2-staging @ bc98ecb into feature/f12-performance-baseline; contract v1.1 @ 64a8276); test files uncommitted at run time, committed next
+date: 2026-11-28T15:56:25Z
+scripts/perf-lib.js and scripts/perf-baseline.js do not exist yet
+
+## 1) full suite
+command: cd backend && npm test
+
+Test Suites: 2 failed, 12 passed, 14 total
+Tests:       4 failed, 342 passed, 346 total
+(the 12 passing suites are the existing F-01–F-11 regression; the 2 failing suites are the new F-12 files)
+
+## 2) F-12 files only (failure reasons)
+command: cd backend && npx jest --forceExit --runInBand tests/perf-baseline.test.js tests/perf-lib.test.js
+
+(node:11464) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+FAIL tests/perf-baseline.test.js
+  F-12 perf-baseline script (child process)
+    × TEST-F12-05: วัดครบ E1–E8 ผ่าน, ข้อมูล 1,095 entry, ไม่เหลือข้อมูล perf_ (100 ms)
+    × TEST-F12-06: เกณฑ์ 0.001 ms → exit 1, มี FAIL, ยังล้างข้อมูลครบ (45 ms)
+    × TEST-F12-07: ไม่มี PERF_/TEST_DATABASE_URL → exit 2 และไม่ใช้ DATABASE_URL (40 ms)
+    TEST-F12-09: ไม่แตะข้อมูลที่ไม่ใช่ perf_
+      × perfx1 และ session ของผู้ใช้อื่นยังอยู่หลังรัน (78 ms)
+
+  ● F-12 perf-baseline script (child process) › TEST-F12-05: วัดครบ E1–E8 ผ่าน, ข้อมูล 1,095 entry, ไม่เหลือข้อมูล perf_
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  2
+    + Received  + 20
+
+      Object {
+    -   "code": 0,
+    -   "stderr": "",
+    +   "code": 1,
+    +   "stderr": "node:internal/modules/cjs/loader:1450
+    +   throw err;
+    +   ^
+    + 
+    + Error: Cannot find module '<repo>\\backend\\scripts\\perf-baseline.js'
+    +     at Module._resolveFilename (node:internal/modules/cjs/loader:1447:15)
+    +     at defaultResolveImpl (node:internal/modules/cjs/loader:1058:19)
+    +     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1063:22)
+    +     at Module._load (node:internal/modules/cjs/loader:1233:25)
+    +     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    +     at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+    +     at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    +     at node:internal/main/run_main_module:33:47 {
+    +   code: 'MODULE_NOT_FOUND',
+    +   requireStack: []
+    + }
+    + 
+    + Node.js v25.5.0
+    + ",
+      }
+
+      66 |     });
+      67 |
+    > 68 |     expect({ code, stderr }).toEqual({ code: 0, stderr: '' });
+         |                              ^
+      69 |     expect(stdout).toMatch(/\bentries=1095\b/);
+      70 |     expect(stdout).toMatch(/\bmax_per_goal=365\b/);
+      71 |     for (let i = 1; i <= 8; i += 1) {
+
+      at Object.toEqual (tests/perf-baseline.test.js:68:30)
+
+  ● F-12 perf-baseline script (child process) › TEST-F12-06: เกณฑ์ 0.001 ms → exit 1, มี FAIL, ยังล้างข้อมูลครบ
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /^E\d\s.*\bFAIL$/m
+    Received string:  ""
+
+      87 |
+      88 |     expect(code).toBe(1);
+    > 89 |     expect(stdout).toMatch(/^E\d\s.*\bFAIL$/m);
+         |                    ^
+      90 |     expect(stdout).toMatch(/^RESULT: FAIL\b/m);
+      91 |
+      92 |     expect(await perfLeftovers()).toEqual({ users: 0, sessions: 0 });
+
+      at Object.toMatch (tests/perf-baseline.test.js:89:20)
+
+  ● F-12 perf-baseline script (child process) › TEST-F12-07: ไม่มี PERF_/TEST_DATABASE_URL → exit 2 และไม่ใช้ DATABASE_URL
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+      106 |     );
+      107 |
+    > 108 |     expect(code).toBe(2);
+          |                  ^
+      109 |     expect(stderr).toMatch(/PERF_DATABASE_URL/);
+      110 |     expect(stderr).toMatch(/TEST_DATABASE_URL/);
+      111 |     expect(stderr).toMatch(/DATABASE_URL is never used/);
+
+      at Object.toBe (tests/perf-baseline.test.js:108:18)
+
+  ● F-12 perf-baseline script (child process) › TEST-F12-09: ไม่แตะข้อมูลที่ไม่ใช่ perf_ › perfx1 และ session ของผู้ใช้อื่นยังอยู่หลังรัน
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      134 |         PERF_REQUESTS: '5', PERF_WARMUP: '1', PERF_P95_MS: '10000',
+      135 |       });
+    > 136 |       expect(code).toBe(0);
+          |                    ^
+      137 |
+      138 |       const users = await pool.query(
+      139 |         "SELECT username FROM users WHERE username IN ('perfx1', 'f12_keep_user') ORDER BY username"
+
+      at Object.toBe (tests/perf-baseline.test.js:136:20)
+
+FAIL tests/perf-lib.test.js
+  ● Test suite failed to run
+
+    Cannot find module '../scripts/perf-lib' from 'tests/perf-lib.test.js'
+
+      10 |  * ไม่ใช้ฐานข้อมูล
+      11 |  */
+    > 12 | const { percentile, summarize, evaluate, measure, resolveDatabaseUrl } = require('../scripts/perf-lib');
+         |                                                                          ^
+      13 |
+      14 | const range = (n) => Array.from({ length: n }, (_, i) => i + 1);
+      15 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (tests/perf-lib.test.js:12:74)
+
+Test Suites: 2 failed, 2 total
+Tests:       4 failed, 4 total
+Snapshots:   0 total
+Time:        1.329 s
+Ran all test suites matching /tests\\perf-baseline.test.js|tests\\perf-lib.test.js/i.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

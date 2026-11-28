@@ -1,0 +1,22 @@
+# TEST-F12-08 (AC-F12-06) — full performance run, manual
+commit measured: e57c9f0 on feature/f12-performance-baseline (merge base with sprint-2-staging @ bc98ecb)
+command: cd backend && npm run perf   (defaults: 200 requests/endpoint, 20 warm-up, threshold p95 < 500 ms)
+database: local PostgreSQL 16.3 test database (TEST_DATABASE_URL from backend/.env.test)
+exit code: 0
+note: stderr contained only Node's DEP0169 url.parse() deprecation warning from a dependency
+note: NFR-09 is measured on the development machine (contract S-12); Cloud Run is out of scope.
+      Re-run on the Sprint 2 release candidate commit on main and append the result below.
+
+F-12 performance baseline (NFR-09)
+environment: time=2026-11-28T15:59:32.817Z node=v25.5.0 os=win32-10.0.22631-x64 cpus=16 cpu="Intel(R) Core(TM) i7-10700KF CPU @ 3.80GHz" postgres=16.3 commit=e57c9f0
+data: users=4 goals=3 entries=1095 max_per_goal=365
+config: requests=200 warmup=20 threshold_p95_ms=500 mode=sequential
+E1  POST /api/auth/login            N=200  p50=52.1ms  p95=55.1ms  max=58.8ms  PASS
+E2  GET /api/auth/me                N=200  p50=1.3ms  p95=2.8ms  max=4.0ms  PASS
+E3  GET /api/templates              N=200  p50=1.6ms  p95=3.3ms  max=3.7ms  PASS
+E4  GET /api/goals                  N=200  p50=1.7ms  p95=3.5ms  max=5.9ms  PASS
+E5  GET /api/goals/:id              N=200  p50=1.6ms  p95=3.0ms  max=8.0ms  PASS
+E6  GET /api/goals/:id/entries      N=200  p50=1.9ms  p95=3.3ms  max=5.0ms  PASS
+E7  GET /api/goals/:id/progress     N=200  p50=1.9ms  p95=3.2ms  max=6.0ms  PASS
+E8  POST /api/goals/:id/entries     N=200  p50=2.6ms  p95=4.7ms  max=9.9ms  PASS
+RESULT: PASS (8/8 endpoints p95 < 500 ms)
