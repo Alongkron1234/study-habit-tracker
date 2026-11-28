@@ -173,8 +173,8 @@ F-04 (`routes/goals.js`, `validateGoal`, สถานะที่คำนวณ
 - [x] **ทั้ง test suite** ยังผ่าน (regression ของ F-01 ถึง F-07 และ feature อื่นใน Sprint 2 โดยเฉพาะ BR-03, BR-04, BR-05, BR-06, BR-08) และ endpoint ใหม่อยู่ใน `PROTECTED_ENDPOINTS`
 - [x] response ไม่มี `user_id` หรือ secret; error ไม่มี SQL/stack (TEST-F10-01, 04b)
 - [x] `docs/traceability.md` อัปเดตแถว FR-12 ด้วย AC/TEST, ผลรัน และ commit SHA
-- [ ] PR เข้า `sprint-2-staging` ผ่าน review จากเพื่อน — PR #<เลข>
-- [ ] merge เข้า `main` อยู่ใน release Sprint 2 (tag `<tag>`) และปิด Issue #<เลข> แล้ว
+- [x] PR เข้า `sprint-2-staging` ผ่าน review จากเพื่อน — PR #48 (atiwit Approved, merge 2026-11-28)
+- [ ] merge เข้า `main` อยู่ใน release Sprint 2 (tag `v2.0-sprint2`) และปิด Issue #43 แล้ว — รอ release PR
 
 ---
 

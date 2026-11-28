@@ -20,3 +20,27 @@ E6  GET /api/goals/:id/entries      N=200  p50=1.9ms  p95=3.3ms  max=5.0ms  PASS
 E7  GET /api/goals/:id/progress     N=200  p50=1.9ms  p95=3.2ms  max=6.0ms  PASS
 E8  POST /api/goals/:id/entries     N=200  p50=2.6ms  p95=4.7ms  max=9.9ms  PASS
 RESULT: PASS (8/8 endpoints p95 < 500 ms)
+
+
+# TEST-F12-08 (AC-F12-06) — re-run on the Sprint 2 release candidate
+commit measured: a462f7a = sprint-2-staging after merging F-09, F-10, F-11 and F-12 (PR #46, #47, #48, #49, #50)
+command: cd backend && npm run perf   (defaults: 200 requests/endpoint, 20 warm-up, threshold p95 < 500 ms)
+database: local PostgreSQL 16.15 test database (TEST_DATABASE_URL); macOS machine, different from the e57c9f0 run above
+exit code: 0 (RESULT: PASS)
+regression on the same commit: backend 14 suites / 357 tests passed, frontend 7 files / 46 tests passed
+after the run: 0 users named perf_%, 0 rows left in the session table
+note: this run lists the 8 endpoints of contract v1.2 (S-2); the endpoints added by F-09/F-10/F-11 are not in the list yet.
+
+F-12 performance baseline (NFR-09)
+environment: time=2026-11-28T16:42:12.629Z node=v24.18.1 os=darwin-25.5.0-arm64 cpus=10 cpu="Apple M5" postgres=16.15 (Homebrew) commit=a462f7a
+data: users=4 goals=3 entries=1095 max_per_goal=365
+config: requests=200 warmup=20 threshold_p95_ms=500 mode=sequential
+E1  POST /api/auth/login            N=200  p50=43.8ms  p95=50.8ms  max=51.1ms  PASS
+E2  GET /api/auth/me                N=200  p50=1.7ms  p95=1.9ms  max=3.1ms  PASS
+E3  GET /api/templates              N=200  p50=1.9ms  p95=2.3ms  max=3.9ms  PASS
+E4  GET /api/goals                  N=200  p50=2.1ms  p95=3.0ms  max=5.3ms  PASS
+E5  GET /api/goals/:id              N=200  p50=2.5ms  p95=3.2ms  max=3.6ms  PASS
+E6  GET /api/goals/:id/entries      N=200  p50=2.6ms  p95=3.7ms  max=5.5ms  PASS
+E7  GET /api/goals/:id/progress     N=200  p50=2.0ms  p95=2.3ms  max=3.2ms  PASS
+E8  POST /api/goals/:id/entries     N=200  p50=2.0ms  p95=3.5ms  max=15.6ms  PASS
+RESULT: PASS (8/8 endpoints p95 < 500 ms)

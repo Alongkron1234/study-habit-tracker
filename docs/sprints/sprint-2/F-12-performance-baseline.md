@@ -141,13 +141,13 @@ F-06 (progress และ entries), F-05 (บันทึก entry), F-04 (เป
 - [x] contract นี้ commit ก่อนโค้ดและเทสต์ (commit แยก) — `8eeb1db` (v1.0), `a5f8d8f` (v1.1), `64a8276` (ยอมรับ)
 - [x] เทสต์ทุกข้อใน §4 (ยกเว้น TEST-F12-08) เขียนก่อนโค้ด และบันทึกผลรันที่ **fail** พร้อม commit — `c6c6f66`, ผลรัน `evidence/F-12-red-run.txt` (4 failed + suite perf-lib โหลดไม่ได้)
 - [x] โค้ดครบตาม §2 และ `npm test` ผ่านทุกเทสต์ — `e57c9f0`, ผลรัน `evidence/F-12-green-run.txt` (357 passed, 0 failed, 0 skipped)
-- [ ] TEST-F12-08 รันบน release candidate แล้ว ผ่านทุก endpoint — ผลรัน `evidence/F-12-perf-run.txt` (มีสภาพแวดล้อม จำนวนข้อมูล และ commit ที่วัด) · รันบน feature branch `e57c9f0` แล้ว ผ่าน 8/8 (p95 สูงสุด 55.1 ms); **ยังต้องรันซ้ำบน release candidate บน `main`**
+- [x] TEST-F12-08 รันบน release candidate แล้ว ผ่านทุก endpoint — ผลรัน `evidence/F-12-perf-run.txt` (มีสภาพแวดล้อม จำนวนข้อมูล และ commit ที่วัด) · รันบน feature branch `e57c9f0` ผ่าน 8/8 (p95 สูงสุด 55.1 ms) และรันซ้ำบนปลาย `sprint-2-staging` `a462f7a` (รวม F-09/F-10/F-11/F-12) ผ่าน 8/8 (p95 สูงสุด 50.8 ms); ถ้าโค้ดใน release PR ต่างจาก `a462f7a` มากกว่าเอกสาร ให้รันซ้ำก่อน merge
 - [x] **ทั้ง test suite** ยังผ่าน (regression ของ F-01 ถึง F-07 และ F-09/F-10/F-11 หลัง merge `sprint-2-staging` @ `bc98ecb`) — 14 suites, 357 tests
 - [x] README มีหัวข้อวิธีรัน `npm run perf` และข้อควรระวัง (ฐานข้อมูลทดสอบ, ปิดงานหนักอื่น)
 - [x] ไม่มีข้อมูลหรือรหัสผ่านจริงใน script/รายงาน (รหัสผ่านที่ใช้เป็นค่าสังเคราะห์)
 - [x] `docs/traceability.md` อัปเดตแถว NFR-09 ด้วย AC/TEST, ผลรัน และ commit SHA (สถานะเปลี่ยนจาก "วางแผน")
-- [ ] PR เข้า `sprint-2-staging` ผ่าน review จากเพื่อน — PR #<เลข>
-- [ ] merge เข้า `main` อยู่ใน release Sprint 2 (tag `<tag>`) และปิด Issue #45 แล้ว
+- [x] PR เข้า `sprint-2-staging` ผ่าน review จากเพื่อน — PR #50 (Alongkron1234 Approved, merge 2026-11-28)
+- [ ] merge เข้า `main` อยู่ใน release Sprint 2 (tag `v2.0-sprint2`) และปิด Issue #45 แล้ว — รอ release PR
 
 ---
 
