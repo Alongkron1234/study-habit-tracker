@@ -1,0 +1,57 @@
+# GREEN run — F-12 performance baseline
+commit: e57c9f0 (feat(F-12): add performance baseline script)
+date: 2026-11-28T15:59:09Z
+command: cd backend && npm test
+environment: Node v25.5.0, PostgreSQL 16.3 (local test database), Windows 11 x64
+
+Test Suites: 14 passed, 14 total
+Tests:       357 passed, 0 failed, 0 skipped, 357 total
+(RED at 1afc63b: 4 failed / 342 passed of 346 + perf-lib suite failed to load; +11 perf-lib tests now run)
+
+## Suites
+PASS tests/perf-baseline.test.js (7.53 s)
+PASS tests/goal-edit.test.js
+PASS tests/persistence.test.js
+PASS tests/goals.test.js
+PASS tests/template-edit.test.js
+PASS tests/entries.test.js
+PASS tests/auth.test.js
+PASS tests/entry-edit.test.js
+PASS tests/rbac.test.js
+PASS tests/templates.test.js
+PASS tests/create-user.test.js
+PASS tests/ready.test.js
+PASS tests/perf-lib.test.js
+PASS tests/validate.test.js
+
+## F-12 tests
+PASS tests/perf-baseline.test.js (7.53 s)
+  F-12 perf-baseline script (child process)
+    √ TEST-F12-05: วัดครบ E1–E8 ผ่าน, ข้อมูล 1,095 entry, ไม่เหลือข้อมูล perf_ (2451 ms)
+    √ TEST-F12-06: เกณฑ์ 0.001 ms → exit 1, มี FAIL, ยังล้างข้อมูลครบ (2331 ms)
+    √ TEST-F12-07: ไม่มี PERF_/TEST_DATABASE_URL → exit 2 และไม่ใช้ DATABASE_URL (180 ms)
+    TEST-F12-09: ไม่แตะข้อมูลที่ไม่ใช่ perf_
+      √ perfx1 และ session ของผู้ใช้อื่นยังอยู่หลังรัน (1235 ms)
+PASS tests/perf-lib.test.js
+  percentile (nearest-rank, S-6)
+    √ TEST-F12-01a: p95 ของ 1..100 = 95, p95 ของ 1..200 = 190, p50 ของ [1,2,3,4] = 2
+    √ TEST-F12-01b: ค่าขอบ N=1, p=100 (ค่าสูงสุด), p=0 (ค่าต่ำสุด) (1 ms)
+    √ TEST-F12-01c: อินพุตไม่เรียงให้ผลถูก และไม่แก้ array เดิม
+    √ TEST-F12-01d: array ว่าง หรือ p นอก 0–100 / NaN → RangeError (9 ms)
+  summarize และ measure
+    √ TEST-F12-02a: summarize คืน count, p50, p95, max
+    √ TEST-F12-02b: measure เรียก fn warmup + requests ครั้ง และคืนเวลาเฉพาะ requests ครั้งหลัง
+    √ TEST-F12-02c: fn โยนข้อผิดพลาดครั้งที่ 4 → measure ปฏิเสธด้วยข้อผิดพลาดนั้น (1 ms)
+  evaluate (S-7: p95 < เกณฑ์ ถือว่าผ่าน, เทียบค่าดิบ)
+    √ TEST-F12-03a: ทุก endpoint ต่ำกว่าเกณฑ์ → pass
+    √ TEST-F12-03c: 499.96 ผ่าน (ไม่ปัดเป็น 500.0 ก่อนเทียบ)
+    √ TEST-F12-03b: เท่ากับเกณฑ์พอดีไม่ผ่าน และ failures มีเฉพาะ endpoint นั้น (1 ms)
+  resolveDatabaseUrl (S-10)
+    √ TEST-F12-04: ใช้ PERF_ ก่อน แล้ว TEST_; มีแค่ DATABASE_URL → ปฏิเสธ
+
+## Test change after RED (recorded, not hidden)
+TEST-F12-05 first asserted stderr === ''. On Node 25 a dependency prints
+"[DEP0169] DeprecationWarning: url.parse()" to stderr, which is not a script error.
+The assertion now requires exit 0 and no "[perf]" error line on stderr. All other
+assertions (E1-E8 PASS, entries=1095, max_per_goal=365, no perf_ users/sessions left,
+table counts unchanged) are as written in the RED commit c6c6f66.

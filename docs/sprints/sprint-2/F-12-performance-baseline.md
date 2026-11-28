@@ -2,7 +2,7 @@
 
 **Sprint:** 2 | **Issue:** #45 | **Branch:** `feature/f12-performance-baseline`
 **อ้างอิง SRS:** NFR-09, BR-04, BR-01
-**เวอร์ชัน:** 1.1 | **วันที่แก้ล่าสุด:** 2026-11-28
+**เวอร์ชัน:** 1.2 | **วันที่แก้ล่าสุด:** 2026-11-28
 **ผู้ทำ:** atiwit | **ผู้ review:** Alongkron1234
 
 ---
@@ -75,7 +75,7 @@ F-06 (progress และ entries), F-05 (บันทึก entry), F-04 (เป
 | `percentile(values, p)` | nearest-rank ตาม S-6; ไม่แก้ array ต้นฉบับ; array ว่างหรือ `p` นอก 0–100 → โยน `RangeError` |
 | `summarize(samples)` | คืน `{ count, p50, p95, max }` |
 | `evaluate(results, thresholdMs)` | รับรายการ `{ id, p95 }` (ค่าดิบ ไม่ปัด) คืน `{ pass, failures }` โดย p95 < เกณฑ์ ถือว่าผ่าน (S-7) |
-| `measure(fn, { requests, warmup })` | เรียก `fn` ทั้งหมด `warmup + requests` ครั้ง คืนเวลา (ms) ของ `requests` ครั้งหลัง; ถ้า `fn` โยนข้อผิดพลาดให้ปฏิเสธทันที (S-9) |
+| `measure(fn, { requests, warmup, before? })` | เรียก `fn` ทั้งหมด `warmup + requests` ครั้ง คืนเวลา (ms) ของ `requests` ครั้งหลัง; `before` (ถ้ามี) ถูกเรียกก่อน `fn` ทุกครั้ง **นอกช่วงจับเวลา** (ใช้กับ E8 ตาม S-8); ถ้า `fn` หรือ `before` โยนข้อผิดพลาดให้ปฏิเสธทันที (S-9) |
 | `resolveDatabaseUrl(env)` | คืน `PERF_DATABASE_URL` หรือ `TEST_DATABASE_URL`; ถ้าไม่มีทั้งสอง โยนข้อผิดพลาดที่ปฏิเสธชัดเจนและไม่อ่าน `DATABASE_URL` (S-10) |
 
 ### ผลต่อโครงสร้างโค้ด
@@ -138,16 +138,16 @@ F-06 (progress และ entries), F-05 (บันทึก entry), F-04 (เป
 
 ## 5. Definition of Done และหลักฐาน
 
-- [ ] contract นี้ commit ก่อนโค้ดและเทสต์ (commit แยก) — `<sha>`
-- [ ] เทสต์ทุกข้อใน §4 (ยกเว้น TEST-F12-08) เขียนก่อนโค้ด และบันทึกผลรันที่ **fail** พร้อม commit — `<sha>`, ผลรัน `evidence/F-12-red-run.txt`
-- [ ] โค้ดครบตาม §2 และ `npm test` ผ่านทุกเทสต์ — `<sha>`, ผลรัน `evidence/F-12-green-run.txt` (ระบุจำนวน passed/failed/skipped)
-- [ ] TEST-F12-08 รันบน release candidate แล้ว ผ่านทุก endpoint — ผลรัน `evidence/F-12-perf-run.txt` (มีสภาพแวดล้อม จำนวนข้อมูล และ commit ที่วัด)
-- [ ] **ทั้ง test suite** ยังผ่าน (regression ของ F-01 ถึง F-07 และ feature อื่นใน Sprint 2)
-- [ ] README มีหัวข้อวิธีรัน `npm run perf` และข้อควรระวัง (ฐานข้อมูลทดสอบ, ปิดงานหนักอื่น)
-- [ ] ไม่มีข้อมูลหรือรหัสผ่านจริงใน script/รายงาน (รหัสผ่านที่ใช้เป็นค่าสังเคราะห์)
-- [ ] `docs/traceability.md` อัปเดตแถว NFR-09 ด้วย AC/TEST, ผลรัน และ commit SHA (สถานะเปลี่ยนจาก "วางแผน")
+- [x] contract นี้ commit ก่อนโค้ดและเทสต์ (commit แยก) — `8eeb1db` (v1.0), `a5f8d8f` (v1.1), `64a8276` (ยอมรับ)
+- [x] เทสต์ทุกข้อใน §4 (ยกเว้น TEST-F12-08) เขียนก่อนโค้ด และบันทึกผลรันที่ **fail** พร้อม commit — `c6c6f66`, ผลรัน `evidence/F-12-red-run.txt` (4 failed + suite perf-lib โหลดไม่ได้)
+- [x] โค้ดครบตาม §2 และ `npm test` ผ่านทุกเทสต์ — `e57c9f0`, ผลรัน `evidence/F-12-green-run.txt` (357 passed, 0 failed, 0 skipped)
+- [ ] TEST-F12-08 รันบน release candidate แล้ว ผ่านทุก endpoint — ผลรัน `evidence/F-12-perf-run.txt` (มีสภาพแวดล้อม จำนวนข้อมูล และ commit ที่วัด) · รันบน feature branch `e57c9f0` แล้ว ผ่าน 8/8 (p95 สูงสุด 55.1 ms); **ยังต้องรันซ้ำบน release candidate บน `main`**
+- [x] **ทั้ง test suite** ยังผ่าน (regression ของ F-01 ถึง F-07 และ F-09/F-10/F-11 หลัง merge `sprint-2-staging` @ `bc98ecb`) — 14 suites, 357 tests
+- [x] README มีหัวข้อวิธีรัน `npm run perf` และข้อควรระวัง (ฐานข้อมูลทดสอบ, ปิดงานหนักอื่น)
+- [x] ไม่มีข้อมูลหรือรหัสผ่านจริงใน script/รายงาน (รหัสผ่านที่ใช้เป็นค่าสังเคราะห์)
+- [x] `docs/traceability.md` อัปเดตแถว NFR-09 ด้วย AC/TEST, ผลรัน และ commit SHA (สถานะเปลี่ยนจาก "วางแผน")
 - [ ] PR เข้า `sprint-2-staging` ผ่าน review จากเพื่อน — PR #<เลข>
-- [ ] merge เข้า `main` อยู่ใน release Sprint 2 (tag `<tag>`) และปิด Issue #<เลข> แล้ว
+- [ ] merge เข้า `main` อยู่ใน release Sprint 2 (tag `<tag>`) และปิด Issue #45 แล้ว
 
 ---
 
@@ -157,3 +157,4 @@ F-06 (progress และ entries), F-05 (บันทึก entry), F-04 (เป
 |---|---|---|---|
 | 2026-11-28 | 1.0 | สร้างร่าง | ก่อนเริ่ม implement |
 | 2026-11-28 | 1.1 | S-10 กำหนดการโหลด env file, LIKE `'perf\_%'` และล้าง `session` ของ `perf_` เท่านั้น; S-6/S-7 เทียบ p95 ดิบ + TEST-F12-03c; §4 timeout 120000 ms และ `PERF_P95_MS=10000` ใน CI; เพิ่ม TEST-F12-09 | review: jest timeout เริ่มต้น 5 วินาทีไม่พอ, `_` ใน LIKE จับ username อื่น, session ค้าง, TEST-F12-05 ขัดกับ S-12, `test-env.js` โหลด `.env.test` สองไฟล์ |
+| 2026-11-28 | 1.2 | `measure` รับ `before` (optional) ที่เรียกนอกช่วงจับเวลา; TEST-F12-05 ตรวจ stderr ว่าไม่มีข้อความ `[perf]` แทนการบังคับให้ว่าง; บันทึก SHA ใน DoD | ระหว่าง implement: S-8 ต้องลบ entry วันนี้ก่อน E8 นอกช่วงจับเวลา แต่ลายเซ็นเดิมของ `measure` ไม่มีที่ให้ทำ; บน Node 25 dependency พิมพ์ DEP0169 ลง stderr ซึ่งไม่ใช่ข้อผิดพลาดของสคริปต์ (บันทึกใน `evidence/F-12-green-run.txt`) |

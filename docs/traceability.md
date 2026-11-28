@@ -52,7 +52,7 @@
 | NFR-06 error ไม่เปิดเผยข้อมูลภายใน | F-02 | 1 | API test ตรวจรูปแบบ error | 1 | ผ่าน — AC-F02-04 · TEST-F02-04a–c (@c7c0508) |
 | NFR-07 ติดตั้งใน 15 นาที | F-08 | 1 | เพื่อนทำตาม README บนเครื่องสะอาด | 1 | ผ่านบางส่วน — AC-F08-01: clone ใหม่จาก staging → migrate → seed → start → login/logout → รันเทสต์ ผ่านบนเครื่องของ Alongkron1234 (7 พ.ย. 2026, @dcc34b6, ไม่ได้จับเวลา 15 นาที); รอ atiwit ลองซ้ำตามสเปก |
 | NFR-08 ไม่ commit secret | F-08 | 1 | สแกน repo + review | 1 | ผ่าน — AC-F08-02: สแกนทั้ง history ไม่พบ secret จริง มีเฉพาะ `.env.example` และ `backend/.env.test.example`, `.env*` อยู่ใน `.gitignore` (7 พ.ย. 2026, @dcc34b6) |
-| NFR-09 p95 < 500 ms | F-12 | 2 | สคริปต์จับเวลา | 2 | วางแผน |
+| NFR-09 p95 < 500 ms | F-12 | 2 | สคริปต์จับเวลา (`npm run perf`) + unit/integration ของสคริปต์ | 2 | implement แล้ว — AC-F12-01–05 · TEST-F12-01a–07, 09 ผ่าน (@e57c9f0); AC-F12-06 · TEST-F12-08 รันด้วยมือ ผ่าน 8/8 endpoint, p95 สูงสุด 55.1 ms (login) กับ 1,095 entry (`evidence/F-12-perf-run.txt` @e57c9f0) ต้องรันซ้ำบน release candidate; รอ review |
 | NFR-10 รันใน container | F-16 | Lab 5 | Docker build/run | Lab 5 | วางแผน |
 
 ## 4. ตรวจความครอบคลุม (Coverage check)
