@@ -65,7 +65,9 @@ describe('F-12 perf-baseline script (child process)', () => {
       PERF_REQUESTS: '20', PERF_WARMUP: '2', PERF_P95_MS: '10000',
     });
 
-    expect({ code, stderr }).toEqual({ code: 0, stderr: '' });
+    // stderr อาจมีคำเตือนของ Node/dependency (เช่น DEP0169 บน Node 25) จึงตรวจเฉพาะข้อความของสคริปต์
+    expect(code).toBe(0);
+    expect(stderr).not.toMatch(/\[perf\]/);
     expect(stdout).toMatch(/\bentries=1095\b/);
     expect(stdout).toMatch(/\bmax_per_goal=365\b/);
     for (let i = 1; i <= 8; i += 1) {
