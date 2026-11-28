@@ -1,7 +1,7 @@
 # คำประกาศการใช้ AI
 
 ตามสเปก CPE 334 หัวข้อ 8.4 ระบุเครื่องมือและงานที่ AI ช่วย ไม่แนบ transcript
-อัปเดตล่าสุด: 2026-11-28 (Deliverable 2: ส่วนของ Alongkorn; ส่วนของ atiwit ยังเป็นของ Sprint 1)
+อัปเดตล่าสุด: 2026-11-29 (Deliverable 2: ส่วนของ Alongkorn และ atiwit)
 
 ## วิธีที่ทีมใช้ AI
 
@@ -31,7 +31,8 @@
 
 ## Atiwit Thongngoen 67070501048, GitHub: atiwit
 
-model: Claude 3.7 Sonnet / Claude 3.5 Sonnet / Gemini 2.5 Flash, เครื่องมือ: Antigravity (Coding Assistant)
+model: Claude 3.7 Sonnet / Claude 3.5 Sonnet / Gemini 2.5 Flash, เครื่องมือ: Antigravity (Coding Assistant) (Sprint 1)
+โมเดล: Opus 5.5, เครื่องมือ: Claude Code (Sprint 2)
 
 | เครื่องมือ | งานที่ AI ช่วย | สิ่งที่ตรวจ/แก้ก่อนรับ |
 |---|---|---|
@@ -39,6 +40,8 @@ model: Claude 3.7 Sonnet / Claude 3.5 Sonnet / Gemini 2.5 Flash, เครื่
 | Antigravity (Claude Sonnet / Gemini) | Issue #4 / PR #10: Contract, เทสต์ TDD, โค้ด Backend และหลักฐาน red/green ของ F-05 (บันทึกรายวัน) และ F-06 (ความคืบหน้าและประวัติ) | ตรวจสอบการแปลง PostgreSQL error 23505 เป็น HTTP 409, ตรวจสูตรคำนวณเปอร์เซ็นต์ capped 100%, ตรวจการนับวันย้อนหลัง 7 วันเทียบ `todayBangkok()`, รันเทสต์ 171/171 ผ่านจริงก่อน commit |
 | Antigravity (Claude Sonnet / Gemini) | Issue #6 / PR #11: Contract, โครงสร้าง React + Vite SPA, API Client กลาง, AuthContext, ProtectedRoute, และหน้าจอครบ Journey (Templates, Goals, Entries, Progress) | ตรวจสอบการไม่เก็บ Token ใน LocalStorage (ใช้ HTTP-only session cookie), แก้ไขแยก 401 ออกจาก network error, ตัดฟิลด์ email ที่ไม่มีจริงออก, แก้ Bug redirect ข้าม role (TEST-UI-09), รัน Vitest 12/12 ผ่านครบ |
 | Antigravity (แชท) | อัปเดต Traceability Matrix, ตรวจสอบ Definition of Done ของ Sprint 1, และร่างเอกสารคำประกาศการใช้ AI | ตรวจสอบความสอดคล้องระหว่าง Git commit hash กับเลข AC/TEST ในเอกสารจริงทุกจุด |
+| Claude Code | Sprint 2 / Issue #45 / PR #50: เทสต์ (RED), สคริปต์ `npm run perf` (`perf-lib.js`, `perf-baseline.js`), README, traceability NFR-09, contract v1.2 และหลักฐานของ F-12 (performance baseline) | รันเทสต์เอง (red: 4 fail, 342 pass → green: 14 suites, 357/357 ผ่าน) และรัน `npm run perf` เอง (PASS 8/8, p95 สูงสุด 55.1 ms); ตัดสินใจเองเรื่องการเปลี่ยน contract เป็น v1.2 (`before` ที่อยู่นอกช่วงจับเวลาสำหรับ E8, ตรวจ stderr เฉพาะบรรทัด `[perf]` เพราะ Node 25 พิมพ์ DEP0169); ตรวจว่าสคริปต์ลบเฉพาะผู้ใช้ `perf_` และไม่อ่าน `DATABASE_URL`; Alongkorn review และ approve |
+| Claude Code | Lab 6: ร่าง workbook UAT (`docs/labs/lab-06/README.md`) ได้แก่ ขอบเขต บัญชี การเตรียมข้อมูล และ UAT-01 ถึง UAT-06 | ตรวจขั้นตอนและค่าที่คาดหวังกับระบบจริง; ผลทดสอบ ข้อบกพร่อง และการลงนามต้องมาจากการทดสอบจริงของผู้ทดสอบเท่านั้น ไม่ให้ AI กรอก |
 
 ## ความรับผิดชอบ
 
