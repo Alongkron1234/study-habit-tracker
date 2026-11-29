@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import {
   getGoal,
   getGoalProgress,
+  getGoalStreak,
   getGoalEntries,
   createGoalEntry,
   updateGoal,
@@ -14,6 +15,9 @@ import { LoadingSpinner, EmptyState, ErrorAlert } from '../components/StateFeedb
 import { friendlyFields } from '../lib/messages';
 
 const EDIT_WINDOW_DAYS = 7;
+
+// F-13 S-12: "1 day" / "N days"
+const formatDays = (n) => (n === 1 ? '1 day' : `${n} days`);
 
 function todayBangkok() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date());
@@ -28,6 +32,7 @@ export function GoalDetailPage() {
   const { id } = useParams();
   const [goal, setGoal] = useState(null);
   const [progress, setProgress] = useState(null);
+  const [streak, setStreak] = useState(null); // F-13: null = ยังไม่โหลด/โหลดไม่สำเร็จ → แสดง "–"
   const [entries, setEntries] = useState([]);
   const [template, setTemplate] = useState(null);
   const [notFound, setNotFound] = useState(false);
@@ -63,6 +68,16 @@ export function GoalDetailPage() {
     setEntryDate(todayBangkok());
   }, []);
 
+  // F-13 (S-12): streak เป็นข้อมูลเสริม โหลดไม่สำเร็จก็ไม่ให้หน้าล้ม แสดง "–" แทน
+  const loadStreak = useCallback(async () => {
+    try {
+      const res = await getGoalStreak(id);
+      setStreak(res.streak);
+    } catch {
+      setStreak(null);
+    }
+  }, [id]);
+
   const loadGoalData = useCallback(async () => {
     setLoading(true);
     setError('');
@@ -81,13 +96,14 @@ export function GoalDetailPage() {
       );
       setProgress(progRes.progress);
       setEntries(entriesRes.entries || []);
+      loadStreak();
     } catch (err) {
       if (err.status === 404) setNotFound(true);
       setError(err.status === 404 ? 'Goal not found' : 'Failed to load goal details');
     } finally {
       setLoading(false);
     }
-  }, [id]);
+  }, [id, loadStreak]);
 
   useEffect(() => {
     loadGoalData();
@@ -100,6 +116,7 @@ export function GoalDetailPage() {
     ]);
     setProgress(progRes.progress);
     setEntries(entriesRes.entries || []);
+    loadStreak();
   };
 
   // F-10: โหลด goal และ progress ใหม่ (ไม่ใช้ loadGoalData เพราะจะกระพริบเป็นหน้า loading)
@@ -107,6 +124,7 @@ export function GoalDetailPage() {
     const [goalRes, progRes] = await Promise.all([getGoal(id), getGoalProgress(id)]);
     setGoal(goalRes.goal);
     setProgress(progRes.progress);
+    loadStreak();
   };
 
   const startGoalEdit = () => {
@@ -247,6 +265,7 @@ export function GoalDetailPage() {
       ]);
       setProgress(progRes.progress);
       setEntries(entriesRes.entries || []);
+      loadStreak();
     } catch (err) {
       if (err.status === 409) {
         setFormError('You already recorded minutes for this date, or this goal has ended.');
@@ -361,6 +380,19 @@ export function GoalDetailPage() {
             <span className="metric-label">Progress</span>
             <span className="metric-value metric-percent" data-testid="progress-percent">
               {progress?.percent !== undefined ? `${progress.percent}%` : '0%'}
+            </span>
+          </div>
+          {/* F-13 (FR-14): streak ของ goal นี้ */}
+          <div className="metric-box metric-box-streak">
+            <span className="metric-label">Current streak</span>
+            <span className="metric-value" data-testid="current-streak">
+              {streak ? formatDays(streak.current_days) : '–'}
+            </span>
+          </div>
+          <div className="metric-box metric-box-streak">
+            <span className="metric-label">Longest streak</span>
+            <span className="metric-value" data-testid="longest-streak">
+              {streak ? formatDays(streak.longest_days) : '–'}
             </span>
           </div>
         </div>
