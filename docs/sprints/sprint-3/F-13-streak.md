@@ -2,7 +2,7 @@
 
 **Sprint:** 3 | **Issue:** #54 | **Branch:** `feature/f13-streak-impl` (contract v1.0 อยู่ใน `feature/f13-streak`, PR #53)
 **อ้างอิง SRS:** FR-14, BR-01, BR-03, BR-05, BR-08, NFR-01, NFR-06 (D-07)
-**เวอร์ชัน:** 1.1 | **วันที่แก้ล่าสุด:** 2026-11-29
+**เวอร์ชัน:** 1.2 | **วันที่แก้ล่าสุด:** 2026-11-29
 **ผู้เขียน contract:** atiwit | **ผู้ review contract:** Alongkron1234
 **ผู้ implement:** Alongkron1234 | **ผู้ review PR:** atiwit (สลับคนเขียน/implement ตาม `plan.md` §6)
 
@@ -173,19 +173,19 @@ route ดึง `entry_date` ของ goal ด้วย query เดียว (
 | **TEST-F13-10a** | AC-F13-08 | UI (Vitest, mock API) | mock streak `{current_days: 1, longest_days: 5}` | render หน้ารายละเอียด goal | `current-streak` = "1 day", `longest-streak` = "5 days" |
 | **TEST-F13-10b** | AC-F13-08 | UI (Vitest, mock API) | mock streak ครั้งแรก `{0, 2}` ครั้งถัดไป `{1, 2}` | บันทึก entry ผ่านฟอร์ม | ค่าเปลี่ยนเป็น "1 day" โดยไม่ reload; มีการเรียก `getGoalStreak` ซ้ำ |
 | **TEST-F13-10c** | AC-F13-08 | UI (Vitest, mock API) | mock streak reject (500) | render หน้า | ทั้งสองช่องแสดง "–"; progress และรายการ entry ยังแสดง |
-| **TEST-F13-11** | AC-F13-08 | UI (manual demo พร้อม screenshot) | Participant, goal active มี entry `t−2, t−1` | เปิดหน้า → บันทึก entry วันนี้ → ลบ entry `t−1` | ก่อนบันทึก "2 days"; หลังบันทึก "3 days"; หลังลบ Current "1 day" Longest "2 days"; ตรงกับ API |
+| **TEST-F13-11** | AC-F13-08 | UI (manual demo พร้อม screenshot) | Participant, goal active มี entry `t−2, t−1` | เปิดหน้า → บันทึก entry วันนี้ → ลบ entry `t−1` | ก่อนบันทึก "2 days"; หลังบันทึก "3 days"; หลังลบ Current "1 day" Longest "1 day" (ลบ `t−1` กลางช่วงทำให้เหลือ `t−2` กับ `t` ที่ไม่ต่อกัน); ตรงกับ API |
 
 ---
 
 ## 5. Definition of Done และหลักฐาน
 
 - [x] contract นี้ผ่าน review ของ Alongkron1234 และ commit ก่อนโค้ดและเทสต์ (commit แยก) — v1.0 `423d25a` (merge ใน PR #53 `04b0750`)
-- [ ] เทสต์ทุกข้อใน §4 (ยกเว้น TEST-F13-11) เขียนก่อนโค้ด และบันทึกผลรันที่ **fail** พร้อม commit — `evidence/F-13-red-run.txt`, `evidence/F-13-ui-red-run.txt`
-- [ ] โค้ดครบตาม §2 และ `npm test` ผ่านทุกเทสต์ทั้ง backend และ frontend — `evidence/F-13-green-run.txt`, `evidence/F-13-ui-green-run.txt`
-- [ ] TEST-F13-11 รันบน candidate แล้ว พร้อม screenshot ที่ระบุ version
-- [ ] **ทั้ง test suite** ยังผ่าน (regression ของ Sprint 1–2 โดยเฉพาะ F-06 progress และ F-11) และ endpoint ใหม่อยู่ใน `PROTECTED_ENDPOINTS`
-- [ ] response ไม่มี `goal_id`, `user_id` หรือ secret; error ไม่มี SQL/stack
-- [ ] `docs/traceability.md` อัปเดตแถว FR-14 ด้วย AC/TEST, ผลรัน และ commit SHA
+- [x] เทสต์ทุกข้อใน §4 (ยกเว้น TEST-F13-11) เขียนก่อนโค้ด และบันทึกผลรันที่ **fail** พร้อม commit — `6ad8ae1`; backend ผลรัน `evidence/F-13-red-run.txt` (21 failed / 363 passed; TEST-F13-09b/09c ผ่านตั้งแต่ RED เพราะ route ที่ไม่มีตอบ 404 อยู่แล้ว), UI `evidence/F-13-ui-red-run.txt` (4 failed / 46 passed)
+- [x] โค้ดครบตาม §2 และ `npm test` ผ่านทุกเทสต์ทั้ง backend และ frontend — backend `155ba08`, ผลรัน `evidence/F-13-green-run.txt` (384 passed / 0 failed / 0 skipped); UI `ebc9481`, ผลรัน `evidence/F-13-ui-green-run.txt` (frontend 50 passed / 0 failed) และ `npm run build` ผ่าน
+- [x] TEST-F13-11 รันบน candidate แล้ว พร้อม screenshot ที่ระบุ version — `ebc9481`: `evidence/F-13-ui-1-before-ebc9481.png`, `F-13-ui-2-recorded-today-ebc9481.png`, `F-13-ui-3-deleted-middle-ebc9481.png`
+- [x] **ทั้ง test suite** ยังผ่าน (regression ของ Sprint 1–2 โดยเฉพาะ F-06 progress และ F-11: backend 384 / frontend 50) และ endpoint ใหม่อยู่ใน `PROTECTED_ENDPOINTS`
+- [x] response ไม่มี `goal_id`, `user_id` หรือ secret; error ไม่มี SQL/stack (TEST-F13-02 ตรวจ body ด้วย `toEqual`, TEST-F13-09a/b/c ตรวจ body ของ error)
+- [x] `docs/traceability.md` อัปเดตแถว FR-14 ด้วย AC/TEST, ผลรัน และ commit SHA
 - [ ] PR เข้า `sprint-3-staging` ผ่าน review จากเพื่อน
 - [ ] merge เข้า `main` อยู่ใน release Sprint 3 และปิด Issue ของ F-13 แล้ว
 
@@ -197,3 +197,4 @@ route ดึง `entry_date` ของ goal ด้วย query เดียว (
 |---|---|---|---|
 | 2026-11-29 | 1.0 | สร้างร่าง | ก่อนเริ่ม implement (Deliverable 2: F-13 ต้อง implement และเทสต์แล้ว) |
 | 2026-11-29 | 1.1 | (1) header: ใส่ Issue #54 และ branch ของงาน implement; (2) S-5 ระบุว่า "จบแล้ว" ตัดสินจาก `end_date` ไม่ดู `goals.status`; (3) TEST-F13-09c เพิ่ม `:id` 10 หลัก | ผล review contract v1.0 (PR #53) และตรวจกับโค้ดจริง ไม่เปลี่ยนพฤติกรรมของ API |
+| 2026-11-29 | 1.2 | TEST-F13-11: ค่าที่คาดหลังลบ entry `t−1` แก้จาก Longest "2 days" เป็น "1 day" | ระหว่างทดสอบบนหน้าจอจริง: entry `t−2, t−1, t` ลบ `t−1` แล้วเหลือ `t−2` กับ `t` ที่ไม่ต่อกัน streak ยาวที่สุดจึงเป็น 1 (ตรงกับ TEST-F13-08b ที่คาด `{1, 1}`) ค่าเดิมในตาราง UI คำนวณผิด ไม่ใช่บั๊กของโค้ด |
