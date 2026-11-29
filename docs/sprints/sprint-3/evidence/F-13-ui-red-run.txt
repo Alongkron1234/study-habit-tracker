@@ -1,0 +1,15 @@
+# F-13 UI RED run — frontend/src/tests/streak.test.jsx (before UI code)
+# base commit: 937103fa950ad443aca7a71ca7db76a9067de8b5 + new test file not yet committed; date: 2026-11-29T06:04:16Z
+# command: cd frontend && npx vitest run   (error stacks trimmed)
+
+      Tests  4 failed | 46 passed (50)
+ FAIL  src/tests/streak.test.jsx > TEST-F13-10 (UI) — streak on goal detail page > 10a (0): shows "0 days" when there is no streak
+ FAIL  src/tests/streak.test.jsx > TEST-F13-10 (UI) — streak on goal detail page > 10a: shows "1 day" and "5 days" from the API
+ FAIL  src/tests/streak.test.jsx > TEST-F13-10 (UI) — streak on goal detail page > 10b: recording an entry reloads the streak without a page reload
+ FAIL  src/tests/streak.test.jsx > TEST-F13-10 (UI) — streak on goal detail page > 10c: when the streak request fails both fields show "–" and the rest of the page works
+ Test Files  1 failed | 7 passed (8)
+ ❯ src/tests/streak.test.jsx (4 tests | 4 failed) 4095ms
+ ❯ src/tests/streak.test.jsx:102:11
+ ❯ src/tests/streak.test.jsx:112:11
+ ❯ src/tests/streak.test.jsx:130:11
+ ❯ src/tests/streak.test.jsx:90:11
