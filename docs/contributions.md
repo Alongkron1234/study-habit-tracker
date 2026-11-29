@@ -19,6 +19,13 @@
 | Sprint 2 / CI | รัน CI กับ PR เข้า branch staging ของ sprint | Alongkron1234 | atiwit (ขอแก้ด้วยคอมเมนต์แล้ว Approved) | PR #41 |
 | Lab 5 / #15–#23 | cloud-readiness, Docker, CI, deploy ไป Cloud Run, WIF และ branch protection, release pipeline | atiwit | Alongkron1234 (Approved) | PR #24 ถึง #36 (รายละเอียดใน Issue #15–#23) |
 | Lab 6 / #37 | แก้ UAT defect SO-F01 (login redirect โดยไม่เช็ก role) | atiwit | Alongkron1234 (Approved) | PR #38, #39 |
-| Docs | ปิด Sprint 2: อัปเดต contributions, AI declaration, traceability, plan, DoD ของ contract และหลักฐาน perf บน release candidate | Alongkron1234 | รอ review | branch `docs/sprint-2-closeout` |
+| Docs | ปิด Sprint 2: อัปเดต contributions, AI declaration, traceability, plan, DoD ของ contract และหลักฐาน perf บน release candidate | Alongkron1234 และ atiwit (เติมส่วน AI ของตน) | atiwit (Approved) | PR #51 |
+| Release Sprint 2 | release `sprint-2-staging` → `main`, tag `v2.0-sprint2`, ตรวจ deploy บน Cloud Run | Alongkron1234 | atiwit (Approved) | PR #52 |
+| Sprint 3 | สร้าง `sprint-3-staging` และแบ่งงาน Sprint 3 | Alongkron1234 | – | branch `sprint-3-staging` |
+| Sprint 3 | F-13 contract streak (FR-14) | atiwit | Alongkron1234 (Approved) | PR #53 |
+| Sprint 3 / #54 | F-13 streak: เทสต์ (RED), โค้ด API + UI, หลักฐาน และ contract v1.1–v1.2 | Alongkron1234 | atiwit (Approved) | PR #55 |
+| Sprint 3 | F-15 contract ตารางเตือน (FR-16) | Alongkron1234 | atiwit (Approved) | PR #56 |
+| Sprint 3 | F-14 contract สรุปและการกรอง (FR-15) v1.0–v1.1 | atiwit | Alongkron1234 (ขอแก้ 3 จุด: แก้ 2 จุดเป็น v1.1, เรื่องเลข Issue ตกลงให้ใส่ตอนเริ่ม implement; แล้ว Approved) | PR #57 |
+| Docs | ซิงก์เอกสาร Sprint 3 สำหรับ Deliverable 2: traceability, contributions, AI declaration, plan | Alongkron1234 | รอ review | branch `docs/sprint-3-d2-sync` |
 
 หมายเหตุ: จำนวน commit ไม่จำเป็นต้องเท่ากัน แต่ทั้งสองคนต้องอธิบายงานทุกส่วนได้

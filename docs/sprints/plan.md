@@ -96,6 +96,30 @@
 | 30 พ.ย. – 11 ธ.ค. | ช่วงสอบ: ทำ F-14, F-15 ตามแผนที่ยืดหยุ่น |
 | 12–13 ธ.ค. | ตรวจสุดท้าย, วิดีโอ, PDF, ส่ง |
 
+**สถานะ ณ 29 พ.ย. 2026 (Deliverable 2)**
+
+| Feature | เป้าหมายที่ 29 พ.ย. | สถานะจริง | หลักฐาน |
+|---|---|---|---|
+| F-13 | implement และเทสต์แล้ว | ✅ merge เข้า `sprint-3-staging` แล้ว รอ release Sprint 3 | contract PR #53, Issue #54, PR #55 |
+| F-14 | มี contract แล้ว เริ่ม implement | contract v1.1 merge แล้ว; implement ยังไม่เริ่ม (เริ่มหลังส่ง D2) | PR #57 |
+| F-15 | มี contract แล้ว | ✅ contract v1.0 merge แล้ว | PR #56 |
+
+**รายการงานที่เหลือ (remaining-work list) ณ 29 พ.ย. 2026**
+
+ผู้รับผิดชอบ: Alongkorn Kaewprom (Alongkron1234), Atiwit Thongngoen (atiwit) | ช่วงสอบ 1–11 ธ.ค. จึงกระจายงานหลักไว้ต้นเดือน ไม่เก็บ workflow หลักไว้สองวันสุดท้าย
+
+| Feature หรือ defect | สถานะปัจจุบัน (AC ที่ผ่านและ commit ที่เทสต์) | งานที่เหลือ (AC / การตรวจ / การแก้ที่ยังขาด) | Dependency | ขั้นถัดไป | ผู้รับผิดชอบและกำหนด |
+|---|---|---|---|---|---|
+| F-13 Streak (FR-14), Issue #54 | AC-F13-01–07 ผ่าน (backend 384 tests @155ba08); AC-F13-08 ผ่าน Vitest (frontend 50 tests @ebc9481); TEST-F13-11 demo พร้อม screenshot; merge เข้า `sprint-3-staging` แล้ว (PR #55) | ยังไม่อยู่บน `main`: ต้อง release, ตรวจบน deploy และปิด Issue #54 | release PR `sprint-3-staging` → `main` | เปิด release PR candidate ของ D2 | Alongkorn (ทำ), Atiwit (approve); 29 พ.ย. |
+| F-14 สรุปและการกรอง (FR-15) | contract v1.1 merge แล้ว (PR #57); AC-F14-01–09 กำหนดแล้ว ยังไม่ implement ไม่มีเทสต์ที่รัน | AC-F14-01–09 ทั้งหมด: เทสต์ RED → `src/lib/summary.js`, `GET /api/goals/:id/summary`, UI การ์ด Summary, TEST-F14-11 demo; สร้าง Issue และใส่เลขใน contract | F-06, F-13 (merge แล้ว) | สร้าง Issue, branch `feature/f14-summary-filter-impl`, commit เทสต์ RED | Alongkorn (ทำ), Atiwit (review); backend 1 ธ.ค., UI + PR merge 3 ธ.ค. |
+| F-15 ตารางเตือน (FR-16) | contract v1.0 merge แล้ว (PR #56); AC-F15-01–10 กำหนดแล้ว ยังไม่ implement ไม่มีเทสต์ที่รัน | AC-F15-01–10 ทั้งหมด: migration `003_goal_reminders.sql`, `routes/reminders.js`, UI, แก้ `cleanupPrefix` (S-13), TEST-F15-13 demo; สร้าง Issue | F-04 (merge แล้ว) | สร้าง Issue, branch `feature/f15-reminders-impl`, commit เทสต์ RED | Atiwit (ทำ), Alongkorn (review); backend 2 ธ.ค., UI + PR merge 5 ธ.ค. |
+| Lab 7 change: BR-01 บันทึกวันเดิมซ้ำแล้วสะสมนาที | ยังไม่เริ่ม (เลือกการเปลี่ยนและวิเคราะห์ผลกระทบแล้ว) | change request Issue, แก้ SRS BR-01/NFR-05 และ contract F-05, เทสต์ RED → GREEN, release แยก tag | candidate D2 บน `main` | เปิด Issue และ branch contract ของ Lab 7 | Alongkorn (ทำ), Atiwit (approve); 29 พ.ย. |
+| NFR-09 ขอบเขตของ `npm run perf` (debt) | วัด 8 endpoint ของ Sprint 1 ผ่าน (PASS 8/8 บน a462f7a) | ตัดสินใจว่าจะเพิ่ม endpoint ของ F-09–F-15 หรือบันทึกว่าไม่เพิ่มพร้อมเหตุผล | F-14, F-15 implement แล้ว | ตกลงกันใน review ของ release Sprint 3 | Atiwit; 6 ธ.ค. |
+| Issue #23 (Lab 5 Ep.9 เอกสาร resource pause) | ยังเปิดอยู่ | ตรวจว่าเอกสารครบแล้วปิด Issue หรือระบุสิ่งที่ขาด | – | ตรวจ Issue | Atiwit; 30 พ.ย. |
+| แถว Lab 6 ใน `ai-use-declaration.md` อ้างไฟล์ `docs/labs/lab-06/README.md` ที่ไม่มีใน repo | ลิงก์เสีย | เพิ่มไฟล์ workbook UAT หรือแก้แถวให้ชี้หลักฐานที่มีจริง | – | แก้ในเอกสาร | Atiwit; 30 พ.ย. |
+| Regression และ UAT re-test ของ Sprint 3 | candidate D2 ยังไม่ release | รันทั้ง suite, cross-feature checks (streak/summary/reminder กับการแก้/ลบ entry และสิทธิ์), re-test UAT SO-F01 บน candidate สุดท้าย | F-14, F-15 merge แล้ว | release candidate Sprint 3 เข้า `main` | ทั้งสองคน; 9 ธ.ค. |
+| Release สุดท้าย, วิดีโอ demo, รายงาน PDF | – | tag release สุดท้าย, ตรวจ deploy, ปิด Issue ของ F-13–F-15, วิดีโอ, PDF | regression ผ่าน | ทำตามลำดับ | Alongkorn (release, PDF), Atiwit (วิดีโอ); 12 ธ.ค., ส่ง 13 ธ.ค. |
+
 ## 5. ตารางครอบคลุม feature ต่อ sprint
 
 | Sprint | Feature | จำนวน |
@@ -125,3 +149,4 @@
 | 28 พ.ย. 2026 | ข้อความใน UI ทั้งหมดเป็นภาษาอังกฤษ (contract F-09 v1.2, F-10 v1.2, F-11 v1.3 แก้ตาม) | ผล review PR #46 | ไม่กระทบ requirement |
 | 28 พ.ย. 2026 | F-12 มีรายการ endpoint 8 รายการ (login, me, templates, goals, entries, progress) ยังไม่รวม endpoint ใหม่ของ F-09/F-10/F-11 (contract F-12 S-2) | F-12 ไม่ควรรอ feature อื่นเสร็จ | NFR-09 วัดครบ endpoint หลักของ Sprint 1 แล้ว; การเพิ่ม endpoint ของ Sprint 2 รอตัดสินใจก่อน release หรือย้ายไป Sprint 3 |
 | 28 พ.ย. 2026 | ตั้งชื่อ tag ของ release Sprint 2 เป็น `v2.0-sprint2` (ต่อจาก `v1.0-sprint1`) | ใช้รูปแบบเดียวกับ Sprint 1 และกรอกใน DoD ของ contract ก่อน release | ใช้ติด tag หลัง release PR เข้า `main` |
+| 29 พ.ย. 2026 | F-14 ยังไม่เริ่ม implement ที่ 29 พ.ย. (แผน §4 ตั้งไว้ว่า "เริ่ม implement") เพราะ contract v1.1 เพิ่ง merge วันนี้หลัง review หนึ่งรอบ | เลือกให้ contract ถูกต้องก่อนเริ่มเขียนเทสต์ | implement F-14 ย้ายไปช่วง 30 พ.ย. – 11 ธ.ค. ตามตารางงานที่เหลือใน §4; ไม่เปลี่ยน requirement |

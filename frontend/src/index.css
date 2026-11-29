@@ -267,9 +267,18 @@ body {
 /* Progress Section */
 .progress-metrics {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 1rem;
   margin: 1rem 0;
+}
+
+/* F-13: 3 กล่องแถวแรก (กว้างเท่ากัน) และ 2 กล่อง streak แถวที่สอง */
+.progress-metrics .metric-box {
+  grid-column: span 2;
+}
+
+.progress-metrics .metric-box-streak {
+  grid-column: span 3;
 }
 
 .metric-box {
