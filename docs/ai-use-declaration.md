@@ -8,12 +8,12 @@
 - ให้ AI ทำงานบน **Issue ที่มีขอบเขตชัดเจน** โดยส่ง contract (Feature SDS, AC, STS, DoD) หรือเอกสารที่เกี่ยวข้องให้ก่อน
 - ลำดับเดียวกับงานที่ไม่ใช้ AI: contract commit แยกก่อน → เทสต์ที่ fail (บันทึกหลักฐาน red) → โค้ดจนผ่าน (บันทึกหลักฐาน green)
 - ตรวจ output เอง ทั้งการอ่านโค้ดและเอกสาร รันเทสต์ และลองใช้งานหน้าเว็บ ก่อน commit หรือ push
-- ทุก PR เข้า `sprint-1-staging` และ `sprint-2-staging` ให้เพื่อนอีกคน review และ approve ก่อน merge
+- ทุก PR เข้า `sprint-1-staging`, `sprint-2-staging` และ `sprint-3-staging` ให้เพื่อนอีกคน review และ approve ก่อน merge
 - ยึดผลรันเทสต์ที่ผูกกับ commit และ review ใน PR เป็นหลักฐาน ไม่ใช้คำยืนยันของ AI อย่างเดียว
 
 ## Alongkorn Kaewprom 67070501050, GitHub: Alongkron1234
 
-โมเดล: Sonnet 5.5, effort: medium
+โมเดล: Sonnet 5.5, effort: medium (Sprint 1–3); Opus 5.5 (Sprint 3 ตั้งแต่ review PR #57)
 
 | เครื่องมือ | งานที่ AI ช่วย | สิ่งที่ตรวจ/แก้ก่อนรับ |
 |---|---|---|
@@ -28,6 +28,11 @@
 | Claude Code | Sprint 2 / Issue #44 / PR #49: contract, เทสต์, โค้ด API + UI และหลักฐานของ F-09 (แก้ไข/archive แม่แบบ) | รันเทสต์เอง (red: 62 fail → green: backend 342 ผ่าน, frontend 46 ผ่าน); ทดสอบบนเบราว์เซอร์จริงว่าหลัง archive แม่แบบ เป้าหมายเดิมของ Participant ยังเปิดและบันทึก entry ได้ |
 | Claude Code | Sprint 2 / PR #50 (ของ atiwit): ดึง branch มารันเทสต์และ `npm run perf` บน macOS, ตรวจ exit code, การล้างข้อมูล และการไม่ใช้ `DATABASE_URL`, ร่างคอมเมนต์ review | รันเองทั้งหมดและยึดผลที่รันได้จริง; พิมพ์คอมเมนต์และกด Approve บน GitHub เอง |
 | Claude Code | ปิด Sprint 2: อัปเดต contributions, AI declaration, traceability, plan §7, DoD ของ contract และรัน `npm run perf` บน release candidate เพื่อบันทึกหลักฐาน | ตรวจตัวเลข PR, SHA และผลรันกับ GitHub และผลรันจริงก่อน commit |
+| Claude Code | Sprint 3 / PR #53 (ของ atiwit): อ่าน contract F-13 เทียบกับโค้ด F-05/F-11 และชี้ประเด็น (ตัดสิน ended จาก `end_date`, id 10 หลัก) | ตัดสินใจเองว่าจะ approve และแก้ประเด็นเป็น v1.1 ตอน implement |
+| Claude Code | Sprint 3 / Issue #54 / PR #55: เทสต์ (RED), `computeStreak` และ `GET /api/goals/:id/streak`, UI Current/Longest streak และหลักฐานของ F-13 | รันเทสต์เอง (red: backend 21 fail, UI 4 fail → green: backend 384 ผ่าน, frontend 50 ผ่าน) และกดทดสอบบนหน้าเว็บจริงพร้อม screenshot; ตอนทดสอบพบว่าค่าที่คาดไว้ใน TEST-F13-11 ผิด (Longest ต้องเป็น 1 day) จึงแก้ contract เป็น v1.2 แทนการแก้โค้ด |
+| Claude Code | Sprint 3 / PR #56: ร่าง contract F-15 ตารางเตือน (FR-16) v1.0 | ตัดสินใจกฎเอง เช่น slot รายสัปดาห์, ห้ามซ้ำ → 409, goal ที่จบแล้วอ่านอย่างเดียว, ไม่ส่งการแจ้งเตือนจริง; atiwit review |
+| Claude Code | Sprint 3 / PR #57 (ของ atiwit): ตรวจ contract F-14 ทั้งตัวเลขในตัวอย่าง เทสต์ และวันในสัปดาห์ ชี้ precondition ที่ชน `uq_goals_active` และข้อความ UI ที่ยังไม่แปล | ตัดสินใจเองให้เพื่อนแก้ก่อน merge (Request changes) แล้วตรวจ diff ของ v1.1 ก่อน Approve; ตกลงกันว่าเลข Issue ไม่ต้องมีก่อน merge contract (ใส่ตอนเริ่ม implement แบบ F-13) |
+| Claude Code | ซิงก์เอกสาร Sprint 3 สำหรับ Deliverable 2 (traceability, contributions, ไฟล์นี้, plan) | ตรวจเลข PR, ผู้ review และ SHA กับ GitHub และไฟล์หลักฐานก่อน commit |
 
 ## Atiwit Thongngoen 67070501048, GitHub: atiwit
 
