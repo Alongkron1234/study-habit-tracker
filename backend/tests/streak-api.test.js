@@ -189,7 +189,7 @@ describe('streak เปลี่ยนตามการบันทึก/แ�
     const del = await request(app)
       .delete(`/api/goals/${goalId}/entries/${middleId}`)
       .set('Cookie', aCookie);
-    expect(del.status).toBe(200);
+    expect(del.status).toBe(204); // F-11: DELETE สำเร็จตอบ 204 ไม่มี body
     const afterDelete = await getStreak(aCookie, goalId);
     expect(afterDelete.body.streak).toEqual({ current_days: 1, longest_days: 1 });
   });
