@@ -2,7 +2,7 @@
 
 **Sprint:** 3 | **Issue:** (ยังไม่สร้าง) | **Branch:** `feature/f14-summary-filter` (contract); งาน implement ใช้ `feature/f14-summary-filter-impl`
 **อ้างอิง SRS:** FR-15, BR-01, BR-05, BR-08, NFR-01, NFR-06
-**เวอร์ชัน:** 1.0 | **วันที่แก้ล่าสุด:** 2026-11-29
+**เวอร์ชัน:** 1.1 | **วันที่แก้ล่าสุด:** 2026-11-29
 **ผู้เขียน contract:** atiwit | **ผู้ review contract:** Alongkron1234
 **ผู้ implement:** Alongkron1234 | **ผู้ review PR:** atiwit (สลับคนเขียน/implement ตาม `plan.md` §6)
 
@@ -42,6 +42,7 @@ Workflow ฝั่ง UI (ดู §2 UI):
 | S-13 | ตรรกะอยู่ในฟังก์ชันบริสุทธิ์ใน `src/lib/summary.js`: `resolveRange(query, goal, today)` (S-6 ถึง S-10) และ `summarize(entries, from, to)` (S-2 ถึง S-4) รับสตริง `YYYY-MM-DD` ไม่ใช้ `Date` ที่ผูกเขตเวลาเครื่อง | เทสต์ขอบเขต (ข้ามสัปดาห์/ปี) ด้วย unit test ได้ |
 | S-14 | "วันนี้" ใช้ `todayBangkok()`; เทสต์ใช้ `todayBkk()` และ `addDays()` จาก `helpers/fixtures.js` | แบบเดียวกับ F-13 S-8 |
 | S-15 | UI ข้อความเป็นภาษาอังกฤษ; ถ้าโหลดสรุปไม่สำเร็จ (ไม่ใช่ 400) การ์ดแสดง "Summary is unavailable." ส่วนอื่นของหน้าทำงานตามปกติ | แบบเดียวกับ F-13 S-12: ข้อมูลเสริมไม่ทำให้หน้าหลักใช้ไม่ได้ |
+| S-16 | ข้อความ 400 ใน UI **แปลผ่าน `friendlyFieldError` ใน `frontend/src/lib/messages.js`** ไม่แสดงค่า `fields` ของ backend ตรงๆ โดยเพิ่ม 3 ข้อความ: `"invalid date"` → "Choose a valid date.", `"before from"` → "End date must be on or after the start date.", `"range too long"` → "The date range can be at most 366 days." (backend ยังตอบข้อความเดิมตาม S-7 ถึง S-9) | แบบเดียวกับ feature อื่นที่แปลข้อความใน `messages.js`; ผู้ใช้ไม่ควรเห็นข้อความภายในอย่าง "before from" |
 
 ### Dependencies
 
@@ -110,7 +111,7 @@ route: ตรวจสิทธิ์ → ดึง `start_date`, `end_date` ข
 | ตัวกรอง | `<input type="date">` "From" และ "To" (กรอกค่า `from`/`to` จาก response ล่าสุด), ปุ่ม "Apply" และ "Reset" |
 | ค่าที่แสดง | Status ("Active" / "Ended"), Days recorded, Total minutes (`data-testid="summary-status"`, `"summary-days"`, `"summary-minutes"`) |
 | ตารางสัปดาห์ | คอลัมน์ "Week of" (`week_start`), "Days", "Minutes"; ไม่มีสัปดาห์ (ไม่เกิดขึ้นตาม S-3 แต่กันไว้) แสดง "No data in this range." |
-| error | 400 → แสดงข้อความจาก `fields.from` / `fields.to` ใต้ช่องนั้น และคงข้อมูลสรุปเดิมไว้; error อื่น → "Summary is unavailable." (S-15) |
+| error | 400 → แปล `fields.from` / `fields.to` ด้วย `friendlyFieldError` (S-16) แล้วแสดงใต้ช่องนั้น และคงข้อมูลสรุปเดิมไว้; error อื่น → "Summary is unavailable." (S-15) |
 | API client | เพิ่ม `getGoalSummary(goalId, { from, to } = {})` ใน `frontend/src/api/goals.js` (ส่งเฉพาะค่าที่มี) |
 | การอัปเดต | โหลดตอนเปิดหน้า และโหลดใหม่ด้วยช่วงเดิมทุกจุดที่โหลด progress/streak ใหม่ (หลังบันทึก แก้ ลบ entry และหลังแก้ goal) |
 
@@ -121,7 +122,7 @@ route: ตรวจสิทธิ์ → ดึง `start_date`, `end_date` ข
 | ฐานข้อมูล | **ไม่เปลี่ยน schema** | ใช้ `habit_entries` และ `goals` เดิม (มี index ของ `(goal_id, entry_date)` จาก `uq_habit_entries_goal_date`) |
 | API | เปลี่ยน | เพิ่ม route `GET /:id/summary` ใน `routes/entries.js` |
 | Logic | เปลี่ยน | เพิ่ม `src/lib/summary.js` (`resolveRange`, `summarize`) |
-| UI | เปลี่ยน | `GoalDetailPage.jsx` และ `api/goals.js` ตามตาราง UI |
+| UI | เปลี่ยน | `GoalDetailPage.jsx` และ `api/goals.js` ตามตาราง UI; เพิ่ม 3 ข้อความใน `FRIENDLY` ของ `lib/messages.js` (S-16) |
 
 ---
 
@@ -137,7 +138,7 @@ route: ตรวจสิทธิ์ → ดึง `start_date`, `end_date` ข
 | **AC-F14-06** | entry ของ goal อื่น (แม้เป็นของผู้ใช้คนเดียวกัน) ไม่ถูกนับ | FR-15, BR-08 |
 | **AC-F14-07** | หลังบันทึก แก้ minutes หรือลบ entry การเรียกสรุปครั้งถัดไปคืนค่าที่ตรงกับ entry ปัจจุบัน | FR-15, FR-13 |
 | **AC-F14-08** | PM → 403; Participant B เรียก goal ของ A → 404 (แม้ query ผิด); `:id` ผิดรูปแบบหรือไม่มีอยู่ → 404; ไม่ login → 401 | BR-08, NFR-01 |
-| **AC-F14-09** | ใน UI หน้ารายละเอียด goal แสดงสถานะ จำนวนวัน ยอดนาที และตารางรายสัปดาห์ตรงกับ API; กรองช่วงแล้วค่าเปลี่ยนตาม, Reset กลับช่วงเริ่มต้น, ช่วงผิดแสดงข้อความใต้ช่อง และ API ล้มเหลวไม่ทำให้หน้าใช้ไม่ได้ | FR-15 |
+| **AC-F14-09** | ใน UI หน้ารายละเอียด goal แสดงสถานะ จำนวนวัน ยอดนาที และตารางรายสัปดาห์ตรงกับ API; กรองช่วงแล้วค่าเปลี่ยนตาม, Reset กลับช่วงเริ่มต้น, ช่วงผิดแสดงข้อความภาษาอังกฤษที่แปลแล้วตาม S-16 ใต้ช่อง และ API ล้มเหลวไม่ทำให้หน้าใช้ไม่ได้ | FR-15 |
 
 ---
 
@@ -148,6 +149,7 @@ route: ตรวจสิทธิ์ → ดึง `start_date`, `end_date` ข
 - `backend/tests/summary-api.test.js`: integration
 - เพิ่ม `['get', '/api/goals/1/summary']` ใน `PROTECTED_ENDPOINTS` ของ `backend/tests/rbac.test.js`
 - `frontend/src/tests/summary.test.jsx`: UI (Vitest)
+- เพิ่มเคสใน `frontend/src/tests/messages.test.js`: ข้อความของ S-16
 
 สภาพแวดล้อม: ใช้ `helpers/test-env.js` และ `helpers/fixtures.js` (`createUser()`, `loginAs()`, `todayBkk()`, `addDays()`); entry ย้อนหลังเกิน 7 วัน entry ที่วันที่ตายตัว และการตั้ง `start_date`/`end_date` ทำผ่าน SQL โดยตรง; **ทุก test ใช้ข้อมูลที่ setup ใหม่ของตัวเอง**
 
@@ -184,7 +186,7 @@ route: ตรวจสิทธิ์ → ดึง `start_date`, `end_date` ข
 |---|---|---|---|---|
 | **TEST-F14-03** | AC-F14-01 | goal active `start_date = t−10`; entries `t−2` (30), `t` (45) | `GET /api/goals/:id/summary` | 200; `from = t−10`, `to = t`, `status = "active"`, `days_recorded = 2`, `total_minutes = 75`; ผลรวม `weeks` = 75; key ของ `summary` และของแต่ละ week ตรงตาม S-11 พอดี |
 | **TEST-F14-04** | AC-F14-02, 03, 04 | goal `start_date = 2026-01-05`, `end_date = 2026-03-31` (SQL); entries 01-05 (30), 01-11 (45), 01-12 (60), 01-18 (15), 01-19 (90) | `?from=2026-01-05&to=2026-01-18` | body ตรงกับตัวอย่างใน §2 ทุกค่า |
-| **TEST-F14-05** | AC-F14-04 | goal active `end_date = t` และ goal อีกอัน `end_date = t−1` (SQL) | GET summary ของทั้งสอง ด้วย `?from=<start_date>&to=<start_date>` | `"active"` และ `"ended"` ตามลำดับ |
+| **TEST-F14-05** | AC-F14-04 | ผู้ใช้คนเดียวมี 2 goal จาก **คนละ template**: goalA active `end_date = t`; goalB insert ผ่าน SQL ด้วย `start_date = t−10`, `end_date = t−1` และ `status = 'ended'` (ไม่ชน `uq_goals_active`) | GET summary ของทั้งสอง ด้วย `?from=<start_date>&to=<start_date>` | `"active"` และ `"ended"` ตามลำดับ |
 | **TEST-F14-06** | AC-F14-05 | goal active | `?from=2026-02-30`; `?from=t&to=t−1`; `?from=t−366&to=t` (367 วัน); `?from=x&to=y` | 400 พร้อม `fields` ตาม S-7 ถึง S-10 ทุกกรณี; body ไม่มี field อื่นนอกจาก `error`, `fields` |
 | **TEST-F14-07** | AC-F14-06 | ผู้ใช้เดียวกันมี goalX (entry `t` 30) และ goalY จากอีก template (entry `t` 60, `t−1` 20) | GET summary ของ goalX | `days_recorded = 1`, `total_minutes = 30` |
 | **TEST-F14-08** | AC-F14-07 | entries `t−1` (30), `t` (45) | `PATCH` entry `t` เป็น 60 → GET; `DELETE` entry `t−1` → GET | `{2, 90}` แล้ว `{1, 60}` (`days_recorded`, `total_minutes`) |
@@ -199,10 +201,11 @@ route: ตรวจสิทธิ์ → ดึง `start_date`, `end_date` ข
 |---|---|---|---|---|---|
 | **TEST-F14-10a** | AC-F14-09 | UI (Vitest, mock API) | mock summary ตามตัวอย่าง §2 | render หน้ารายละเอียด goal | status "Ended", days 4, minutes 150, ตาราง 2 แถว; ช่อง From/To = 2026-01-05 / 2026-01-18 |
 | **TEST-F14-10b** | AC-F14-09 | UI (Vitest, mock API) | เหมือน 10a | เปลี่ยน From เป็น 2026-01-12 แล้วกด Apply; จากนั้นกด Reset | เรียก `getGoalSummary` ด้วย `{from: '2026-01-12', to: '2026-01-18'}` และแสดงค่าใหม่; Reset เรียกโดยไม่มี `from`/`to` |
-| **TEST-F14-10c** | AC-F14-09 | UI (Vitest, mock API) | mock ครั้งที่สองตอบ 400 `fields.to = "before from"` | Apply ด้วยช่วงกลับด้าน | ข้อความ "before from" ใต้ช่อง To; ค่าสรุปเดิมยังแสดง |
+| **TEST-F14-10c** | AC-F14-09 | UI (Vitest, mock API) | mock ครั้งที่สองตอบ 400 `fields.to = "before from"` | Apply ด้วยช่วงกลับด้าน | ข้อความ "End date must be on or after the start date." ใต้ช่อง To (ไม่แสดง "before from"); ค่าสรุปเดิมยังแสดง |
 | **TEST-F14-10d** | AC-F14-09 | UI (Vitest, mock API) | mock summary reject (500) | render หน้า | การ์ดแสดง "Summary is unavailable."; progress และรายการ entry ยังแสดง |
 | **TEST-F14-10e** | AC-F14-09 | UI (Vitest, mock API) | กรองช่วงแล้ว | บันทึก entry ผ่านฟอร์ม | เรียก `getGoalSummary` ซ้ำด้วยช่วงเดิม |
-| **TEST-F14-11** | AC-F14-09 | UI (manual demo พร้อม screenshot) | Participant, goal active มี entry หลายวันในสองสัปดาห์ | เปิดหน้า → กรองให้เหลือสัปดาห์เดียว → ใส่ช่วงกลับด้าน → Reset | ค่าและตารางตรงกับ API ทุกขั้น; ช่วงผิดแสดงข้อความ |
+| **TEST-F14-10f** | AC-F14-09 | Unit (Vitest) | – | `friendlyFieldError` กับ `"invalid date"` (field `from` และ `to`), `"before from"`, `"range too long"` | ได้ข้อความภาษาอังกฤษตาม S-16 ทุกกรณี |
+| **TEST-F14-11** | AC-F14-09 | UI (manual demo พร้อม screenshot) | Participant, goal active มี entry หลายวันในสองสัปดาห์ | เปิดหน้า → กรองให้เหลือสัปดาห์เดียว → ใส่ช่วงกลับด้าน → Reset | ค่าและตารางตรงกับ API ทุกขั้น; ช่วงผิดแสดง "End date must be on or after the start date." |
 
 ---
 
@@ -225,3 +228,4 @@ route: ตรวจสิทธิ์ → ดึง `start_date`, `end_date` ข
 | วันที่ | เวอร์ชัน | การเปลี่ยนแปลง | เหตุผล |
 |---|---|---|---|
 | 2026-11-29 | 1.0 | สร้างร่าง | ก่อนเริ่ม implement (Deliverable 2: F-14 ต้องมี contract และเริ่ม implement) |
+| 2026-11-29 | 1.1 | (1) TEST-F14-05: precondition ระบุให้ 2 goal ใช้คนละ template และ insert goal ที่จบแล้วด้วย `status = 'ended'`; (2) เพิ่ม S-16: ข้อความ 400 ใน UI แปลผ่าน `messages.js` พร้อมข้อความภาษาอังกฤษ 3 ข้อความ, แก้ตาราง UI, ผลต่อโครงสร้างโค้ด, AC-F14-09, Expected ของ TEST-F14-10c และ TEST-F14-11; (3) เพิ่ม TEST-F14-10f (unit ของข้อความ) | ผล review contract v1.0 (PR #57): goal สองอันของผู้ใช้เดียวกันจาก template เดียวชน `uq_goals_active`; ข้อความ UI ต้องแปลแบบเดียวกับ feature อื่น ไม่เปลี่ยนพฤติกรรมของ API |
