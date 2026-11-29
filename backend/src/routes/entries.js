@@ -59,19 +59,26 @@ router.post(
         return res.status(400).json({ error: 'Bad Request', fields: v.fields });
       }
 
-      // INSERT entry — ถ้า duplicate → 23505 → 409 (BR-01, NFR-05)
-      try {
-        const { rows } = await pool.query(
-          `INSERT INTO habit_entries (goal_id, entry_date, minutes)
-           VALUES ($1, $2, $3)
-           RETURNING id, entry_date, minutes`,
-          [goalId, req.body.entry_date, req.body.minutes]
-        );
-        return res.status(201).json({ entry: rows[0] });
-      } catch (err) {
-        if (err.code === '23505') return res.status(409).json({ error: 'Conflict' }); // S-4
-        throw err;
+      // [v1.1] S-4: upsert คำสั่งเดียว — วันใหม่สร้างแถว (201), วันเดิมบวกนาทีเข้าแถวเดิม (200)
+      // ยอดรวมเกิน max_value → WHERE ไม่ผ่าน ไม่ได้แถวกลับมา (400) และข้อมูลไม่เปลี่ยน
+      // ทำใน SQL คำสั่งเดียวจึงถูกต้องเมื่อส่งพร้อมกัน (BR-01, NFR-05) ไม่ SELECT ก่อนแล้วค่อย UPDATE
+      const { rows } = await pool.query(
+        `INSERT INTO habit_entries (goal_id, entry_date, minutes)
+         VALUES ($1, $2, $3)
+         ON CONFLICT (goal_id, entry_date) DO UPDATE
+           SET minutes = habit_entries.minutes + EXCLUDED.minutes,
+               updated_at = now()
+           WHERE habit_entries.minutes + EXCLUDED.minutes <= $4
+         RETURNING id, entry_date, minutes, (xmax = 0) AS inserted`,
+        [goalId, req.body.entry_date, req.body.minutes, goal.max_value]
+      );
+      if (rows.length === 0) {
+        return res
+          .status(400)
+          .json({ error: 'Bad Request', fields: { minutes: 'daily total exceeds template max' } });
       }
+      const { inserted, ...entry } = rows[0]; // ไม่ส่ง inserted ออกไป (S-6)
+      return res.status(inserted ? 201 : 200).json({ entry });
     } catch (err) {
       return next(err);
     }

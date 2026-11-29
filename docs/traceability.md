@@ -16,7 +16,7 @@
 | FR-05 PM ดูรายการแม่แบบ | F-03 | 1 | API integration | 1 | ผ่าน — AC-F03-04 · TEST-F03-04 (@b081a81) |
 | FR-06 Participant ดูแม่แบบ | F-03 | 1 | API integration | 1 | ผ่าน — AC-F03-05 · TEST-F03-05 (@b081a81) |
 | FR-07 ตั้งเป้าหมาย | F-04 | 1 | API integration + unit | 1 | ผ่าน — AC-F04-01 · TEST-F04-01 (@b081a81) |
-| FR-08 บันทึกรายวัน | F-05 | 1 | API integration + E2E journey | 1 | ผ่าน — AC-F05-01 · TEST-F05-01 (@5370950) |
+| FR-08 บันทึกรายวัน (v0.3: บันทึกซ้ำวันเดิมบวกนาที) | F-05 | 1 (แก้ใน Lab 7) | API integration + E2E journey | 1 | ผ่าน — AC-F05-01 · TEST-F05-01 (@5370950); กฎใหม่ (#60) — AC-F05-09, 10 · TEST-F05-08d, 08e, UI-01–03 รอ implement |
 | FR-09 ดูความคืบหน้า | F-06 | 1 | Unit (คำนวณ) + API | 1 | ผ่าน — AC-F06-01 · TEST-F06-01a–c (@5370950) |
 | FR-10 ดูประวัติ | F-06 | 1 | API integration | 1 | ผ่าน — AC-F06-02 · TEST-F06-02 (@5370950) |
 | FR-11 แก้ไข/archive แม่แบบ | F-09 | 2 | API integration + unit + UI (manual demo พร้อม screenshot) | 2 | implement แล้ว — AC-F09-01–07 · TEST-F09-01–09 ผ่าน (@cfa2c8a); AC-F09-08 · UI ผ่าน Vitest (@5c1f7e4), TEST-F09-10 demo พร้อม screenshot (`evidence/F-09-ui-*-43ea6e0.png`); review และ merge เข้า `sprint-2-staging` แล้ว (PR #49), release เข้า `main` แล้ว (PR #52, `v2.0-sprint2`) |
@@ -30,7 +30,7 @@
 
 | Requirement | Feature | Sprint (สร้าง) | วิธีตรวจสอบ (วางแผน) | Sprint (ตรวจ) | สถานะ |
 |---|---|---|---|---|---|
-| BR-01 1 entry ต่อวัน | F-05 (คงไว้ใน F-11) | 1 | Unit + DB integration (unique) | 1 | ผ่าน — AC-F05-02 · TEST-F05-02a, 02b (concurrent) (@5370950) |
+| BR-01 1 entry ต่อวัน (v0.3: สะสมนาที) | F-05 (คงไว้ใน F-11) | 1 (แก้ใน Lab 7) | Unit + DB integration (unique) | 1 | กฎเดิมผ่าน — AC-F05-02 · TEST-F05-02a, 02b (@5370950); กฎใหม่ (#60) — AC-F05-02, 07 · TEST-F05-02a, 02c, 08a, 08b รอ implement |
 | BR-02 ช่วงค่า entry | F-03 (นิยาม), F-05 (บังคับ) | 1 | Unit boundary: 0, 1, 960, 961, ทศนิยม | 1 | ส่วนแม่แบบผ่าน — AC-F03-03 · TEST-F03-03a–c, TEST-F03-U1 (@b081a81); entry ผ่าน — AC-F05-03 · TEST-F05-03a, 03b (@5370950) |
 | BR-03 ช่วงวันที่ entry | F-05 | 1 | Unit boundary: วันนี้, พรุ่งนี้, ย้อน 7 และ 8 วัน, นอกช่วงเป้าหมาย | 1 | ผ่าน — AC-F05-04 · TEST-F05-04a–f (@5370950) |
 | BR-04 เงื่อนไขเป้าหมาย | F-04 | 1 | Unit boundary | 1 | ผ่าน — AC-F04-02 · TEST-F04-02a–e, TEST-F03-U1 (@b081a81) |
@@ -48,7 +48,7 @@
 | NFR-02 hash รหัสผ่าน | F-01 | 1 | Integration บน DB + ตรวจโค้ด | 1 | ผ่าน — AC-F01-06 · TEST-F01-06 (@c7c0508) |
 | NFR-03 session หมดอายุ 8 ชม. | F-01 | 1 | API test ด้วย token หมดอายุ/ถูกเพิกถอน | 1 | ผ่าน — AC-F01-04, 05, 07 · TEST-F01-04, 05a, 05b, 07 (@c7c0508) |
 | NFR-04 ข้อมูลอยู่รอดหลังรีสตาร์ต | F-07 | 1 | Integration: เขียน → รีสตาร์ต → อ่าน | 1 | ผ่าน — AC-F07-01 · TEST-F07-01 (@dcc34b6) |
-| NFR-05 ส่งพร้อมกันเหลือ 1 entry | F-05 (พึ่ง F-07) | 1 | Integration คำขอขนาน | 1 | ผ่าน — AC-F05-02 · TEST-F05-02b (concurrent 5 req → 1 success, 4×409) (@5370950) |
+| NFR-05 ส่งพร้อมกันเหลือ 1 entry | F-05 (พึ่ง F-07) | 1 | Integration คำขอขนาน | 1 | กฎเดิมผ่าน — TEST-F05-02b (5 req → 1 success, 4×409) (@5370950); กฎใหม่ (#60) — AC-F05-08 · TEST-F05-02b, 08c รอ implement |
 | NFR-06 error ไม่เปิดเผยข้อมูลภายใน | F-02 | 1 | API test ตรวจรูปแบบ error | 1 | ผ่าน — AC-F02-04 · TEST-F02-04a–c (@c7c0508) |
 | NFR-07 ติดตั้งใน 15 นาที | F-08 | 1 | เพื่อนทำตาม README บนเครื่องสะอาด | 1 | ผ่านบางส่วน — AC-F08-01: clone ใหม่จาก staging → migrate → seed → start → login/logout → รันเทสต์ ผ่านบนเครื่องของ Alongkron1234 (7 พ.ย. 2026, @dcc34b6, ไม่ได้จับเวลา 15 นาที); รอ atiwit ลองซ้ำตามสเปก |
 | NFR-08 ไม่ commit secret | F-08 | 1 | สแกน repo + review | 1 | ผ่าน — AC-F08-02: สแกนทั้ง history ไม่พบ secret จริง มีเฉพาะ `.env.example` และ `backend/.env.test.example`, `.env*` อยู่ใน `.gitignore` (7 พ.ย. 2026, @dcc34b6) |

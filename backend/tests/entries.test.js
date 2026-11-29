@@ -1,7 +1,7 @@
 /**
  * entries.test.js — F-05 การบันทึกกิจกรรมรายวัน + F-06 การคำนวณความคืบหน้า
  * Contract: docs/sprints/sprint-1/F-05-F-06-entry-progress.md
- *   TEST-F05-01, 02a/b, 03a/b, 04a-f, 05a/b, 06a/b, 07
+ *   TEST-F05-01, 02a/b (แก้ใน v1.1 Lab 7 #60), 03a/b, 04a-f, 05a/b, 06a/b, 07
  *   TEST-F06-01a-c, 02, 03a/b
  * Requirements: FR-08, FR-09, FR-10, BR-01, BR-02, BR-03, BR-05, BR-06, BR-08, BR-09, NFR-05
  */
@@ -107,35 +107,36 @@ describe('TEST-F05-01 — บันทึก entry สำเร็จ (AC-F05-01
 });
 
 // ═══════════════════════════════════════════════════════════════
-describe('TEST-F05-02 — ซ้ำวัน + concurrent (AC-F05-02, BR-01, NFR-05)', () => {
-  test('TEST-F05-02a: บันทึกซ้ำวันเดียวกัน → 409 Conflict; DB ยังมี 1 แถว', async () => {
+describe('TEST-F05-02 — บันทึกซ้ำวันเดียวกันสะสมนาที + concurrent (AC-F05-02, AC-F05-08, BR-01, NFR-05)', () => {
+  // [v1.1] Lab 7 #60: v1.0 คาดว่าซ้ำวัน → 409; กฎใหม่คือบวกนาทีเข้า entry เดิม (template min=10, max=120)
+  test('TEST-F05-02a: มี entry วันนี้ 30 → POST วันเดิม 20 → 200 id เดิม minutes 50; DB มี 1 แถวค่า 50', async () => {
     const today = todayBkk();
     const goalId = await insertGoal(aId, templateId);
-    await insertEntry(goalId, today, 60);
+    const entryId = await insertEntry(goalId, today, 30);
 
-    const res = await postEntry(aCookie, goalId, { entry_date: today, minutes: 30 });
+    const res = await postEntry(aCookie, goalId, { entry_date: today, minutes: 20 });
 
-    expect(res.status).toBe(409);
-    expect(res.body).toEqual({ error: 'Conflict' });
-    const { rows } = await pool.query('SELECT count(*) FROM habit_entries WHERE goal_id = $1', [goalId]);
-    expect(Number(rows[0].count)).toBe(1);
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ entry: { id: entryId, entry_date: today, minutes: 50 } });
+    const { rows } = await pool.query('SELECT minutes FROM habit_entries WHERE goal_id = $1', [goalId]);
+    expect(rows).toEqual([{ minutes: 50 }]);
   });
 
-  test('TEST-F05-02b: ส่ง 5 request พร้อมกัน → สำเร็จ 1 (201), ที่เหลือ 409; ไม่มี 500; DB มี 1 แถว', async () => {
+  test('TEST-F05-02b: ส่ง 5 request พร้อมกัน minutes 20 → 201 หนึ่งครั้ง 200 สี่ครั้ง; ไม่มี 500; DB มี 1 แถวค่า 100', async () => {
     const today = todayBkk();
     const goalId = await insertGoal(aId, templateId);
 
     const results = await Promise.all(
-      Array.from({ length: 5 }, () => postEntry(aCookie, goalId, { entry_date: today, minutes: 60 }))
+      Array.from({ length: 5 }, () => postEntry(aCookie, goalId, { entry_date: today, minutes: 20 }))
     );
 
     const statuses = results.map((r) => r.status);
-    expect(statuses.filter((s) => s === 201).length).toBe(1);
-    expect(statuses.filter((s) => s === 409).length).toBe(4);
     expect(statuses.filter((s) => s === 500).length).toBe(0);
+    expect(statuses.filter((s) => s === 201).length).toBe(1);
+    expect(statuses.filter((s) => s === 200).length).toBe(4);
 
-    const { rows } = await pool.query('SELECT count(*) FROM habit_entries WHERE goal_id = $1', [goalId]);
-    expect(Number(rows[0].count)).toBe(1);
+    const { rows } = await pool.query('SELECT minutes FROM habit_entries WHERE goal_id = $1', [goalId]);
+    expect(rows).toEqual([{ minutes: 100 }]);
   });
 });
 
