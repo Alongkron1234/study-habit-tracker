@@ -104,18 +104,21 @@
 | F-14 | มี contract แล้ว เริ่ม implement | contract v1.1 merge แล้ว; implement ยังไม่เริ่ม (เริ่มหลังส่ง D2) | PR #57 |
 | F-15 | มี contract แล้ว | ✅ contract v1.0 merge แล้ว | PR #56 |
 
-**งานที่เหลือของ Sprint 3 และผู้รับผิดชอบ**
+**รายการงานที่เหลือ (remaining-work list) ณ 29 พ.ย. 2026**
 
-| งาน | ผู้ทำ | ผู้ review | branch / อ้างอิง | ช่วงเวลา |
-|---|---|---|---|---|
-| สร้าง Issue F-14 และ implement F-14 (เทสต์ RED → GREEN, API + UI, หลักฐาน, contract ใส่เลข Issue) | Alongkron1234 | atiwit | `feature/f14-summary-filter-impl` | 30 พ.ย. – 11 ธ.ค. |
-| สร้าง Issue F-15 และ implement F-15 (migration 003, API + UI, หลักฐาน) | atiwit | Alongkron1234 | `feature/f15-reminders-impl` | 30 พ.ย. – 11 ธ.ค. |
-| ตัดสินใจว่าจะเพิ่ม endpoint ของ Sprint 2–3 ใน `npm run perf` หรือไม่ (ค้างจาก §7, 28 พ.ย.) | atiwit | Alongkron1234 | F-12 | ก่อน release Sprint 3 |
-| แก้แถว Lab 6 ใน `ai-use-declaration.md` ที่อ้างไฟล์ `docs/labs/lab-06/README.md` ซึ่งยังไม่มีใน repo | atiwit | Alongkron1234 | – | ก่อนส่ง D2 |
-| ตรวจและปิด Issue #23 (Lab 5 Ep.9) | atiwit | – | Issue #23 | ก่อน release Sprint 3 |
-| Hardening: regression ทั้ง suite, แก้ defect, ตรวจ deploy | ทั้งสองคน | สลับกัน | `sprint-3-staging` | 30 พ.ย. – 11 ธ.ค. |
-| release Sprint 3 เข้า `main` (tag, deploy, ปิด Issue #54 และ Issue ของ F-14/F-15) | Alongkron1234 | atiwit | release PR | 12–13 ธ.ค. |
-| วิดีโอ demo และรายงาน PDF สุดท้าย | ทั้งสองคน | – | – | 12–13 ธ.ค. |
+ผู้รับผิดชอบ: Alongkorn Kaewprom (Alongkron1234), Atiwit Thongngoen (atiwit) | ช่วงสอบ 1–11 ธ.ค. จึงกระจายงานหลักไว้ต้นเดือน ไม่เก็บ workflow หลักไว้สองวันสุดท้าย
+
+| Feature หรือ defect | สถานะปัจจุบัน (AC ที่ผ่านและ commit ที่เทสต์) | งานที่เหลือ (AC / การตรวจ / การแก้ที่ยังขาด) | Dependency | ขั้นถัดไป | ผู้รับผิดชอบและกำหนด |
+|---|---|---|---|---|---|
+| F-13 Streak (FR-14), Issue #54 | AC-F13-01–07 ผ่าน (backend 384 tests @155ba08); AC-F13-08 ผ่าน Vitest (frontend 50 tests @ebc9481); TEST-F13-11 demo พร้อม screenshot; merge เข้า `sprint-3-staging` แล้ว (PR #55) | ยังไม่อยู่บน `main`: ต้อง release, ตรวจบน deploy และปิด Issue #54 | release PR `sprint-3-staging` → `main` | เปิด release PR candidate ของ D2 | Alongkorn (ทำ), Atiwit (approve); 29 พ.ย. |
+| F-14 สรุปและการกรอง (FR-15) | contract v1.1 merge แล้ว (PR #57); AC-F14-01–09 กำหนดแล้ว ยังไม่ implement ไม่มีเทสต์ที่รัน | AC-F14-01–09 ทั้งหมด: เทสต์ RED → `src/lib/summary.js`, `GET /api/goals/:id/summary`, UI การ์ด Summary, TEST-F14-11 demo; สร้าง Issue และใส่เลขใน contract | F-06, F-13 (merge แล้ว) | สร้าง Issue, branch `feature/f14-summary-filter-impl`, commit เทสต์ RED | Alongkorn (ทำ), Atiwit (review); backend 1 ธ.ค., UI + PR merge 3 ธ.ค. |
+| F-15 ตารางเตือน (FR-16) | contract v1.0 merge แล้ว (PR #56); AC-F15-01–10 กำหนดแล้ว ยังไม่ implement ไม่มีเทสต์ที่รัน | AC-F15-01–10 ทั้งหมด: migration `003_goal_reminders.sql`, `routes/reminders.js`, UI, แก้ `cleanupPrefix` (S-13), TEST-F15-13 demo; สร้าง Issue | F-04 (merge แล้ว) | สร้าง Issue, branch `feature/f15-reminders-impl`, commit เทสต์ RED | Atiwit (ทำ), Alongkorn (review); backend 2 ธ.ค., UI + PR merge 5 ธ.ค. |
+| Lab 7 change: BR-01 บันทึกวันเดิมซ้ำแล้วสะสมนาที | ยังไม่เริ่ม (เลือกการเปลี่ยนและวิเคราะห์ผลกระทบแล้ว) | change request Issue, แก้ SRS BR-01/NFR-05 และ contract F-05, เทสต์ RED → GREEN, release แยก tag | candidate D2 บน `main` | เปิด Issue และ branch contract ของ Lab 7 | Alongkorn (ทำ), Atiwit (approve); 29 พ.ย. |
+| NFR-09 ขอบเขตของ `npm run perf` (debt) | วัด 8 endpoint ของ Sprint 1 ผ่าน (PASS 8/8 บน a462f7a) | ตัดสินใจว่าจะเพิ่ม endpoint ของ F-09–F-15 หรือบันทึกว่าไม่เพิ่มพร้อมเหตุผล | F-14, F-15 implement แล้ว | ตกลงกันใน review ของ release Sprint 3 | Atiwit; 6 ธ.ค. |
+| Issue #23 (Lab 5 Ep.9 เอกสาร resource pause) | ยังเปิดอยู่ | ตรวจว่าเอกสารครบแล้วปิด Issue หรือระบุสิ่งที่ขาด | – | ตรวจ Issue | Atiwit; 30 พ.ย. |
+| แถว Lab 6 ใน `ai-use-declaration.md` อ้างไฟล์ `docs/labs/lab-06/README.md` ที่ไม่มีใน repo | ลิงก์เสีย | เพิ่มไฟล์ workbook UAT หรือแก้แถวให้ชี้หลักฐานที่มีจริง | – | แก้ในเอกสาร | Atiwit; 30 พ.ย. |
+| Regression และ UAT re-test ของ Sprint 3 | candidate D2 ยังไม่ release | รันทั้ง suite, cross-feature checks (streak/summary/reminder กับการแก้/ลบ entry และสิทธิ์), re-test UAT SO-F01 บน candidate สุดท้าย | F-14, F-15 merge แล้ว | release candidate Sprint 3 เข้า `main` | ทั้งสองคน; 9 ธ.ค. |
+| Release สุดท้าย, วิดีโอ demo, รายงาน PDF | – | tag release สุดท้าย, ตรวจ deploy, ปิด Issue ของ F-13–F-15, วิดีโอ, PDF | regression ผ่าน | ทำตามลำดับ | Alongkorn (release, PDF), Atiwit (วิดีโอ); 12 ธ.ค., ส่ง 13 ธ.ค. |
 
 ## 5. ตารางครอบคลุม feature ต่อ sprint
 
