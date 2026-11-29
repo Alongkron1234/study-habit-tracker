@@ -44,6 +44,13 @@ export function friendlyFieldError(message, template, field) {
     }
     return 'Minutes are outside the range allowed by the template.';
   }
+  // Lab 7 #60: ยอดรวมของวัน (หลังบวกเข้า entry เดิม) เกินเพดานของแม่แบบ
+  if (message === 'daily total exceeds template max') {
+    if (template && template.max_value != null) {
+      return `The total for one day cannot exceed ${template.max_value} minutes.`;
+    }
+    return 'The total for one day cannot exceed the template maximum.';
+  }
   return FRIENDLY[message] || message;
 }
 

@@ -253,11 +253,18 @@ export function GoalDetailPage() {
     setSubmitting(true);
 
     try {
-      await createGoalEntry(id, {
+      const sent = Number(minutes);
+      const res = await createGoalEntry(id, {
         entry_date: entryDate,
-        minutes: Number(minutes),
+        minutes: sent,
       });
-      setSuccessMsg('Habit entry recorded successfully!');
+      // Lab 7 #60 (AC-F05-10): ยอดที่ได้กลับมากกว่าค่าที่ส่ง = บวกเข้า entry เดิมของวันนั้น
+      const saved = res?.entry;
+      if (saved && saved.minutes > sent) {
+        setSuccessMsg(`Added ${sent} min. Total for ${saved.entry_date} is now ${saved.minutes} min.`);
+      } else {
+        setSuccessMsg('Habit entry recorded successfully!');
+      }
       // Reload progress and entries
       const [progRes, entriesRes] = await Promise.all([
         getGoalProgress(id),
@@ -268,7 +275,7 @@ export function GoalDetailPage() {
       loadStreak();
     } catch (err) {
       if (err.status === 409) {
-        setFormError('You already recorded minutes for this date, or this goal has ended.');
+        setFormError('This goal has ended.');
       } else if (err.data?.fields) {
         setFieldErrors(friendlyFields(err.data.fields, template));
         setFormError('Please check entry input values');
