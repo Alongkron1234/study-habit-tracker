@@ -1,0 +1,55 @@
+# GREEN run — F-13 backend (streak endpoint implemented)
+base commit: 6ad8ae185f73848c5a0b01fe5beecdd74fadef1b + backend/src/lib/streak.js, routes/entries.js (GET /:id/streak), one test fix
+date:   2026-11-29T06:05:22Z
+command: cd backend && npm test
+note: TEST-F13-08b expected 200 for DELETE; F-11 answers 204, so the test was corrected to 204 (the endpoint was not changed)
+
+PASS tests/streak-api.test.js
+  streak ของ goal ตนเอง (AC-F13-01 ถึง AC-F13-05)
+    ✓ TEST-F13-02: 200 และ body เป็น { streak: { current_days, longest_days } } เป็นตัวเลขล้วน (15 ms)
+    ✓ TEST-F13-03: ช่วงเก่า 4 วัน + ช่วงล่าสุด 2 วัน → current 2, longest 4 (4 ms)
+    ✓ TEST-F13-04: ไม่มี entry วันนี้และเมื่อวาน → current 0, longest 2 (3 ms)
+    ✓ TEST-F13-05: goal ไม่มี entry → 0 และ 0 (2 ms)
+    ✓ TEST-F13-06: goal จบแล้ว (end_date = วันนี้ − 1) → current 0, longest 3 (2 ms)
+    ✓ TEST-F13-07: ไม่นับ entry ของ goal อื่นของผู้ใช้คนเดียวกัน (3 ms)
+  streak เปลี่ยนตามการบันทึก/แก้/ลบ entry (AC-F13-06)
+    ✓ TEST-F13-08a: บันทึก entry วันนี้ผ่าน API แล้ว streak เพิ่มเป็น 3 (4 ms)
+    ✓ TEST-F13-08b: แก้ minutes ไม่เปลี่ยน streak; ลบ entry กลางช่วงทำให้ช่วงแยก (5 ms)
+  สิทธิ์และ error (AC-F13-07)
+    ✓ TEST-F13-09a: PM → 403 { error: "Forbidden" } (2 ms)
+    ✓ TEST-F13-09b: Participant B เรียก goal ของ A → 404 { error: "Not Found" } (1 ms)
+    ✓ TEST-F13-09c: :id = abc → 404 ไม่ใช่ 500 (1 ms)
+    ✓ TEST-F13-09c: :id = 0 → 404 ไม่ใช่ 500 (1 ms)
+    ✓ TEST-F13-09c: :id = -1 → 404 ไม่ใช่ 500 (1 ms)
+    ✓ TEST-F13-09c: :id = 999999999 → 404 ไม่ใช่ 500 (1 ms)
+    ✓ TEST-F13-09c: :id = 1234567890 → 404 ไม่ใช่ 500
+PASS tests/perf-baseline.test.js
+    ✓ TEST-F12-06: เกณฑ์ 0.001 ms → exit 1, มี FAIL, ยังล้างข้อมูลครบ (1703 ms)
+PASS tests/auth.test.js
+PASS tests/persistence.test.js
+PASS tests/template-edit.test.js
+PASS tests/goal-edit.test.js
+PASS tests/entry-edit.test.js
+PASS tests/entries.test.js
+PASS tests/goals.test.js
+PASS tests/rbac.test.js
+PASS tests/templates.test.js
+PASS tests/create-user.test.js
+PASS tests/ready.test.js
+PASS tests/streak.test.js
+    ✓ TEST-F13-01a: ไม่มี entry → 0 และ 0
+    ✓ TEST-F13-01b: มี entry วันนี้อย่างเดียว → 1 และ 1
+    ✓ TEST-F13-01c: ไม่มีวันนี้แต่มีเมื่อวาน → 1 และ 1 (S-4)
+    ✓ TEST-F13-01d: มีแค่เมื่อวานซืน → current 0, longest 1
+    ✓ TEST-F13-01e: ช่วงเก่า 3 วัน + ช่วงล่าสุด 2 วัน → current 2, longest 3 (1 ms)
+    ✓ TEST-F13-01f: ส่งวันที่ลำดับกลับด้านได้ผลเท่ากัน (S-7)
+    ✓ TEST-F13-01g: ข้ามปี 2026-12-30 ถึง 2027-01-02 → 4 และ 4
+    ✓ TEST-F13-01h: ปีอธิกสุรทิน 2028 นับ 29 ก.พ. ส่วน 2027 ไม่มี 29 ก.พ.
+    ✓ TEST-F13-01i: goal จบแล้ว (endDate = วันนี้ − 1) → current 0, longest ตามปกติ (S-5)
+    ✓ TEST-F13-01j: endDate = วันนี้ ยัง active → current นับตามปกติ
+PASS tests/validate.test.js
+PASS tests/perf-lib.test.js
+Test Suites: 16 passed, 16 total
+Tests:       384 passed, 384 total
+Snapshots:   0 total
+Time:        6.864 s, estimated 7 s

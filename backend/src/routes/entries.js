@@ -2,7 +2,8 @@
  * entries.js — F-05 การบันทึกกิจกรรมรายวัน + F-06 การคำนวณความคืบหน้า
  * Contract: docs/sprints/sprint-1/F-05-F-06-entry-progress.md
  * F-11 (แก้ไข/ลบ entry): docs/sprints/sprint-2/F-11-edit-delete-entry.md
- * Requirements: FR-08, FR-09, FR-10, FR-13, BR-01, BR-02, BR-03, BR-05, BR-06, BR-08, BR-09, NFR-05
+ * F-13 (streak): docs/sprints/sprint-3/F-13-streak.md
+ * Requirements: FR-08, FR-09, FR-10, FR-13, FR-14, BR-01, BR-02, BR-03, BR-05, BR-06, BR-08, BR-09, NFR-05
  *
  * Mount ที่ /api/goals (เพื่อ nested route /:id/entries และ /:id/progress)
  */
@@ -11,6 +12,7 @@ const pool = require('../db/db');
 const { requireAuth, requireRole, ownedBy } = require('../middleware/auth');
 const { validateEntry, validateEntryUpdate } = require('../lib/validate');
 const { todayBangkok, daysInclusive } = require('../lib/dates');
+const { computeStreak } = require('../lib/streak');
 
 const router = express.Router();
 
@@ -130,6 +132,32 @@ router.get(
         [Number(req.params.id)]
       );
       return res.json({ entries: rows });
+    } catch (err) {
+      return next(err);
+    }
+  }
+);
+
+// ── GET /api/goals/:id/streak — streak ปัจจุบันและยาวที่สุด (F-13, FR-14) ─
+// คำนวณจาก entry ปัจจุบันทุกครั้งที่อ่าน ไม่เก็บในฐานข้อมูล (S-9: endpoint แยก ไม่เพิ่ม field ใน /progress)
+router.get(
+  '/:id/streak',
+  requireAuth,
+  requireRole('participant'),
+  ownedBy(goalOwner),
+  async (req, res, next) => {
+    try {
+      const goalId = Number(req.params.id);
+      const [entriesRes, goalRes] = await Promise.all([
+        pool.query('SELECT entry_date FROM habit_entries WHERE goal_id = $1', [goalId]),
+        pool.query('SELECT end_date FROM goals WHERE id = $1', [goalId]),
+      ]);
+      const streak = computeStreak(
+        entriesRes.rows.map((r) => r.entry_date),
+        todayBangkok(),
+        goalRes.rows[0].end_date
+      );
+      return res.json({ streak });
     } catch (err) {
       return next(err);
     }

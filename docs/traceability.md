@@ -22,7 +22,7 @@
 | FR-11 แก้ไข/archive แม่แบบ | F-09 | 2 | API integration + unit + UI (manual demo พร้อม screenshot) | 2 | implement แล้ว — AC-F09-01–07 · TEST-F09-01–09 ผ่าน (@cfa2c8a); AC-F09-08 · UI ผ่าน Vitest (@5c1f7e4), TEST-F09-10 demo พร้อม screenshot (`evidence/F-09-ui-*-43ea6e0.png`); review และ merge เข้า `sprint-2-staging` แล้ว (PR #49), รอ release |
 | FR-12 แก้ไขเป้าหมาย | F-10 | 2 | API integration + unit + UI (manual demo พร้อม screenshot) | 2 | implement แล้ว — AC-F10-01–08 · TEST-F10-01–09 ผ่าน (@41b5139); AC-F10-09 · UI ผ่าน Vitest (@471121f), TEST-F10-10 demo พร้อม screenshot (`evidence/F-10-ui-*-e50a248.png`); review และ merge เข้า `sprint-2-staging` แล้ว (PR #48), รอ release |
 | FR-13 แก้ไข/ลบ entry | F-11 | 2 | API integration + unit + UI (manual demo พร้อม screenshot) | 2 | implement แล้ว — AC-F11-01–08 · TEST-F11-01–09 ผ่าน (@7410808); AC-F11-09 · UI ผ่าน Vitest (@173a82a), TEST-F11-10 demo พร้อม screenshot (`evidence/F-11-ui-*-6786754.png`); review และ merge เข้า `sprint-2-staging` แล้ว (PR #46), รอ release |
-| FR-14 streak | F-13 | 3 | กำหนดก่อน implement | 3 | วางแผน |
+| FR-14 streak | F-13 | 3 | API integration + unit + UI (manual demo พร้อม screenshot) | 3 | implement แล้ว — AC-F13-01–07 · TEST-F13-01–09 ผ่าน (@155ba08); AC-F13-08 · UI ผ่าน Vitest (@ebc9481), TEST-F13-11 demo พร้อม screenshot (`evidence/F-13-ui-*-ebc9481.png`) รอ review |
 | FR-15 สรุปและกรอง | F-14 | 3 | กำหนดก่อน implement | 3 | วางแผน |
 | FR-16 ตารางเตือน | F-15 | 3 | กำหนดก่อน implement | 3 | วางแผน |
 

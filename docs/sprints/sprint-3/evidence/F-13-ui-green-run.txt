@@ -1,0 +1,8 @@
+# F-13 UI GREEN run — frontend (Current/Longest streak on the goal detail page)
+# base commit: 155ba088b15cf10a907260e9dc0e3efe5f9d1bcf + GoalDetailPage.jsx, api/goals.js, index.css; date: 2026-11-29T06:06:08Z
+# command: cd frontend && npx vitest run && npm run build
+
+ Test Files  8 passed (8)
+      Tests  50 passed (50)
+   Duration  2.05s (transform 283ms, setup 761ms, import 932ms, tests 2.66s, environment 5.31s)
+build: vite build ok

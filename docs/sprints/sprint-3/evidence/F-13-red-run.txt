@@ -1,0 +1,34 @@
+# RED run — F-13 backend (tests written before implementation)
+base commit: 937103fa950ad443aca7a71ca7db76a9067de8b5 + test files not yet committed (streak.test.js, streak-api.test.js, rbac.test.js PROTECTED_ENDPOINTS)
+date:   2026-11-29T06:04:16Z
+command: cd backend && npm test   (failure stack traces trimmed; test names and totals unchanged)
+
+> study-habit-tracker-backend@0.1.0 test
+> jest --forceExit --runInBand
+FAIL tests/streak-api.test.js
+  streak ของ goal ตนเอง (AC-F13-01 ถึง AC-F13-05)
+    ✕ TEST-F13-02: 200 และ body เป็น { streak: { current_days, longest_days } } เป็นตัวเลขล้วน (13 ms)
+    ✕ TEST-F13-03: ช่วงเก่า 4 วัน + ช่วงล่าสุด 2 วัน → current 2, longest 4 (4 ms)
+    ✕ TEST-F13-04: ไม่มี entry วันนี้และเมื่อวาน → current 0, longest 2 (2 ms)
+    ✕ TEST-F13-05: goal ไม่มี entry → 0 และ 0 (1 ms)
+    ✕ TEST-F13-06: goal จบแล้ว (end_date = วันนี้ − 1) → current 0, longest 3 (3 ms)
+    ✕ TEST-F13-07: ไม่นับ entry ของ goal อื่นของผู้ใช้คนเดียวกัน (3 ms)
+  streak เปลี่ยนตามการบันทึก/แก้/ลบ entry (AC-F13-06)
+    ✕ TEST-F13-08a: บันทึก entry วันนี้ผ่าน API แล้ว streak เพิ่มเป็น 3 (4 ms)
+    ✕ TEST-F13-08b: แก้ minutes ไม่เปลี่ยน streak; ลบ entry กลางช่วงทำให้ช่วงแยก (3 ms)
+  สิทธิ์และ error (AC-F13-07)
+    ✕ TEST-F13-09a: PM → 403 { error: "Forbidden" } (2 ms)
+    ✓ TEST-F13-09b: Participant B เรียก goal ของ A → 404 { error: "Not Found" } (1 ms)
+    ✓ TEST-F13-09c: :id = abc → 404 ไม่ใช่ 500 (1 ms)
+    ✓ TEST-F13-09c: :id = 0 → 404 ไม่ใช่ 500
+    ✓ TEST-F13-09c: :id = -1 → 404 ไม่ใช่ 500 (1 ms)
+    ✓ TEST-F13-09c: :id = 999999999 → 404 ไม่ใช่ 500 (1 ms)
+    ✓ TEST-F13-09c: :id = 1234567890 → 404 ไม่ใช่ 500 (1 ms)
+Test Suites: 3 failed, 13 passed, 16 total
+Tests:       21 failed, 363 passed, 384 total
+Snapshots:   0 total
+Time:        7.541 s, estimated 8 s
+Ran all test suites.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+
+# note: TEST-F13-09b and TEST-F13-09c already pass at RED because the unknown route falls through to the app 404; they guard the behaviour once the route exists.

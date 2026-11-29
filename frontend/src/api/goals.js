@@ -19,6 +19,11 @@ export async function getGoalProgress(goalId) {
   return apiClient(`/api/goals/${goalId}/progress`, { method: 'GET' });
 }
 
+// F-13: streak ปัจจุบันและยาวที่สุดของ goal (FR-14)
+export async function getGoalStreak(goalId) {
+  return apiClient(`/api/goals/${goalId}/streak`, { method: 'GET' });
+}
+
 export async function getGoalEntries(goalId) {
   return apiClient(`/api/goals/${goalId}/entries`, { method: 'GET' });
 }
