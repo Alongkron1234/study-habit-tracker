@@ -1,8 +1,8 @@
 # Contract: F-13 Streak
 
-**Sprint:** 3 | **Issue:** (ยังไม่สร้าง) | **Branch:** `feature/f13-streak`
+**Sprint:** 3 | **Issue:** #54 | **Branch:** `feature/f13-streak-impl` (contract v1.0 อยู่ใน `feature/f13-streak`, PR #53)
 **อ้างอิง SRS:** FR-14, BR-01, BR-03, BR-05, BR-08, NFR-01, NFR-06 (D-07)
-**เวอร์ชัน:** 1.0 | **วันที่แก้ล่าสุด:** 2026-11-29
+**เวอร์ชัน:** 1.1 | **วันที่แก้ล่าสุด:** 2026-11-29
 **ผู้เขียน contract:** atiwit | **ผู้ review contract:** Alongkron1234
 **ผู้ implement:** Alongkron1234 | **ผู้ review PR:** atiwit (สลับคนเขียน/implement ตาม `plan.md` §6)
 
@@ -31,7 +31,7 @@ Workflow ฝั่ง UI (ดู §2 UI):
 | S-2 | **วันติดกัน** หมายถึงวันตามปฏิทิน Asia/Bangkok ที่ต่อกันจริง (ข้ามเดือน ข้ามปี และ 29 ก.พ. ต้องนับถูก) ไม่ดูจำนวนนาทีและไม่ดูยอดเป้าหมายรายวัน | FR-14 นิยามว่า "จำนวนวันติดกันที่มี entry"; ไม่มียอดขั้นต่ำรายวันใน SRS |
 | S-3 | **streak ยาวที่สุด** = ความยาวสูงสุดของช่วงวันติดกันใน entry ทั้งหมดของ goal ไม่มี entry → 0 | ตรงตาม FR-14 |
 | S-4 | **streak ปัจจุบัน** (goal active): ถ้ามี entry **วันนี้** นับย้อนจากวันนี้; ถ้าไม่มีแต่มี entry **เมื่อวาน** นับย้อนจากเมื่อวาน; นอกนั้น = 0 | วันนี้ยังไม่จบ ผู้ใช้ที่อ่านทุกวันแต่ยังไม่ได้บันทึกวันนี้ไม่ควรเห็น streak เป็น 0 ตอนเช้า |
-| S-5 | **goal ที่จบแล้ว** (`end_date < วันนี้`, BR-05) → streak ปัจจุบัน = 0 เสมอ ส่วน streak ยาวที่สุดยังคำนวณตามปกติ | goal ที่จบแล้วรับ entry ใหม่ไม่ได้ (BR-05, F-11 S-1) จึงไม่มี streak ที่ "ต่อได้" อีก |
+| S-5 | **goal ที่จบแล้ว** (`end_date < วันนี้`, BR-05) → streak ปัจจุบัน = 0 เสมอ ส่วน streak ยาวที่สุดยังคำนวณตามปกติ ตัดสินจาก `end_date` เทียบวันนี้เท่านั้น **ไม่ดูคอลัมน์ `goals.status`** | goal ที่จบแล้วรับ entry ใหม่ไม่ได้ (BR-05, F-11 S-1) จึงไม่มี streak ที่ "ต่อได้" อีก; โค้ดเดิม (`routes/goals.js`, `routes/entries.js`) ก็คำนวณสถานะจาก `end_date` ตอนอ่าน ส่วนคอลัมน์ `status` ถูกอัปเดตทีหลังจึงอาจยังเป็น `active` ได้ชั่วคราว |
 | S-6 | goal ที่ยังไม่เริ่ม (`start_date > วันนี้`) ไม่มี entry ได้ (BR-03) จึงได้ 0 และ 0 ตาม S-3, S-4 โดยไม่ต้องมีกรณีพิเศษ | ลดจำนวนกรณีในโค้ด |
 | S-7 | ตรรกะอยู่ในฟังก์ชันบริสุทธิ์ `computeStreak(dates, today, endDate)` ใน `src/lib/streak.js` รับสตริง `YYYY-MM-DD` ไม่ขึ้นกับลำดับของ `dates` และไม่ใช้ `Date` ที่ผูกเขตเวลาเครื่อง | เทสต์ขอบเขต (ข้ามเดือน/ปี) ได้ด้วย unit test โดยกำหนด `today` เอง |
 | S-8 | "วันนี้" ใน route ใช้ `todayBangkok()` จาก `src/lib/dates.js` ส่วนเทสต์ใช้ `todayBkk()` และ `addDays()` จาก `helpers/fixtures.js` | แบบเดียวกับ F-11 S-10 |
@@ -163,7 +163,7 @@ route ดึง `entry_date` ของ goal ด้วย query เดียว (
 | **TEST-F13-08b** | AC-F13-06 | entries `t−2, t−1, t` | `PATCH` minutes ของ `t−1` แล้ว GET streak; จากนั้น `DELETE` entry `t−1` แล้ว GET streak | หลัง PATCH `{3, 3}`; หลัง DELETE `{1, 1}` |
 | **TEST-F13-09a** | AC-F13-07 | PM login | GET streak ของ goal ใดๆ | 403 `{ error: "Forbidden" }` |
 | **TEST-F13-09b** | AC-F13-07 | Participant B, goal ของ A | GET streak | 404 `{ error: "Not Found" }` |
-| **TEST-F13-09c** | AC-F13-07 | Participant | `:id` = "abc", 0, -1, 999999999 | 404 ทุกกรณี |
+| **TEST-F13-09c** | AC-F13-07 | Participant | `:id` = "abc", 0, -1, 999999999, 1234567890 (10 หลัก) | 404 ทุกกรณี และไม่เป็น 500 (loader `goalOwner` รับเฉพาะ 1–9 หลัก) |
 | **TEST-F13-09d** | AC-F13-07 | ไม่ login / cookie ปลอม | GET streak | 401 (ผ่าน `PROTECTED_ENDPOINTS` ของ `rbac.test.js`) |
 
 ### UI
@@ -179,7 +179,7 @@ route ดึง `entry_date` ของ goal ด้วย query เดียว (
 
 ## 5. Definition of Done และหลักฐาน
 
-- [ ] contract นี้ผ่าน review ของ Alongkron1234 และ commit ก่อนโค้ดและเทสต์ (commit แยก)
+- [x] contract นี้ผ่าน review ของ Alongkron1234 และ commit ก่อนโค้ดและเทสต์ (commit แยก) — v1.0 `423d25a` (merge ใน PR #53 `04b0750`)
 - [ ] เทสต์ทุกข้อใน §4 (ยกเว้น TEST-F13-11) เขียนก่อนโค้ด และบันทึกผลรันที่ **fail** พร้อม commit — `evidence/F-13-red-run.txt`, `evidence/F-13-ui-red-run.txt`
 - [ ] โค้ดครบตาม §2 และ `npm test` ผ่านทุกเทสต์ทั้ง backend และ frontend — `evidence/F-13-green-run.txt`, `evidence/F-13-ui-green-run.txt`
 - [ ] TEST-F13-11 รันบน candidate แล้ว พร้อม screenshot ที่ระบุ version
@@ -196,3 +196,4 @@ route ดึง `entry_date` ของ goal ด้วย query เดียว (
 | วันที่ | เวอร์ชัน | การเปลี่ยนแปลง | เหตุผล |
 |---|---|---|---|
 | 2026-11-29 | 1.0 | สร้างร่าง | ก่อนเริ่ม implement (Deliverable 2: F-13 ต้อง implement และเทสต์แล้ว) |
+| 2026-11-29 | 1.1 | (1) header: ใส่ Issue #54 และ branch ของงาน implement; (2) S-5 ระบุว่า "จบแล้ว" ตัดสินจาก `end_date` ไม่ดู `goals.status`; (3) TEST-F13-09c เพิ่ม `:id` 10 หลัก | ผล review contract v1.0 (PR #53) และตรวจกับโค้ดจริง ไม่เปลี่ยนพฤติกรรมของ API |
