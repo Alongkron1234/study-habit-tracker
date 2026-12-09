@@ -46,6 +46,7 @@ const PROTECTED_ENDPOINTS = [
   ['patch', '/api/goals/1/entries/1'],
   ['delete', '/api/goals/1/entries/1'],
   ['get', '/api/goals/1/streak'],
+  ['get', '/api/goals/1/summary'], // F-14 TEST-F14-09d
 ];
 
 let app;
