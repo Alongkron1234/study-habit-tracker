@@ -3,7 +3,8 @@
  * Contract: docs/sprints/sprint-1/F-05-F-06-entry-progress.md
  * F-11 (แก้ไข/ลบ entry): docs/sprints/sprint-2/F-11-edit-delete-entry.md
  * F-13 (streak): docs/sprints/sprint-3/F-13-streak.md
- * Requirements: FR-08, FR-09, FR-10, FR-13, FR-14, BR-01, BR-02, BR-03, BR-05, BR-06, BR-08, BR-09, NFR-05
+ * F-14 (สรุปและการกรอง): docs/sprints/sprint-3/F-14-summary-filter.md
+ * Requirements: FR-08, FR-09, FR-10, FR-13, FR-14, FR-15, BR-01, BR-02, BR-03, BR-05, BR-06, BR-08, BR-09, NFR-05
  *
  * Mount ที่ /api/goals (เพื่อ nested route /:id/entries และ /:id/progress)
  */
@@ -13,6 +14,7 @@ const { requireAuth, requireRole, ownedBy } = require('../middleware/auth');
 const { validateEntry, validateEntryUpdate } = require('../lib/validate');
 const { todayBangkok, daysInclusive } = require('../lib/dates');
 const { computeStreak } = require('../lib/streak');
+const { resolveRange, summarize } = require('../lib/summary');
 
 const router = express.Router();
 
@@ -165,6 +167,46 @@ router.get(
         goalRes.rows[0].end_date
       );
       return res.json({ streak });
+    } catch (err) {
+      return next(err);
+    }
+  }
+);
+
+// ── GET /api/goals/:id/summary — สรุปและกรองตามช่วงวันที่ (F-14, FR-15) ─
+// คำนวณจาก entry ปัจจุบันทุกครั้งที่อ่าน (S-1) ตรวจสิทธิ์ก่อนตรวจ query (S-12)
+router.get(
+  '/:id/summary',
+  requireAuth,
+  requireRole('participant'),
+  ownedBy(goalOwner),
+  async (req, res, next) => {
+    try {
+      const goalId = Number(req.params.id);
+      const today = todayBangkok();
+      const { rows } = await pool.query('SELECT start_date, end_date FROM goals WHERE id = $1', [goalId]);
+      const goal = rows[0];
+
+      const range = resolveRange(req.query, goal, today);
+      if (!range.ok) return res.status(400).json({ error: 'Bad Request', fields: range.fields });
+
+      const entriesRes = await pool.query(
+        `SELECT entry_date, minutes FROM habit_entries
+         WHERE goal_id = $1 AND entry_date BETWEEN $2 AND $3`,
+        [goalId, range.from, range.to]
+      );
+      const { days_recorded, total_minutes, weeks } = summarize(entriesRes.rows, range.from, range.to);
+
+      return res.json({
+        summary: {
+          from: range.from,
+          to: range.to,
+          status: goal.end_date < today ? 'ended' : 'active', // S-5
+          days_recorded,
+          total_minutes,
+          weeks,
+        },
+      });
     } catch (err) {
       return next(err);
     }

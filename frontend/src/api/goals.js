@@ -24,6 +24,15 @@ export async function getGoalStreak(goalId) {
   return apiClient(`/api/goals/${goalId}/streak`, { method: 'GET' });
 }
 
+// F-14: สรุปและการกรองตามช่วงวันที่ (FR-15) ส่งเฉพาะ from/to ที่มีค่า
+export async function getGoalSummary(goalId, { from, to } = {}) {
+  const params = new URLSearchParams();
+  if (from) params.set('from', from);
+  if (to) params.set('to', to);
+  const qs = params.toString();
+  return apiClient(`/api/goals/${goalId}/summary${qs ? `?${qs}` : ''}`, { method: 'GET' });
+}
+
 export async function getGoalEntries(goalId) {
   return apiClient(`/api/goals/${goalId}/entries`, { method: 'GET' });
 }
