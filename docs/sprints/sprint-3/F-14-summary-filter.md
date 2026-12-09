@@ -1,6 +1,6 @@
 # Contract: F-14 สรุปและการกรอง (Summary and Filter)
 
-**Sprint:** 3 | **Issue:** (ยังไม่สร้าง) | **Branch:** `feature/f14-summary-filter` (contract); งาน implement ใช้ `feature/f14-summary-filter-impl`
+**Sprint:** 3 | **Issue:** #64 | **Branch:** `feature/f14-summary-filter` (contract); งาน implement ใช้ `feature/f14-summary-filter-impl`
 **อ้างอิง SRS:** FR-15, BR-01, BR-05, BR-08, NFR-01, NFR-06
 **เวอร์ชัน:** 1.1 | **วันที่แก้ล่าสุด:** 2026-11-29
 **ผู้เขียน contract:** atiwit | **ผู้ review contract:** Alongkron1234
