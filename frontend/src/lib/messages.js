@@ -19,6 +19,10 @@ const FRIENDLY = {
   'must not be in the future': 'The date cannot be in the future.',
   'must be within last 7 days': 'You can only record the last 7 days.',
   'must be within goal period': 'The date must be within the goal period.',
+  // F-14 S-16: ข้อความ 400 ของ GET /api/goals/:id/summary
+  'invalid date': 'Choose a valid date.',
+  'before from': 'End date must be on or after the start date.',
+  'range too long': 'The date range can be at most 366 days.',
 };
 
 // ข้อความที่ต้องต่างกันตามชื่อ field (ใช้ก่อน FRIENDLY) เช่น "must not be in the past"

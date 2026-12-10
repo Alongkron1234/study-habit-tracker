@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   getGoal,
   getGoalProgress,
   getGoalStreak,
+  getGoalSummary,
   getGoalEntries,
   createGoalEntry,
   updateGoal,
@@ -33,6 +34,15 @@ export function GoalDetailPage() {
   const [goal, setGoal] = useState(null);
   const [progress, setProgress] = useState(null);
   const [streak, setStreak] = useState(null); // F-13: null = ยังไม่โหลด/โหลดไม่สำเร็จ → แสดง "–"
+
+  // Summary State (F-14)
+  const [summary, setSummary] = useState(null);
+  const [summaryFailed, setSummaryFailed] = useState(false);
+  const [summaryFrom, setSummaryFrom] = useState('');
+  const [summaryTo, setSummaryTo] = useState('');
+  const [summaryErrors, setSummaryErrors] = useState({});
+  // ช่วงที่กรองอยู่ (null = ช่วงเริ่มต้นของ backend) ใช้ตอนโหลดซ้ำหลังบันทึก/แก้/ลบ entry
+  const summaryRange = useRef(null);
   const [entries, setEntries] = useState([]);
   const [template, setTemplate] = useState(null);
   const [notFound, setNotFound] = useState(false);
@@ -78,6 +88,32 @@ export function GoalDetailPage() {
     }
   }, [id]);
 
+  // F-14 (S-15, S-16): โหลดสรุป; 400 แสดงข้อความใต้ช่องและคงค่าเดิม, error อื่นแสดง "Summary is unavailable."
+  // คืน true เมื่อสำเร็จ
+  const loadSummary = useCallback(
+    async (range) => {
+      try {
+        const res = range ? await getGoalSummary(id, range) : await getGoalSummary(id);
+        setSummary(res.summary);
+        setSummaryFrom(res.summary.from);
+        setSummaryTo(res.summary.to);
+        setSummaryErrors({});
+        setSummaryFailed(false);
+        return true;
+      } catch (err) {
+        if (err && err.status === 400 && err.data?.fields) {
+          setSummaryErrors(friendlyFields(err.data.fields));
+        } else {
+          setSummaryFailed(true);
+        }
+        return false;
+      }
+    },
+    [id]
+  );
+
+  const reloadSummary = useCallback(() => loadSummary(summaryRange.current), [loadSummary]);
+
   const loadGoalData = useCallback(async () => {
     setLoading(true);
     setError('');
@@ -97,13 +133,14 @@ export function GoalDetailPage() {
       setProgress(progRes.progress);
       setEntries(entriesRes.entries || []);
       loadStreak();
+      reloadSummary();
     } catch (err) {
       if (err.status === 404) setNotFound(true);
       setError(err.status === 404 ? 'Goal not found' : 'Failed to load goal details');
     } finally {
       setLoading(false);
     }
-  }, [id, loadStreak]);
+  }, [id, loadStreak, reloadSummary]);
 
   useEffect(() => {
     loadGoalData();
@@ -117,6 +154,7 @@ export function GoalDetailPage() {
     setProgress(progRes.progress);
     setEntries(entriesRes.entries || []);
     loadStreak();
+    reloadSummary();
   };
 
   // F-10: โหลด goal และ progress ใหม่ (ไม่ใช้ loadGoalData เพราะจะกระพริบเป็นหน้า loading)
@@ -125,6 +163,19 @@ export function GoalDetailPage() {
     setGoal(goalRes.goal);
     setProgress(progRes.progress);
     loadStreak();
+    reloadSummary();
+  };
+
+  // F-14: กรองช่วงวันที่ / กลับช่วงเริ่มต้น
+  const handleSummaryApply = async (e) => {
+    e.preventDefault();
+    const range = { from: summaryFrom, to: summaryTo };
+    if (await loadSummary(range)) summaryRange.current = range;
+  };
+
+  const handleSummaryReset = async () => {
+    summaryRange.current = null;
+    await loadSummary(null);
   };
 
   const startGoalEdit = () => {
@@ -273,6 +324,7 @@ export function GoalDetailPage() {
       setProgress(progRes.progress);
       setEntries(entriesRes.entries || []);
       loadStreak();
+      reloadSummary();
     } catch (err) {
       if (err.status === 409) {
         setFormError('This goal has ended.');
@@ -410,6 +462,84 @@ export function GoalDetailPage() {
             style={{ width: `${Math.min(progress?.percent || 0, 100)}%` }}
           ></div>
         </div>
+      </div>
+
+      {/* Summary Card (F-14, FR-15) */}
+      <div className="dashboard-card summary-card" data-testid="summary-card">
+        <h3>Summary</h3>
+        <form className="summary-filter" onSubmit={handleSummaryApply} noValidate>
+          <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="summaryFrom">From</label>
+              <input
+                id="summaryFrom"
+                type="date"
+                value={summaryFrom}
+                onChange={(e) => setSummaryFrom(e.target.value)}
+              />
+              {summaryErrors.from && <div className="field-error">{summaryErrors.from}</div>}
+            </div>
+            <div className="form-group">
+              <label htmlFor="summaryTo">To</label>
+              <input
+                id="summaryTo"
+                type="date"
+                value={summaryTo}
+                onChange={(e) => setSummaryTo(e.target.value)}
+              />
+              {summaryErrors.to && <div className="field-error">{summaryErrors.to}</div>}
+            </div>
+          </div>
+          <div className="summary-actions">
+            <button type="submit" className="btn-primary">Apply</button>
+            <button type="button" className="btn-secondary" onClick={handleSummaryReset}>Reset</button>
+          </div>
+        </form>
+
+        {summaryFailed ? (
+          <p className="text-muted">Summary is unavailable.</p>
+        ) : summary ? (
+          <>
+            <div className="progress-metrics">
+              <div className="metric-box">
+                <span className="metric-label">Status</span>
+                <span className="metric-value" data-testid="summary-status">
+                  {summary.status === 'ended' ? 'Ended' : 'Active'}
+                </span>
+              </div>
+              <div className="metric-box">
+                <span className="metric-label">Days recorded</span>
+                <span className="metric-value" data-testid="summary-days">{summary.days_recorded}</span>
+              </div>
+              <div className="metric-box">
+                <span className="metric-label">Total minutes</span>
+                <span className="metric-value" data-testid="summary-minutes">{summary.total_minutes}</span>
+              </div>
+            </div>
+            {summary.weeks.length === 0 ? (
+              <p className="text-muted">No data in this range.</p>
+            ) : (
+              <table className="entries-table summary-weeks">
+                <thead>
+                  <tr>
+                    <th>Week of</th>
+                    <th>Days</th>
+                    <th>Minutes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {summary.weeks.map((w) => (
+                    <tr key={w.week_start}>
+                      <td>{w.week_start}</td>
+                      <td>{w.days_recorded}</td>
+                      <td>{w.total_minutes}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </>
+        ) : null}
       </div>
 
       {/* Daily Entry Form (F-05) */}
