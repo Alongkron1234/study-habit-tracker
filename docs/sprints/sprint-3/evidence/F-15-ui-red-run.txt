@@ -1,0 +1,6144 @@
+# F-15 UI RED run (tests written, implementation not added)
+# tested code: feature/f15-reminders-impl 61bb5a9
+# date: 2026-12-11 04:24 Asia/Bangkok | node v24.24.0
+# command: cd frontend && npx vitest run
+
+
+ RUN  v4.1.12 <repo>/frontend
+
+ ❯ src/tests/reminders.test.jsx (8 tests | 8 failed) 8202ms
+     × 12a: lists reminders as "Mon 08:00" before "Sat 09:00" with the shown-only note 1068ms
+     × 12b: an empty list shows "No reminders yet." 1012ms
+     × 12c: choosing Tuesday 07:30 and pressing "Add reminder" sends it and shows "Tue 07:30" without a reload 1024ms
+     × 12d: a 400 on time shows "Enter a time as HH:MM (24-hour)." and keeps the current list 1015ms
+     × 12e: a 409 shows the duplicate/ended message and reloads the list 1013ms
+     × 12f: "Remove reminder Mon 08:00" deletes without asking to confirm and the row goes away 1012ms
+     × 12g: an ended goal shows the list but no add form and no Remove buttons 1026ms
+     × 12h: when loading reminders fails the card says so and progress and entries still show 1029ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/tests/reminders.test.jsx > TEST-F15-12 (UI) — reminders card on goal detail page > 12a: lists reminders as "Mon 08:00" before "Sat 09:00" with the shown-only note
+TestingLibraryElementError: Unable to find an element with the text: Mon 08:00. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="page-container goal-detail-page"
+    >
+      <div
+        class="detail-breadcrumb"
+      >
+        <a
+          data-discover="true"
+          href="/goals"
+        >
+          ← Back to Goals
+        </a>
+      </div>
+      <header
+        class="page-header"
+      >
+        <div
+          class="header-with-status"
+        >
+          <h1>
+            Reading
+          </h1>
+          <span
+            class="status-tag tag-active"
+          >
+            active
+          </span>
+        </div>
+        <p
+          class="page-subtitle"
+        >
+          Allowed per day: 
+          10
+          –
+          120
+           mins | 
+          Period: 
+          2026-12-01
+           to 
+          2027-01-09
+           | Target: 
+          600
+           mins
+        </p>
+      </header>
+      <button
+        class="btn-secondary goal-edit-btn"
+        type="button"
+      >
+        Edit goal
+      </button>
+      <div
+        class="dashboard-card progress-card"
+        data-testid="progress-summary"
+      >
+        <h3>
+          Overall Progress
+        </h3>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Completed
+            </span>
+            <span
+              class="metric-value"
+              data-testid="total-minutes"
+            >
+              30
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Target
+            </span>
+            <span
+              class="metric-value"
+            >
+              600
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Progress
+            </span>
+            <span
+              class="metric-value metric-percent"
+              data-testid="progress-percent"
+            >
+              5%
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Current streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="current-streak"
+            >
+              1 day
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Longest streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="longest-streak"
+            >
+              1 day
+            </span>
+          </div>
+        </div>
+        <div
+          class="progress-bar-container"
+        >
+          <div
+            class="progress-bar-fill"
+            style="width: 5%;"
+          />
+        </div>
+      </div>
+      <div
+        class="dashboard-card summary-card"
+        data-testid="summary-card"
+      >
+        <h3>
+          Summary
+        </h3>
+        <form
+          class="summary-filter"
+          novalidate=""
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryFrom"
+              >
+                From
+              </label>
+              <input
+                id="summaryFrom"
+                type="date"
+                value="2026-12-01"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryTo"
+              >
+                To
+              </label>
+              <input
+                id="summaryTo"
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+          </div>
+          <div
+            class="summary-actions"
+          >
+            <button
+              class="btn-primary"
+              type="submit"
+            >
+              Apply
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Status
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-status"
+            >
+              Active
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Days recorded
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-days"
+            >
+              1
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Total minutes
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-minutes"
+            >
+              30
+            </span>
+          </div>
+        </div>
+        <p
+          class="text-muted"
+        >
+          No data in this range.
+        </p>
+      </div>
+      <div
+        class="dashboard-card form-card"
+      >
+        <h3>
+          Record Daily Study Minutes
+        </h3>
+        <form
+          class="form-grid"
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="entry-date"
+              >
+                Date
+              </label>
+              <input
+                id="entry-date"
+                required=""
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="minutes"
+              >
+                Minutes Studied
+              </label>
+              <input
+                id="minutes"
+                max="960"
+                min="1"
+                required=""
+                type="number"
+                value="30"
+              />
+            </div>
+          </div>
+          <button
+            class="btn-primary"
+            data-testid="record-entry-btn"
+            type="submit"
+          >
+            Record Minutes
+          </button>
+        </form>
+      </div>
+      <div
+        class="list-section"
+      >
+        <h3>
+          Recorded Daily Habits
+        </h3>
+        <div
+          class="entries-table-container"
+        >
+          <table
+            class="entries-table"
+            data-testid="entries-table"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Date
+                </th>
+                <th>
+                  Minutes
+                </th>
+                <th>
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                data-testid="entry-row-1"
+              >
+                <td>
+                  2026-12-10
+                </td>
+                <td>
+                  30
+                   mins
+                </td>
+                <td
+                  class="entry-actions"
+                >
+                  <button
+                    aria-label="Edit entry 2026-12-10"
+                    class="btn-secondary btn-sm"
+                    type="button"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    aria-label="Delete entry 2026-12-10"
+                    class="btn-danger btn-sm"
+                    type="button"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="page-container goal-detail-page"
+    >
+      <div
+        class="detail-breadcrumb"
+      >
+        <a
+          data-discover="true"
+          href="/goals"
+        >
+          ← Back to Goals
+        </a>
+      </div>
+      <header
+        class="page-header"
+      >
+        <div
+          class="header-with-status"
+        >
+          <h1>
+            Reading
+          </h1>
+          <span
+            class="status-tag tag-active"
+          >
+            active
+          </span>
+        </div>
+        <p
+          class="page-subtitle"
+        >
+          Allowed per day: 
+          10
+          –
+          120
+           mins | 
+          Period: 
+          2026-12-01
+           to 
+          2027-01-09
+           | Target: 
+          600
+           mins
+        </p>
+      </header>
+      <button
+        class="btn-secondary goal-edit-btn"
+        type="button"
+      >
+        Edit goal
+      </button>
+      <div
+        class="dashboard-card progress-card"
+        data-testid="progress-summary"
+      >
+        <h3>
+          Overall Progress
+        </h3>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Completed
+            </span>
+            <span
+              class="metric-value"
+              data-testid="total-minutes"
+            >
+              30
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Target
+            </span>
+            <span
+              class="metric-value"
+            >
+              600
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Progress
+            </span>
+            <span
+              class="metric-value metric-percent"
+              data-testid="progress-percent"
+            >
+              5%
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Current streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="current-streak"
+            >
+              1 day
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Longest streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="longest-streak"
+            >
+              1 day
+            </span>
+          </div>
+        </div>
+        <div
+          class="progress-bar-container"
+        >
+          <div
+            class="progress-bar-fill"
+            style="width: 5%;"
+          />
+        </div>
+      </div>
+      <div
+        class="dashboard-card summary-card"
+        data-testid="summary-card"
+      >
+        <h3>
+          Summary
+        </h3>
+        <form
+          class="summary-filter"
+          novalidate=""
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryFrom"
+              >
+                From
+              </label>
+              <input
+                id="summaryFrom"
+                type="date"
+                value="2026-12-01"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryTo"
+              >
+                To
+              </label>
+              <input
+                id="summaryTo"
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+          </div>
+          <div
+            class="summary-actions"
+          >
+            <button
+              class="btn-primary"
+              type="submit"
+            >
+              Apply
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Status
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-status"
+            >
+              Active
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Days recorded
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-days"
+            >
+              1
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Total minutes
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-minutes"
+            >
+              30
+            </span>
+          </div>
+        </div>
+        <p
+          class="text-muted"
+        >
+          No data in this range.
+        </p>
+      </div>
+      <div
+        class="dashboard-card form-card"
+      >
+        <h3>
+          Record Daily Study Minutes
+        </h3>
+        <form
+          class="form-grid"
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="entry-date"
+              >
+                Date
+              </label>
+              <input
+                id="entry-date"
+                required=""
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="minutes"
+              >
+                Minutes Studied
+              </label>
+              <input
+                id="minutes"
+                max="960"
+                min="1"
+                required=""
+                type="number"
+                value="30"
+              />
+            </div>
+          </div>
+          <button
+            class="btn-primary"
+            data-testid="record-entry-btn"
+            type="submit"
+          >
+            Record Minutes
+          </button>
+        </form>
+      </div>
+      <div
+        class="list-section"
+      >
+        <h3>
+          Recorded Daily Habits
+        </h3>
+        <div
+          class="entries-table-container"
+        >
+          <table
+            class="entries-table"
+            data-testid="entries-table"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Date
+                </th>
+                <th>
+                  Minutes
+                </th>
+                <th>
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                data-testid="entry-row-1"
+              >
+                <td>
+                  2026-12-10
+                </td>
+                <td>
+                  30
+                   mins
+                </td>
+                <td
+                  class="entry-actions"
+                >
+                  <button
+                    aria-label="Edit entry 2026-12-10"
+                    class="btn-secondary btn-sm"
+                    type="button"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    aria-label="Delete entry 2026-12-10"
+                    class="btn-danger btn-sm"
+                    type="button"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/tests/reminders.test.jsx:110:30
+    108|     await loaded();
+    109|
+    110|     const mon = await screen.findByText('Mon 08:00');
+       |                              ^
+    111|     const sat = screen.getByText('Sat 09:00');
+    112|     expect(mon.compareDocumentPosition(sat) & Node.DOCUMENT_POSITION_F…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/tests/reminders.test.jsx > TEST-F15-12 (UI) — reminders card on goal detail page > 12b: an empty list shows "No reminders yet."
+TestingLibraryElementError: Unable to find an element with the text: No reminders yet.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="page-container goal-detail-page"
+    >
+      <div
+        class="detail-breadcrumb"
+      >
+        <a
+          data-discover="true"
+          href="/goals"
+        >
+          ← Back to Goals
+        </a>
+      </div>
+      <header
+        class="page-header"
+      >
+        <div
+          class="header-with-status"
+        >
+          <h1>
+            Reading
+          </h1>
+          <span
+            class="status-tag tag-active"
+          >
+            active
+          </span>
+        </div>
+        <p
+          class="page-subtitle"
+        >
+          Allowed per day: 
+          10
+          –
+          120
+           mins | 
+          Period: 
+          2026-12-01
+           to 
+          2027-01-09
+           | Target: 
+          600
+           mins
+        </p>
+      </header>
+      <button
+        class="btn-secondary goal-edit-btn"
+        type="button"
+      >
+        Edit goal
+      </button>
+      <div
+        class="dashboard-card progress-card"
+        data-testid="progress-summary"
+      >
+        <h3>
+          Overall Progress
+        </h3>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Completed
+            </span>
+            <span
+              class="metric-value"
+              data-testid="total-minutes"
+            >
+              30
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Target
+            </span>
+            <span
+              class="metric-value"
+            >
+              600
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Progress
+            </span>
+            <span
+              class="metric-value metric-percent"
+              data-testid="progress-percent"
+            >
+              5%
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Current streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="current-streak"
+            >
+              1 day
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Longest streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="longest-streak"
+            >
+              1 day
+            </span>
+          </div>
+        </div>
+        <div
+          class="progress-bar-container"
+        >
+          <div
+            class="progress-bar-fill"
+            style="width: 5%;"
+          />
+        </div>
+      </div>
+      <div
+        class="dashboard-card summary-card"
+        data-testid="summary-card"
+      >
+        <h3>
+          Summary
+        </h3>
+        <form
+          class="summary-filter"
+          novalidate=""
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryFrom"
+              >
+                From
+              </label>
+              <input
+                id="summaryFrom"
+                type="date"
+                value="2026-12-01"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryTo"
+              >
+                To
+              </label>
+              <input
+                id="summaryTo"
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+          </div>
+          <div
+            class="summary-actions"
+          >
+            <button
+              class="btn-primary"
+              type="submit"
+            >
+              Apply
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Status
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-status"
+            >
+              Active
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Days recorded
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-days"
+            >
+              1
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Total minutes
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-minutes"
+            >
+              30
+            </span>
+          </div>
+        </div>
+        <p
+          class="text-muted"
+        >
+          No data in this range.
+        </p>
+      </div>
+      <div
+        class="dashboard-card form-card"
+      >
+        <h3>
+          Record Daily Study Minutes
+        </h3>
+        <form
+          class="form-grid"
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="entry-date"
+              >
+                Date
+              </label>
+              <input
+                id="entry-date"
+                required=""
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="minutes"
+              >
+                Minutes Studied
+              </label>
+              <input
+                id="minutes"
+                max="960"
+                min="1"
+                required=""
+                type="number"
+                value="30"
+              />
+            </div>
+          </div>
+          <button
+            class="btn-primary"
+            data-testid="record-entry-btn"
+            type="submit"
+          >
+            Record Minutes
+          </button>
+        </form>
+      </div>
+      <div
+        class="list-section"
+      >
+        <h3>
+          Recorded Daily Habits
+        </h3>
+        <div
+          class="entries-table-container"
+        >
+          <table
+            class="entries-table"
+            data-testid="entries-table"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Date
+                </th>
+                <th>
+                  Minutes
+                </th>
+                <th>
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                data-testid="entry-row-1"
+              >
+                <td>
+                  2026-12-10
+                </td>
+                <td>
+                  30
+                   mins
+                </td>
+                <td
+                  class="entry-actions"
+                >
+                  <button
+                    aria-label="Edit entry 2026-12-10"
+                    class="btn-secondary btn-sm"
+                    type="button"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    aria-label="Delete entry 2026-12-10"
+                    class="btn-danger btn-sm"
+                    type="button"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="page-container goal-detail-page"
+    >
+      <div
+        class="detail-breadcrumb"
+      >
+        <a
+          data-discover="true"
+          href="/goals"
+        >
+          ← Back to Goals
+        </a>
+      </div>
+      <header
+        class="page-header"
+      >
+        <div
+          class="header-with-status"
+        >
+          <h1>
+            Reading
+          </h1>
+          <span
+            class="status-tag tag-active"
+          >
+            active
+          </span>
+        </div>
+        <p
+          class="page-subtitle"
+        >
+          Allowed per day: 
+          10
+          –
+          120
+           mins | 
+          Period: 
+          2026-12-01
+           to 
+          2027-01-09
+           | Target: 
+          600
+           mins
+        </p>
+      </header>
+      <button
+        class="btn-secondary goal-edit-btn"
+        type="button"
+      >
+        Edit goal
+      </button>
+      <div
+        class="dashboard-card progress-card"
+        data-testid="progress-summary"
+      >
+        <h3>
+          Overall Progress
+        </h3>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Completed
+            </span>
+            <span
+              class="metric-value"
+              data-testid="total-minutes"
+            >
+              30
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Target
+            </span>
+            <span
+              class="metric-value"
+            >
+              600
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Progress
+            </span>
+            <span
+              class="metric-value metric-percent"
+              data-testid="progress-percent"
+            >
+              5%
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Current streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="current-streak"
+            >
+              1 day
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Longest streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="longest-streak"
+            >
+              1 day
+            </span>
+          </div>
+        </div>
+        <div
+          class="progress-bar-container"
+        >
+          <div
+            class="progress-bar-fill"
+            style="width: 5%;"
+          />
+        </div>
+      </div>
+      <div
+        class="dashboard-card summary-card"
+        data-testid="summary-card"
+      >
+        <h3>
+          Summary
+        </h3>
+        <form
+          class="summary-filter"
+          novalidate=""
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryFrom"
+              >
+                From
+              </label>
+              <input
+                id="summaryFrom"
+                type="date"
+                value="2026-12-01"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryTo"
+              >
+                To
+              </label>
+              <input
+                id="summaryTo"
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+          </div>
+          <div
+            class="summary-actions"
+          >
+            <button
+              class="btn-primary"
+              type="submit"
+            >
+              Apply
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Status
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-status"
+            >
+              Active
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Days recorded
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-days"
+            >
+              1
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Total minutes
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-minutes"
+            >
+              30
+            </span>
+          </div>
+        </div>
+        <p
+          class="text-muted"
+        >
+          No data in this range.
+        </p>
+      </div>
+      <div
+        class="dashboard-card form-card"
+      >
+        <h3>
+          Record Daily Study Minutes
+        </h3>
+        <form
+          class="form-grid"
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="entry-date"
+              >
+                Date
+              </label>
+              <input
+                id="entry-date"
+                required=""
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="minutes"
+              >
+                Minutes Studied
+              </label>
+              <input
+                id="minutes"
+                max="960"
+                min="1"
+                required=""
+                type="number"
+                value="30"
+              />
+            </div>
+          </div>
+          <button
+            class="btn-primary"
+            data-testid="record-entry-btn"
+            type="submit"
+          >
+            Record Minutes
+          </button>
+        </form>
+      </div>
+      <div
+        class="list-section"
+      >
+        <h3>
+          Recorded Daily Habits
+        </h3>
+        <div
+          class="entries-table-container"
+        >
+          <table
+            class="entries-table"
+            data-testid="entries-table"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Date
+                </th>
+                <th>
+                  Minutes
+                </th>
+                <th>
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                data-testid="entry-row-1"
+              >
+                <td>
+                  2026-12-10
+                </td>
+                <td>
+                  30
+                   mins
+                </td>
+                <td
+                  class="entry-actions"
+                >
+                  <button
+                    aria-label="Edit entry 2026-12-10"
+                    class="btn-secondary btn-sm"
+                    type="button"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    aria-label="Delete entry 2026-12-10"
+                    class="btn-danger btn-sm"
+                    type="button"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/tests/reminders.test.jsx:123:25
+    121|     await loaded();
+    122|
+    123|     expect(await screen.findByText('No reminders yet.')).toBeInTheDocu…
+       |                         ^
+    124|   });
+    125|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/tests/reminders.test.jsx > TEST-F15-12 (UI) — reminders card on goal detail page > 12c: choosing Tuesday 07:30 and pressing "Add reminder" sends it and shows "Tue 07:30" without a reload
+TestingLibraryElementError: Unable to find an element with the text: No reminders yet.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="page-container goal-detail-page"
+    >
+      <div
+        class="detail-breadcrumb"
+      >
+        <a
+          data-discover="true"
+          href="/goals"
+        >
+          ← Back to Goals
+        </a>
+      </div>
+      <header
+        class="page-header"
+      >
+        <div
+          class="header-with-status"
+        >
+          <h1>
+            Reading
+          </h1>
+          <span
+            class="status-tag tag-active"
+          >
+            active
+          </span>
+        </div>
+        <p
+          class="page-subtitle"
+        >
+          Allowed per day: 
+          10
+          –
+          120
+           mins | 
+          Period: 
+          2026-12-01
+           to 
+          2027-01-09
+           | Target: 
+          600
+           mins
+        </p>
+      </header>
+      <button
+        class="btn-secondary goal-edit-btn"
+        type="button"
+      >
+        Edit goal
+      </button>
+      <div
+        class="dashboard-card progress-card"
+        data-testid="progress-summary"
+      >
+        <h3>
+          Overall Progress
+        </h3>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Completed
+            </span>
+            <span
+              class="metric-value"
+              data-testid="total-minutes"
+            >
+              30
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Target
+            </span>
+            <span
+              class="metric-value"
+            >
+              600
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Progress
+            </span>
+            <span
+              class="metric-value metric-percent"
+              data-testid="progress-percent"
+            >
+              5%
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Current streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="current-streak"
+            >
+              1 day
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Longest streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="longest-streak"
+            >
+              1 day
+            </span>
+          </div>
+        </div>
+        <div
+          class="progress-bar-container"
+        >
+          <div
+            class="progress-bar-fill"
+            style="width: 5%;"
+          />
+        </div>
+      </div>
+      <div
+        class="dashboard-card summary-card"
+        data-testid="summary-card"
+      >
+        <h3>
+          Summary
+        </h3>
+        <form
+          class="summary-filter"
+          novalidate=""
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryFrom"
+              >
+                From
+              </label>
+              <input
+                id="summaryFrom"
+                type="date"
+                value="2026-12-01"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryTo"
+              >
+                To
+              </label>
+              <input
+                id="summaryTo"
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+          </div>
+          <div
+            class="summary-actions"
+          >
+            <button
+              class="btn-primary"
+              type="submit"
+            >
+              Apply
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Status
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-status"
+            >
+              Active
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Days recorded
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-days"
+            >
+              1
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Total minutes
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-minutes"
+            >
+              30
+            </span>
+          </div>
+        </div>
+        <p
+          class="text-muted"
+        >
+          No data in this range.
+        </p>
+      </div>
+      <div
+        class="dashboard-card form-card"
+      >
+        <h3>
+          Record Daily Study Minutes
+        </h3>
+        <form
+          class="form-grid"
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="entry-date"
+              >
+                Date
+              </label>
+              <input
+                id="entry-date"
+                required=""
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="minutes"
+              >
+                Minutes Studied
+              </label>
+              <input
+                id="minutes"
+                max="960"
+                min="1"
+                required=""
+                type="number"
+                value="30"
+              />
+            </div>
+          </div>
+          <button
+            class="btn-primary"
+            data-testid="record-entry-btn"
+            type="submit"
+          >
+            Record Minutes
+          </button>
+        </form>
+      </div>
+      <div
+        class="list-section"
+      >
+        <h3>
+          Recorded Daily Habits
+        </h3>
+        <div
+          class="entries-table-container"
+        >
+          <table
+            class="entries-table"
+            data-testid="entries-table"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Date
+                </th>
+                <th>
+                  Minutes
+                </th>
+                <th>
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                data-testid="entry-row-1"
+              >
+                <td>
+                  2026-12-10
+                </td>
+                <td>
+                  30
+                   mins
+                </td>
+                <td
+                  class="entry-actions"
+                >
+                  <button
+                    aria-label="Edit entry 2026-12-10"
+                    class="btn-secondary btn-sm"
+                    type="button"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    aria-label="Delete entry 2026-12-10"
+                    class="btn-danger btn-sm"
+                    type="button"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="page-container goal-detail-page"
+    >
+      <div
+        class="detail-breadcrumb"
+      >
+        <a
+          data-discover="true"
+          href="/goals"
+        >
+          ← Back to Goals
+        </a>
+      </div>
+      <header
+        class="page-header"
+      >
+        <div
+          class="header-with-status"
+        >
+          <h1>
+            Reading
+          </h1>
+          <span
+            class="status-tag tag-active"
+          >
+            active
+          </span>
+        </div>
+        <p
+          class="page-subtitle"
+        >
+          Allowed per day: 
+          10
+          –
+          120
+           mins | 
+          Period: 
+          2026-12-01
+           to 
+          2027-01-09
+           | Target: 
+          600
+           mins
+        </p>
+      </header>
+      <button
+        class="btn-secondary goal-edit-btn"
+        type="button"
+      >
+        Edit goal
+      </button>
+      <div
+        class="dashboard-card progress-card"
+        data-testid="progress-summary"
+      >
+        <h3>
+          Overall Progress
+        </h3>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Completed
+            </span>
+            <span
+              class="metric-value"
+              data-testid="total-minutes"
+            >
+              30
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Target
+            </span>
+            <span
+              class="metric-value"
+            >
+              600
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Progress
+            </span>
+            <span
+              class="metric-value metric-percent"
+              data-testid="progress-percent"
+            >
+              5%
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Current streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="current-streak"
+            >
+              1 day
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Longest streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="longest-streak"
+            >
+              1 day
+            </span>
+          </div>
+        </div>
+        <div
+          class="progress-bar-container"
+        >
+          <div
+            class="progress-bar-fill"
+            style="width: 5%;"
+          />
+        </div>
+      </div>
+      <div
+        class="dashboard-card summary-card"
+        data-testid="summary-card"
+      >
+        <h3>
+          Summary
+        </h3>
+        <form
+          class="summary-filter"
+          novalidate=""
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryFrom"
+              >
+                From
+              </label>
+              <input
+                id="summaryFrom"
+                type="date"
+                value="2026-12-01"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryTo"
+              >
+                To
+              </label>
+              <input
+                id="summaryTo"
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+          </div>
+          <div
+            class="summary-actions"
+          >
+            <button
+              class="btn-primary"
+              type="submit"
+            >
+              Apply
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Status
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-status"
+            >
+              Active
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Days recorded
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-days"
+            >
+              1
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Total minutes
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-minutes"
+            >
+              30
+            </span>
+          </div>
+        </div>
+        <p
+          class="text-muted"
+        >
+          No data in this range.
+        </p>
+      </div>
+      <div
+        class="dashboard-card form-card"
+      >
+        <h3>
+          Record Daily Study Minutes
+        </h3>
+        <form
+          class="form-grid"
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="entry-date"
+              >
+                Date
+              </label>
+              <input
+                id="entry-date"
+                required=""
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="minutes"
+              >
+                Minutes Studied
+              </label>
+              <input
+                id="minutes"
+                max="960"
+                min="1"
+                required=""
+                type="number"
+                value="30"
+              />
+            </div>
+          </div>
+          <button
+            class="btn-primary"
+            data-testid="record-entry-btn"
+            type="submit"
+          >
+            Record Minutes
+          </button>
+        </form>
+      </div>
+      <div
+        class="list-section"
+      >
+        <h3>
+          Recorded Daily Habits
+        </h3>
+        <div
+          class="entries-table-container"
+        >
+          <table
+            class="entries-table"
+            data-testid="entries-table"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Date
+                </th>
+                <th>
+                  Minutes
+                </th>
+                <th>
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                data-testid="entry-row-1"
+              >
+                <td>
+                  2026-12-10
+                </td>
+                <td>
+                  30
+                   mins
+                </td>
+                <td
+                  class="entry-actions"
+                >
+                  <button
+                    aria-label="Edit entry 2026-12-10"
+                    class="btn-secondary btn-sm"
+                    type="button"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    aria-label="Delete entry 2026-12-10"
+                    class="btn-danger btn-sm"
+                    type="button"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/tests/reminders.test.jsx:134:18
+    132|     renderPage();
+    133|     await loaded();
+    134|     await screen.findByText('No reminders yet.');
+       |                  ^
+    135|     const user = userEvent.setup();
+    136|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/tests/reminders.test.jsx > TEST-F15-12 (UI) — reminders card on goal detail page > 12d: a 400 on time shows "Enter a time as HH:MM (24-hour)." and keeps the current list
+TestingLibraryElementError: Unable to find an element with the text: Mon 08:00. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="page-container goal-detail-page"
+    >
+      <div
+        class="detail-breadcrumb"
+      >
+        <a
+          data-discover="true"
+          href="/goals"
+        >
+          ← Back to Goals
+        </a>
+      </div>
+      <header
+        class="page-header"
+      >
+        <div
+          class="header-with-status"
+        >
+          <h1>
+            Reading
+          </h1>
+          <span
+            class="status-tag tag-active"
+          >
+            active
+          </span>
+        </div>
+        <p
+          class="page-subtitle"
+        >
+          Allowed per day: 
+          10
+          –
+          120
+           mins | 
+          Period: 
+          2026-12-01
+           to 
+          2027-01-09
+           | Target: 
+          600
+           mins
+        </p>
+      </header>
+      <button
+        class="btn-secondary goal-edit-btn"
+        type="button"
+      >
+        Edit goal
+      </button>
+      <div
+        class="dashboard-card progress-card"
+        data-testid="progress-summary"
+      >
+        <h3>
+          Overall Progress
+        </h3>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Completed
+            </span>
+            <span
+              class="metric-value"
+              data-testid="total-minutes"
+            >
+              30
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Target
+            </span>
+            <span
+              class="metric-value"
+            >
+              600
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Progress
+            </span>
+            <span
+              class="metric-value metric-percent"
+              data-testid="progress-percent"
+            >
+              5%
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Current streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="current-streak"
+            >
+              1 day
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Longest streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="longest-streak"
+            >
+              1 day
+            </span>
+          </div>
+        </div>
+        <div
+          class="progress-bar-container"
+        >
+          <div
+            class="progress-bar-fill"
+            style="width: 5%;"
+          />
+        </div>
+      </div>
+      <div
+        class="dashboard-card summary-card"
+        data-testid="summary-card"
+      >
+        <h3>
+          Summary
+        </h3>
+        <form
+          class="summary-filter"
+          novalidate=""
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryFrom"
+              >
+                From
+              </label>
+              <input
+                id="summaryFrom"
+                type="date"
+                value="2026-12-01"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryTo"
+              >
+                To
+              </label>
+              <input
+                id="summaryTo"
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+          </div>
+          <div
+            class="summary-actions"
+          >
+            <button
+              class="btn-primary"
+              type="submit"
+            >
+              Apply
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Status
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-status"
+            >
+              Active
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Days recorded
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-days"
+            >
+              1
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Total minutes
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-minutes"
+            >
+              30
+            </span>
+          </div>
+        </div>
+        <p
+          class="text-muted"
+        >
+          No data in this range.
+        </p>
+      </div>
+      <div
+        class="dashboard-card form-card"
+      >
+        <h3>
+          Record Daily Study Minutes
+        </h3>
+        <form
+          class="form-grid"
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="entry-date"
+              >
+                Date
+              </label>
+              <input
+                id="entry-date"
+                required=""
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="minutes"
+              >
+                Minutes Studied
+              </label>
+              <input
+                id="minutes"
+                max="960"
+                min="1"
+                required=""
+                type="number"
+                value="30"
+              />
+            </div>
+          </div>
+          <button
+            class="btn-primary"
+            data-testid="record-entry-btn"
+            type="submit"
+          >
+            Record Minutes
+          </button>
+        </form>
+      </div>
+      <div
+        class="list-section"
+      >
+        <h3>
+          Recorded Daily Habits
+        </h3>
+        <div
+          class="entries-table-container"
+        >
+          <table
+            class="entries-table"
+            data-testid="entries-table"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Date
+                </th>
+                <th>
+                  Minutes
+                </th>
+                <th>
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                data-testid="entry-row-1"
+              >
+                <td>
+                  2026-12-10
+                </td>
+                <td>
+                  30
+                   mins
+                </td>
+                <td
+                  class="entry-actions"
+                >
+                  <button
+                    aria-label="Edit entry 2026-12-10"
+                    class="btn-secondary btn-sm"
+                    type="button"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    aria-label="Delete entry 2026-12-10"
+                    class="btn-danger btn-sm"
+                    type="button"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="page-container goal-detail-page"
+    >
+      <div
+        class="detail-breadcrumb"
+      >
+        <a
+          data-discover="true"
+          href="/goals"
+        >
+          ← Back to Goals
+        </a>
+      </div>
+      <header
+        class="page-header"
+      >
+        <div
+          class="header-with-status"
+        >
+          <h1>
+            Reading
+          </h1>
+          <span
+            class="status-tag tag-active"
+          >
+            active
+          </span>
+        </div>
+        <p
+          class="page-subtitle"
+        >
+          Allowed per day: 
+          10
+          –
+          120
+           mins | 
+          Period: 
+          2026-12-01
+           to 
+          2027-01-09
+           | Target: 
+          600
+           mins
+        </p>
+      </header>
+      <button
+        class="btn-secondary goal-edit-btn"
+        type="button"
+      >
+        Edit goal
+      </button>
+      <div
+        class="dashboard-card progress-card"
+        data-testid="progress-summary"
+      >
+        <h3>
+          Overall Progress
+        </h3>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Completed
+            </span>
+            <span
+              class="metric-value"
+              data-testid="total-minutes"
+            >
+              30
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Target
+            </span>
+            <span
+              class="metric-value"
+            >
+              600
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Progress
+            </span>
+            <span
+              class="metric-value metric-percent"
+              data-testid="progress-percent"
+            >
+              5%
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Current streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="current-streak"
+            >
+              1 day
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Longest streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="longest-streak"
+            >
+              1 day
+            </span>
+          </div>
+        </div>
+        <div
+          class="progress-bar-container"
+        >
+          <div
+            class="progress-bar-fill"
+            style="width: 5%;"
+          />
+        </div>
+      </div>
+      <div
+        class="dashboard-card summary-card"
+        data-testid="summary-card"
+      >
+        <h3>
+          Summary
+        </h3>
+        <form
+          class="summary-filter"
+          novalidate=""
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryFrom"
+              >
+                From
+              </label>
+              <input
+                id="summaryFrom"
+                type="date"
+                value="2026-12-01"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryTo"
+              >
+                To
+              </label>
+              <input
+                id="summaryTo"
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+          </div>
+          <div
+            class="summary-actions"
+          >
+            <button
+              class="btn-primary"
+              type="submit"
+            >
+              Apply
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Status
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-status"
+            >
+              Active
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Days recorded
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-days"
+            >
+              1
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Total minutes
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-minutes"
+            >
+              30
+            </span>
+          </div>
+        </div>
+        <p
+          class="text-muted"
+        >
+          No data in this range.
+        </p>
+      </div>
+      <div
+        class="dashboard-card form-card"
+      >
+        <h3>
+          Record Daily Study Minutes
+        </h3>
+        <form
+          class="form-grid"
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="entry-date"
+              >
+                Date
+              </label>
+              <input
+                id="entry-date"
+                required=""
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="minutes"
+              >
+                Minutes Studied
+              </label>
+              <input
+                id="minutes"
+                max="960"
+                min="1"
+                required=""
+                type="number"
+                value="30"
+              />
+            </div>
+          </div>
+          <button
+            class="btn-primary"
+            data-testid="record-entry-btn"
+            type="submit"
+          >
+            Record Minutes
+          </button>
+        </form>
+      </div>
+      <div
+        class="list-section"
+      >
+        <h3>
+          Recorded Daily Habits
+        </h3>
+        <div
+          class="entries-table-container"
+        >
+          <table
+            class="entries-table"
+            data-testid="entries-table"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Date
+                </th>
+                <th>
+                  Minutes
+                </th>
+                <th>
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                data-testid="entry-row-1"
+              >
+                <td>
+                  2026-12-10
+                </td>
+                <td>
+                  30
+                   mins
+                </td>
+                <td
+                  class="entry-actions"
+                >
+                  <button
+                    aria-label="Edit entry 2026-12-10"
+                    class="btn-secondary btn-sm"
+                    type="button"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    aria-label="Delete entry 2026-12-10"
+                    class="btn-danger btn-sm"
+                    type="button"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/tests/reminders.test.jsx:155:18
+    153|     renderPage();
+    154|     await loaded();
+    155|     await screen.findByText('Mon 08:00');
+       |                  ^
+    156|     const user = userEvent.setup();
+    157|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/tests/reminders.test.jsx > TEST-F15-12 (UI) — reminders card on goal detail page > 12e: a 409 shows the duplicate/ended message and reloads the list
+TestingLibraryElementError: Unable to find an element with the text: Mon 08:00. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="page-container goal-detail-page"
+    >
+      <div
+        class="detail-breadcrumb"
+      >
+        <a
+          data-discover="true"
+          href="/goals"
+        >
+          ← Back to Goals
+        </a>
+      </div>
+      <header
+        class="page-header"
+      >
+        <div
+          class="header-with-status"
+        >
+          <h1>
+            Reading
+          </h1>
+          <span
+            class="status-tag tag-active"
+          >
+            active
+          </span>
+        </div>
+        <p
+          class="page-subtitle"
+        >
+          Allowed per day: 
+          10
+          –
+          120
+           mins | 
+          Period: 
+          2026-12-01
+           to 
+          2027-01-09
+           | Target: 
+          600
+           mins
+        </p>
+      </header>
+      <button
+        class="btn-secondary goal-edit-btn"
+        type="button"
+      >
+        Edit goal
+      </button>
+      <div
+        class="dashboard-card progress-card"
+        data-testid="progress-summary"
+      >
+        <h3>
+          Overall Progress
+        </h3>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Completed
+            </span>
+            <span
+              class="metric-value"
+              data-testid="total-minutes"
+            >
+              30
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Target
+            </span>
+            <span
+              class="metric-value"
+            >
+              600
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Progress
+            </span>
+            <span
+              class="metric-value metric-percent"
+              data-testid="progress-percent"
+            >
+              5%
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Current streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="current-streak"
+            >
+              1 day
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Longest streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="longest-streak"
+            >
+              1 day
+            </span>
+          </div>
+        </div>
+        <div
+          class="progress-bar-container"
+        >
+          <div
+            class="progress-bar-fill"
+            style="width: 5%;"
+          />
+        </div>
+      </div>
+      <div
+        class="dashboard-card summary-card"
+        data-testid="summary-card"
+      >
+        <h3>
+          Summary
+        </h3>
+        <form
+          class="summary-filter"
+          novalidate=""
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryFrom"
+              >
+                From
+              </label>
+              <input
+                id="summaryFrom"
+                type="date"
+                value="2026-12-01"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryTo"
+              >
+                To
+              </label>
+              <input
+                id="summaryTo"
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+          </div>
+          <div
+            class="summary-actions"
+          >
+            <button
+              class="btn-primary"
+              type="submit"
+            >
+              Apply
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Status
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-status"
+            >
+              Active
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Days recorded
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-days"
+            >
+              1
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Total minutes
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-minutes"
+            >
+              30
+            </span>
+          </div>
+        </div>
+        <p
+          class="text-muted"
+        >
+          No data in this range.
+        </p>
+      </div>
+      <div
+        class="dashboard-card form-card"
+      >
+        <h3>
+          Record Daily Study Minutes
+        </h3>
+        <form
+          class="form-grid"
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="entry-date"
+              >
+                Date
+              </label>
+              <input
+                id="entry-date"
+                required=""
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="minutes"
+              >
+                Minutes Studied
+              </label>
+              <input
+                id="minutes"
+                max="960"
+                min="1"
+                required=""
+                type="number"
+                value="30"
+              />
+            </div>
+          </div>
+          <button
+            class="btn-primary"
+            data-testid="record-entry-btn"
+            type="submit"
+          >
+            Record Minutes
+          </button>
+        </form>
+      </div>
+      <div
+        class="list-section"
+      >
+        <h3>
+          Recorded Daily Habits
+        </h3>
+        <div
+          class="entries-table-container"
+        >
+          <table
+            class="entries-table"
+            data-testid="entries-table"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Date
+                </th>
+                <th>
+                  Minutes
+                </th>
+                <th>
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                data-testid="entry-row-1"
+              >
+                <td>
+                  2026-12-10
+                </td>
+                <td>
+                  30
+                   mins
+                </td>
+                <td
+                  class="entry-actions"
+                >
+                  <button
+                    aria-label="Edit entry 2026-12-10"
+                    class="btn-secondary btn-sm"
+                    type="button"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    aria-label="Delete entry 2026-12-10"
+                    class="btn-danger btn-sm"
+                    type="button"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="page-container goal-detail-page"
+    >
+      <div
+        class="detail-breadcrumb"
+      >
+        <a
+          data-discover="true"
+          href="/goals"
+        >
+          ← Back to Goals
+        </a>
+      </div>
+      <header
+        class="page-header"
+      >
+        <div
+          class="header-with-status"
+        >
+          <h1>
+            Reading
+          </h1>
+          <span
+            class="status-tag tag-active"
+          >
+            active
+          </span>
+        </div>
+        <p
+          class="page-subtitle"
+        >
+          Allowed per day: 
+          10
+          –
+          120
+           mins | 
+          Period: 
+          2026-12-01
+           to 
+          2027-01-09
+           | Target: 
+          600
+           mins
+        </p>
+      </header>
+      <button
+        class="btn-secondary goal-edit-btn"
+        type="button"
+      >
+        Edit goal
+      </button>
+      <div
+        class="dashboard-card progress-card"
+        data-testid="progress-summary"
+      >
+        <h3>
+          Overall Progress
+        </h3>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Completed
+            </span>
+            <span
+              class="metric-value"
+              data-testid="total-minutes"
+            >
+              30
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Target
+            </span>
+            <span
+              class="metric-value"
+            >
+              600
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Progress
+            </span>
+            <span
+              class="metric-value metric-percent"
+              data-testid="progress-percent"
+            >
+              5%
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Current streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="current-streak"
+            >
+              1 day
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Longest streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="longest-streak"
+            >
+              1 day
+            </span>
+          </div>
+        </div>
+        <div
+          class="progress-bar-container"
+        >
+          <div
+            class="progress-bar-fill"
+            style="width: 5%;"
+          />
+        </div>
+      </div>
+      <div
+        class="dashboard-card summary-card"
+        data-testid="summary-card"
+      >
+        <h3>
+          Summary
+        </h3>
+        <form
+          class="summary-filter"
+          novalidate=""
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryFrom"
+              >
+                From
+              </label>
+              <input
+                id="summaryFrom"
+                type="date"
+                value="2026-12-01"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryTo"
+              >
+                To
+              </label>
+              <input
+                id="summaryTo"
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+          </div>
+          <div
+            class="summary-actions"
+          >
+            <button
+              class="btn-primary"
+              type="submit"
+            >
+              Apply
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Status
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-status"
+            >
+              Active
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Days recorded
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-days"
+            >
+              1
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Total minutes
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-minutes"
+            >
+              30
+            </span>
+          </div>
+        </div>
+        <p
+          class="text-muted"
+        >
+          No data in this range.
+        </p>
+      </div>
+      <div
+        class="dashboard-card form-card"
+      >
+        <h3>
+          Record Daily Study Minutes
+        </h3>
+        <form
+          class="form-grid"
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="entry-date"
+              >
+                Date
+              </label>
+              <input
+                id="entry-date"
+                required=""
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="minutes"
+              >
+                Minutes Studied
+              </label>
+              <input
+                id="minutes"
+                max="960"
+                min="1"
+                required=""
+                type="number"
+                value="30"
+              />
+            </div>
+          </div>
+          <button
+            class="btn-primary"
+            data-testid="record-entry-btn"
+            type="submit"
+          >
+            Record Minutes
+          </button>
+        </form>
+      </div>
+      <div
+        class="list-section"
+      >
+        <h3>
+          Recorded Daily Habits
+        </h3>
+        <div
+          class="entries-table-container"
+        >
+          <table
+            class="entries-table"
+            data-testid="entries-table"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Date
+                </th>
+                <th>
+                  Minutes
+                </th>
+                <th>
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                data-testid="entry-row-1"
+              >
+                <td>
+                  2026-12-10
+                </td>
+                <td>
+                  30
+                   mins
+                </td>
+                <td
+                  class="entry-actions"
+                >
+                  <button
+                    aria-label="Edit entry 2026-12-10"
+                    class="btn-secondary btn-sm"
+                    type="button"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    aria-label="Delete entry 2026-12-10"
+                    class="btn-danger btn-sm"
+                    type="button"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/tests/reminders.test.jsx:171:18
+    169|     renderPage();
+    170|     await loaded();
+    171|     await screen.findByText('Mon 08:00');
+       |                  ^
+    172|     const callsBefore = goalApi.getGoalReminders.mock.calls.length;
+    173|     const user = userEvent.setup();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/tests/reminders.test.jsx > TEST-F15-12 (UI) — reminders card on goal detail page > 12f: "Remove reminder Mon 08:00" deletes without asking to confirm and the row goes away
+TestingLibraryElementError: Unable to find an element with the text: Mon 08:00. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="page-container goal-detail-page"
+    >
+      <div
+        class="detail-breadcrumb"
+      >
+        <a
+          data-discover="true"
+          href="/goals"
+        >
+          ← Back to Goals
+        </a>
+      </div>
+      <header
+        class="page-header"
+      >
+        <div
+          class="header-with-status"
+        >
+          <h1>
+            Reading
+          </h1>
+          <span
+            class="status-tag tag-active"
+          >
+            active
+          </span>
+        </div>
+        <p
+          class="page-subtitle"
+        >
+          Allowed per day: 
+          10
+          –
+          120
+           mins | 
+          Period: 
+          2026-12-01
+           to 
+          2027-01-09
+           | Target: 
+          600
+           mins
+        </p>
+      </header>
+      <button
+        class="btn-secondary goal-edit-btn"
+        type="button"
+      >
+        Edit goal
+      </button>
+      <div
+        class="dashboard-card progress-card"
+        data-testid="progress-summary"
+      >
+        <h3>
+          Overall Progress
+        </h3>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Completed
+            </span>
+            <span
+              class="metric-value"
+              data-testid="total-minutes"
+            >
+              30
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Target
+            </span>
+            <span
+              class="metric-value"
+            >
+              600
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Progress
+            </span>
+            <span
+              class="metric-value metric-percent"
+              data-testid="progress-percent"
+            >
+              5%
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Current streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="current-streak"
+            >
+              1 day
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Longest streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="longest-streak"
+            >
+              1 day
+            </span>
+          </div>
+        </div>
+        <div
+          class="progress-bar-container"
+        >
+          <div
+            class="progress-bar-fill"
+            style="width: 5%;"
+          />
+        </div>
+      </div>
+      <div
+        class="dashboard-card summary-card"
+        data-testid="summary-card"
+      >
+        <h3>
+          Summary
+        </h3>
+        <form
+          class="summary-filter"
+          novalidate=""
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryFrom"
+              >
+                From
+              </label>
+              <input
+                id="summaryFrom"
+                type="date"
+                value="2026-12-01"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryTo"
+              >
+                To
+              </label>
+              <input
+                id="summaryTo"
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+          </div>
+          <div
+            class="summary-actions"
+          >
+            <button
+              class="btn-primary"
+              type="submit"
+            >
+              Apply
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Status
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-status"
+            >
+              Active
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Days recorded
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-days"
+            >
+              1
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Total minutes
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-minutes"
+            >
+              30
+            </span>
+          </div>
+        </div>
+        <p
+          class="text-muted"
+        >
+          No data in this range.
+        </p>
+      </div>
+      <div
+        class="dashboard-card form-card"
+      >
+        <h3>
+          Record Daily Study Minutes
+        </h3>
+        <form
+          class="form-grid"
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="entry-date"
+              >
+                Date
+              </label>
+              <input
+                id="entry-date"
+                required=""
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="minutes"
+              >
+                Minutes Studied
+              </label>
+              <input
+                id="minutes"
+                max="960"
+                min="1"
+                required=""
+                type="number"
+                value="30"
+              />
+            </div>
+          </div>
+          <button
+            class="btn-primary"
+            data-testid="record-entry-btn"
+            type="submit"
+          >
+            Record Minutes
+          </button>
+        </form>
+      </div>
+      <div
+        class="list-section"
+      >
+        <h3>
+          Recorded Daily Habits
+        </h3>
+        <div
+          class="entries-table-container"
+        >
+          <table
+            class="entries-table"
+            data-testid="entries-table"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Date
+                </th>
+                <th>
+                  Minutes
+                </th>
+                <th>
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                data-testid="entry-row-1"
+              >
+                <td>
+                  2026-12-10
+                </td>
+                <td>
+                  30
+                   mins
+                </td>
+                <td
+                  class="entry-actions"
+                >
+                  <button
+                    aria-label="Edit entry 2026-12-10"
+                    class="btn-secondary btn-sm"
+                    type="button"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    aria-label="Delete entry 2026-12-10"
+                    class="btn-danger btn-sm"
+                    type="button"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="page-container goal-detail-page"
+    >
+      <div
+        class="detail-breadcrumb"
+      >
+        <a
+          data-discover="true"
+          href="/goals"
+        >
+          ← Back to Goals
+        </a>
+      </div>
+      <header
+        class="page-header"
+      >
+        <div
+          class="header-with-status"
+        >
+          <h1>
+            Reading
+          </h1>
+          <span
+            class="status-tag tag-active"
+          >
+            active
+          </span>
+        </div>
+        <p
+          class="page-subtitle"
+        >
+          Allowed per day: 
+          10
+          –
+          120
+           mins | 
+          Period: 
+          2026-12-01
+           to 
+          2027-01-09
+           | Target: 
+          600
+           mins
+        </p>
+      </header>
+      <button
+        class="btn-secondary goal-edit-btn"
+        type="button"
+      >
+        Edit goal
+      </button>
+      <div
+        class="dashboard-card progress-card"
+        data-testid="progress-summary"
+      >
+        <h3>
+          Overall Progress
+        </h3>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Completed
+            </span>
+            <span
+              class="metric-value"
+              data-testid="total-minutes"
+            >
+              30
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Target
+            </span>
+            <span
+              class="metric-value"
+            >
+              600
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Progress
+            </span>
+            <span
+              class="metric-value metric-percent"
+              data-testid="progress-percent"
+            >
+              5%
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Current streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="current-streak"
+            >
+              1 day
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Longest streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="longest-streak"
+            >
+              1 day
+            </span>
+          </div>
+        </div>
+        <div
+          class="progress-bar-container"
+        >
+          <div
+            class="progress-bar-fill"
+            style="width: 5%;"
+          />
+        </div>
+      </div>
+      <div
+        class="dashboard-card summary-card"
+        data-testid="summary-card"
+      >
+        <h3>
+          Summary
+        </h3>
+        <form
+          class="summary-filter"
+          novalidate=""
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryFrom"
+              >
+                From
+              </label>
+              <input
+                id="summaryFrom"
+                type="date"
+                value="2026-12-01"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryTo"
+              >
+                To
+              </label>
+              <input
+                id="summaryTo"
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+          </div>
+          <div
+            class="summary-actions"
+          >
+            <button
+              class="btn-primary"
+              type="submit"
+            >
+              Apply
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Status
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-status"
+            >
+              Active
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Days recorded
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-days"
+            >
+              1
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Total minutes
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-minutes"
+            >
+              30
+            </span>
+          </div>
+        </div>
+        <p
+          class="text-muted"
+        >
+          No data in this range.
+        </p>
+      </div>
+      <div
+        class="dashboard-card form-card"
+      >
+        <h3>
+          Record Daily Study Minutes
+        </h3>
+        <form
+          class="form-grid"
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="entry-date"
+              >
+                Date
+              </label>
+              <input
+                id="entry-date"
+                required=""
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="minutes"
+              >
+                Minutes Studied
+              </label>
+              <input
+                id="minutes"
+                max="960"
+                min="1"
+                required=""
+                type="number"
+                value="30"
+              />
+            </div>
+          </div>
+          <button
+            class="btn-primary"
+            data-testid="record-entry-btn"
+            type="submit"
+          >
+            Record Minutes
+          </button>
+        </form>
+      </div>
+      <div
+        class="list-section"
+      >
+        <h3>
+          Recorded Daily Habits
+        </h3>
+        <div
+          class="entries-table-container"
+        >
+          <table
+            class="entries-table"
+            data-testid="entries-table"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Date
+                </th>
+                <th>
+                  Minutes
+                </th>
+                <th>
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                data-testid="entry-row-1"
+              >
+                <td>
+                  2026-12-10
+                </td>
+                <td>
+                  30
+                   mins
+                </td>
+                <td
+                  class="entry-actions"
+                >
+                  <button
+                    aria-label="Edit entry 2026-12-10"
+                    class="btn-secondary btn-sm"
+                    type="button"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    aria-label="Delete entry 2026-12-10"
+                    class="btn-danger btn-sm"
+                    type="button"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/tests/reminders.test.jsx:191:18
+    189|     renderPage();
+    190|     await loaded();
+    191|     await screen.findByText('Mon 08:00');
+       |                  ^
+    192|     const user = userEvent.setup();
+    193|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/tests/reminders.test.jsx > TEST-F15-12 (UI) — reminders card on goal detail page > 12g: an ended goal shows the list but no add form and no Remove buttons
+TestingLibraryElementError: Unable to find an element with the text: Mon 08:00. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="page-container goal-detail-page"
+    >
+      <div
+        class="detail-breadcrumb"
+      >
+        <a
+          data-discover="true"
+          href="/goals"
+        >
+          ← Back to Goals
+        </a>
+      </div>
+      <header
+        class="page-header"
+      >
+        <div
+          class="header-with-status"
+        >
+          <h1>
+            Reading
+          </h1>
+          <span
+            class="status-tag tag-ended"
+          >
+            ended
+          </span>
+        </div>
+        <p
+          class="page-subtitle"
+        >
+          Allowed per day: 
+          10
+          –
+          120
+           mins | 
+          Period: 
+          2026-12-01
+           to 
+          2026-12-10
+           | Target: 
+          600
+           mins
+        </p>
+      </header>
+      <div
+        class="dashboard-card progress-card"
+        data-testid="progress-summary"
+      >
+        <h3>
+          Overall Progress
+        </h3>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Completed
+            </span>
+            <span
+              class="metric-value"
+              data-testid="total-minutes"
+            >
+              30
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Target
+            </span>
+            <span
+              class="metric-value"
+            >
+              600
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Progress
+            </span>
+            <span
+              class="metric-value metric-percent"
+              data-testid="progress-percent"
+            >
+              5%
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Current streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="current-streak"
+            >
+              1 day
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Longest streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="longest-streak"
+            >
+              1 day
+            </span>
+          </div>
+        </div>
+        <div
+          class="progress-bar-container"
+        >
+          <div
+            class="progress-bar-fill"
+            style="width: 5%;"
+          />
+        </div>
+      </div>
+      <div
+        class="dashboard-card summary-card"
+        data-testid="summary-card"
+      >
+        <h3>
+          Summary
+        </h3>
+        <form
+          class="summary-filter"
+          novalidate=""
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryFrom"
+              >
+                From
+              </label>
+              <input
+                id="summaryFrom"
+                type="date"
+                value="2026-12-01"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryTo"
+              >
+                To
+              </label>
+              <input
+                id="summaryTo"
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+          </div>
+          <div
+            class="summary-actions"
+          >
+            <button
+              class="btn-primary"
+              type="submit"
+            >
+              Apply
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Status
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-status"
+            >
+              Ended
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Days recorded
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-days"
+            >
+              1
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Total minutes
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-minutes"
+            >
+              30
+            </span>
+          </div>
+        </div>
+        <p
+          class="text-muted"
+        >
+          No data in this range.
+        </p>
+      </div>
+      <div
+        class="dashboard-card form-card"
+      >
+        <h3>
+          Record Daily Study Minutes
+        </h3>
+        <p
+          class="text-muted"
+        >
+          This goal has ended (
+          2026-12-10
+          ). New entries cannot be added
+        </p>
+      </div>
+      <div
+        class="list-section"
+      >
+        <h3>
+          Recorded Daily Habits
+        </h3>
+        <div
+          class="entries-table-container"
+        >
+          <table
+            class="entries-table"
+            data-testid="entries-table"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Date
+                </th>
+                <th>
+                  Minutes
+                </th>
+                <th>
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                data-testid="entry-row-1"
+              >
+                <td>
+                  2026-12-10
+                </td>
+                <td>
+                  30
+                   mins
+                </td>
+                <td
+                  class="entry-actions"
+                />
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="page-container goal-detail-page"
+    >
+      <div
+        class="detail-breadcrumb"
+      >
+        <a
+          data-discover="true"
+          href="/goals"
+        >
+          ← Back to Goals
+        </a>
+      </div>
+      <header
+        class="page-header"
+      >
+        <div
+          class="header-with-status"
+        >
+          <h1>
+            Reading
+          </h1>
+          <span
+            class="status-tag tag-ended"
+          >
+            ended
+          </span>
+        </div>
+        <p
+          class="page-subtitle"
+        >
+          Allowed per day: 
+          10
+          –
+          120
+           mins | 
+          Period: 
+          2026-12-01
+           to 
+          2026-12-10
+           | Target: 
+          600
+           mins
+        </p>
+      </header>
+      <div
+        class="dashboard-card progress-card"
+        data-testid="progress-summary"
+      >
+        <h3>
+          Overall Progress
+        </h3>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Completed
+            </span>
+            <span
+              class="metric-value"
+              data-testid="total-minutes"
+            >
+              30
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Target
+            </span>
+            <span
+              class="metric-value"
+            >
+              600
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Progress
+            </span>
+            <span
+              class="metric-value metric-percent"
+              data-testid="progress-percent"
+            >
+              5%
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Current streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="current-streak"
+            >
+              1 day
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Longest streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="longest-streak"
+            >
+              1 day
+            </span>
+          </div>
+        </div>
+        <div
+          class="progress-bar-container"
+        >
+          <div
+            class="progress-bar-fill"
+            style="width: 5%;"
+          />
+        </div>
+      </div>
+      <div
+        class="dashboard-card summary-card"
+        data-testid="summary-card"
+      >
+        <h3>
+          Summary
+        </h3>
+        <form
+          class="summary-filter"
+          novalidate=""
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryFrom"
+              >
+                From
+              </label>
+              <input
+                id="summaryFrom"
+                type="date"
+                value="2026-12-01"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryTo"
+              >
+                To
+              </label>
+              <input
+                id="summaryTo"
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+          </div>
+          <div
+            class="summary-actions"
+          >
+            <button
+              class="btn-primary"
+              type="submit"
+            >
+              Apply
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Status
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-status"
+            >
+              Ended
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Days recorded
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-days"
+            >
+              1
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Total minutes
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-minutes"
+            >
+              30
+            </span>
+          </div>
+        </div>
+        <p
+          class="text-muted"
+        >
+          No data in this range.
+        </p>
+      </div>
+      <div
+        class="dashboard-card form-card"
+      >
+        <h3>
+          Record Daily Study Minutes
+        </h3>
+        <p
+          class="text-muted"
+        >
+          This goal has ended (
+          2026-12-10
+          ). New entries cannot be added
+        </p>
+      </div>
+      <div
+        class="list-section"
+      >
+        <h3>
+          Recorded Daily Habits
+        </h3>
+        <div
+          class="entries-table-container"
+        >
+          <table
+            class="entries-table"
+            data-testid="entries-table"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Date
+                </th>
+                <th>
+                  Minutes
+                </th>
+                <th>
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                data-testid="entry-row-1"
+              >
+                <td>
+                  2026-12-10
+                </td>
+                <td>
+                  30
+                   mins
+                </td>
+                <td
+                  class="entry-actions"
+                />
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/tests/reminders.test.jsx:208:25
+    206|     await loaded();
+    207|
+    208|     expect(await screen.findByText('Mon 08:00')).toBeInTheDocument();
+       |                         ^
+    209|     expect(screen.queryByRole('button', { name: 'Add reminder' })).not…
+    210|     expect(screen.queryByLabelText('Reminder day')).not.toBeInTheDocum…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/tests/reminders.test.jsx > TEST-F15-12 (UI) — reminders card on goal detail page > 12h: when loading reminders fails the card says so and progress and entries still show
+TestingLibraryElementError: Unable to find an element with the text: Reminders could not be loaded.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="page-container goal-detail-page"
+    >
+      <div
+        class="detail-breadcrumb"
+      >
+        <a
+          data-discover="true"
+          href="/goals"
+        >
+          ← Back to Goals
+        </a>
+      </div>
+      <header
+        class="page-header"
+      >
+        <div
+          class="header-with-status"
+        >
+          <h1>
+            Reading
+          </h1>
+          <span
+            class="status-tag tag-active"
+          >
+            active
+          </span>
+        </div>
+        <p
+          class="page-subtitle"
+        >
+          Allowed per day: 
+          10
+          –
+          120
+           mins | 
+          Period: 
+          2026-12-01
+           to 
+          2027-01-09
+           | Target: 
+          600
+           mins
+        </p>
+      </header>
+      <button
+        class="btn-secondary goal-edit-btn"
+        type="button"
+      >
+        Edit goal
+      </button>
+      <div
+        class="dashboard-card progress-card"
+        data-testid="progress-summary"
+      >
+        <h3>
+          Overall Progress
+        </h3>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Completed
+            </span>
+            <span
+              class="metric-value"
+              data-testid="total-minutes"
+            >
+              30
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Target
+            </span>
+            <span
+              class="metric-value"
+            >
+              600
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Progress
+            </span>
+            <span
+              class="metric-value metric-percent"
+              data-testid="progress-percent"
+            >
+              5%
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Current streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="current-streak"
+            >
+              1 day
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Longest streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="longest-streak"
+            >
+              1 day
+            </span>
+          </div>
+        </div>
+        <div
+          class="progress-bar-container"
+        >
+          <div
+            class="progress-bar-fill"
+            style="width: 5%;"
+          />
+        </div>
+      </div>
+      <div
+        class="dashboard-card summary-card"
+        data-testid="summary-card"
+      >
+        <h3>
+          Summary
+        </h3>
+        <form
+          class="summary-filter"
+          novalidate=""
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryFrom"
+              >
+                From
+              </label>
+              <input
+                id="summaryFrom"
+                type="date"
+                value="2026-12-01"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryTo"
+              >
+                To
+              </label>
+              <input
+                id="summaryTo"
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+          </div>
+          <div
+            class="summary-actions"
+          >
+            <button
+              class="btn-primary"
+              type="submit"
+            >
+              Apply
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Status
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-status"
+            >
+              Active
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Days recorded
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-days"
+            >
+              1
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Total minutes
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-minutes"
+            >
+              30
+            </span>
+          </div>
+        </div>
+        <p
+          class="text-muted"
+        >
+          No data in this range.
+        </p>
+      </div>
+      <div
+        class="dashboard-card form-card"
+      >
+        <h3>
+          Record Daily Study Minutes
+        </h3>
+        <form
+          class="form-grid"
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="entry-date"
+              >
+                Date
+              </label>
+              <input
+                id="entry-date"
+                required=""
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="minutes"
+              >
+                Minutes Studied
+              </label>
+              <input
+                id="minutes"
+                max="960"
+                min="1"
+                required=""
+                type="number"
+                value="30"
+              />
+            </div>
+          </div>
+          <button
+            class="btn-primary"
+            data-testid="record-entry-btn"
+            type="submit"
+          >
+            Record Minutes
+          </button>
+        </form>
+      </div>
+      <div
+        class="list-section"
+      >
+        <h3>
+          Recorded Daily Habits
+        </h3>
+        <div
+          class="entries-table-container"
+        >
+          <table
+            class="entries-table"
+            data-testid="entries-table"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Date
+                </th>
+                <th>
+                  Minutes
+                </th>
+                <th>
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                data-testid="entry-row-1"
+              >
+                <td>
+                  2026-12-10
+                </td>
+                <td>
+                  30
+                   mins
+                </td>
+                <td
+                  class="entry-actions"
+                >
+                  <button
+                    aria-label="Edit entry 2026-12-10"
+                    class="btn-secondary btn-sm"
+                    type="button"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    aria-label="Delete entry 2026-12-10"
+                    class="btn-danger btn-sm"
+                    type="button"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="page-container goal-detail-page"
+    >
+      <div
+        class="detail-breadcrumb"
+      >
+        <a
+          data-discover="true"
+          href="/goals"
+        >
+          ← Back to Goals
+        </a>
+      </div>
+      <header
+        class="page-header"
+      >
+        <div
+          class="header-with-status"
+        >
+          <h1>
+            Reading
+          </h1>
+          <span
+            class="status-tag tag-active"
+          >
+            active
+          </span>
+        </div>
+        <p
+          class="page-subtitle"
+        >
+          Allowed per day: 
+          10
+          –
+          120
+           mins | 
+          Period: 
+          2026-12-01
+           to 
+          2027-01-09
+           | Target: 
+          600
+           mins
+        </p>
+      </header>
+      <button
+        class="btn-secondary goal-edit-btn"
+        type="button"
+      >
+        Edit goal
+      </button>
+      <div
+        class="dashboard-card progress-card"
+        data-testid="progress-summary"
+      >
+        <h3>
+          Overall Progress
+        </h3>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Completed
+            </span>
+            <span
+              class="metric-value"
+              data-testid="total-minutes"
+            >
+              30
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Target
+            </span>
+            <span
+              class="metric-value"
+            >
+              600
+               mins
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Progress
+            </span>
+            <span
+              class="metric-value metric-percent"
+              data-testid="progress-percent"
+            >
+              5%
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Current streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="current-streak"
+            >
+              1 day
+            </span>
+          </div>
+          <div
+            class="metric-box metric-box-streak"
+          >
+            <span
+              class="metric-label"
+            >
+              Longest streak
+            </span>
+            <span
+              class="metric-value"
+              data-testid="longest-streak"
+            >
+              1 day
+            </span>
+          </div>
+        </div>
+        <div
+          class="progress-bar-container"
+        >
+          <div
+            class="progress-bar-fill"
+            style="width: 5%;"
+          />
+        </div>
+      </div>
+      <div
+        class="dashboard-card summary-card"
+        data-testid="summary-card"
+      >
+        <h3>
+          Summary
+        </h3>
+        <form
+          class="summary-filter"
+          novalidate=""
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryFrom"
+              >
+                From
+              </label>
+              <input
+                id="summaryFrom"
+                type="date"
+                value="2026-12-01"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="summaryTo"
+              >
+                To
+              </label>
+              <input
+                id="summaryTo"
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+          </div>
+          <div
+            class="summary-actions"
+          >
+            <button
+              class="btn-primary"
+              type="submit"
+            >
+              Apply
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+        <div
+          class="progress-metrics"
+        >
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Status
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-status"
+            >
+              Active
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Days recorded
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-days"
+            >
+              1
+            </span>
+          </div>
+          <div
+            class="metric-box"
+          >
+            <span
+              class="metric-label"
+            >
+              Total minutes
+            </span>
+            <span
+              class="metric-value"
+              data-testid="summary-minutes"
+            >
+              30
+            </span>
+          </div>
+        </div>
+        <p
+          class="text-muted"
+        >
+          No data in this range.
+        </p>
+      </div>
+      <div
+        class="dashboard-card form-card"
+      >
+        <h3>
+          Record Daily Study Minutes
+        </h3>
+        <form
+          class="form-grid"
+        >
+          <div
+            class="form-row"
+          >
+            <div
+              class="form-group"
+            >
+              <label
+                for="entry-date"
+              >
+                Date
+              </label>
+              <input
+                id="entry-date"
+                required=""
+                type="date"
+                value="2026-12-11"
+              />
+            </div>
+            <div
+              class="form-group"
+            >
+              <label
+                for="minutes"
+              >
+                Minutes Studied
+              </label>
+              <input
+                id="minutes"
+                max="960"
+                min="1"
+                required=""
+                type="number"
+                value="30"
+              />
+            </div>
+          </div>
+          <button
+            class="btn-primary"
+            data-testid="record-entry-btn"
+            type="submit"
+          >
+            Record Minutes
+          </button>
+        </form>
+      </div>
+      <div
+        class="list-section"
+      >
+        <h3>
+          Recorded Daily Habits
+        </h3>
+        <div
+          class="entries-table-container"
+        >
+          <table
+            class="entries-table"
+            data-testid="entries-table"
+          >
+            <thead>
+              <tr>
+                <th>
+                  Date
+                </th>
+                <th>
+                  Minutes
+                </th>
+                <th>
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                data-testid="entry-row-1"
+              >
+                <td>
+                  2026-12-10
+                </td>
+                <td>
+                  30
+                   mins
+                </td>
+                <td
+                  class="entry-actions"
+                >
+                  <button
+                    aria-label="Edit entry 2026-12-10"
+                    class="btn-secondary btn-sm"
+                    type="button"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    aria-label="Delete entry 2026-12-10"
+                    class="btn-danger btn-sm"
+                    type="button"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/tests/reminders.test.jsx:221:25
+    219|     await loaded();
+    220|
+    221|     expect(await screen.findByText('Reminders could not be loaded.')).…
+       |                         ^
+    222|     expect(screen.getByTestId('progress-percent')).toHaveTextContent('…
+    223|     expect(screen.getByTestId('entries-table')).toBeInTheDocument();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed | 10 passed (11)
+      Tests  8 failed | 59 passed (67)
+   Start at  11:25:00
+   Duration  9.59s (transform 978ms, setup 1.29s, import 2.80s, tests 17.81s, environment 8.79s)
+
