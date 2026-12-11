@@ -23,6 +23,9 @@ const FRIENDLY = {
   'invalid date': 'Choose a valid date.',
   'before from': 'End date must be on or after the start date.',
   'range too long': 'The date range can be at most 366 days.',
+  // F-15: ข้อความ 400 ของ POST /api/goals/:id/reminders
+  'integer 1 to 7 required': 'Choose a day of the week.',
+  'HH:MM (24-hour) required': 'Enter a time as HH:MM (24-hour).',
 };
 
 // ข้อความที่ต้องต่างกันตามชื่อ field (ใช้ก่อน FRIENDLY) เช่น "must not be in the past"

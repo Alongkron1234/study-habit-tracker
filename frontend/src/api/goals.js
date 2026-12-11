@@ -61,3 +61,16 @@ export async function deleteGoalEntry(goalId, entryId) {
 export async function updateGoal(goalId, data) {
   return apiClient(`/api/goals/${goalId}`, { method: 'PATCH', body: data });
 }
+
+// F-15: ตารางเตือนประจำสัปดาห์ของ goal (FR-16) — เก็บและแสดงเท่านั้น ไม่ส่งข้อความจริง
+export async function getGoalReminders(goalId) {
+  return apiClient(`/api/goals/${goalId}/reminders`, { method: 'GET' });
+}
+
+export async function createGoalReminder(goalId, data) {
+  return apiClient(`/api/goals/${goalId}/reminders`, { method: 'POST', body: data });
+}
+
+export async function deleteGoalReminder(goalId, reminderId) {
+  return apiClient(`/api/goals/${goalId}/reminders/${reminderId}`, { method: 'DELETE' });
+}
