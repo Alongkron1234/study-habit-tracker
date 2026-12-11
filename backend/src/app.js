@@ -83,6 +83,7 @@ function createApp(options = {}) {
   app.use('/api/templates', require('./routes/templates'));
   app.use('/api/goals',     require('./routes/goals'));
   app.use('/api/goals',     require('./routes/entries')); // F-05/F-06: /:id/entries, /:id/progress
+  app.use('/api/goals',     require('./routes/reminders')); // F-15: /:id/reminders
 
   if (typeof options.mountRoutes === 'function') {
     options.mountRoutes(app);

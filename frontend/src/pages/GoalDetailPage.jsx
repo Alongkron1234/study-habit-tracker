@@ -13,6 +13,7 @@ import {
 } from '../api/goals';
 import { getTemplates } from '../api/templates';
 import { LoadingSpinner, EmptyState, ErrorAlert } from '../components/StateFeedback';
+import { RemindersCard } from '../components/RemindersCard';
 import { friendlyFields } from '../lib/messages';
 
 const EDIT_WINDOW_DAYS = 7;
@@ -463,6 +464,9 @@ export function GoalDetailPage() {
           ></div>
         </div>
       </div>
+
+      {/* Reminders Card (F-15, FR-16): ถัดจาก Overall Progress; goal ที่จบแล้วดูได้อย่างเดียว */}
+      <RemindersCard goalId={id} readOnly={isEnded} />
 
       {/* Summary Card (F-14, FR-15) */}
       <div className="dashboard-card summary-card" data-testid="summary-card">

@@ -1,6 +1,6 @@
 # Contract: F-15 ตารางเตือน (Reminder Schedule)
 
-**Sprint:** 3 | **Issue:** (ยังไม่สร้าง) | **Branch:** `feature/f15-reminders` (contract); งาน implement ใช้ `feature/f15-reminders-impl`
+**Sprint:** 3 | **Issue:** #67 | **Branch:** `feature/f15-reminders` (contract); งาน implement ใช้ `feature/f15-reminders-impl`
 **อ้างอิง SRS:** FR-16, BR-05, BR-08, NFR-01, NFR-04, NFR-05, NFR-06
 **เวอร์ชัน:** 1.0 | **วันที่แก้ล่าสุด:** 2026-11-29
 **ผู้เขียน contract:** Alongkron1234 | **ผู้ review contract:** atiwit

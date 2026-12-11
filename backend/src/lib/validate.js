@@ -185,4 +185,44 @@ function validateEntryUpdate(body, template) {
   return { ok: Object.keys(fields).length === 0, fields };
 }
 
-module.exports = { validateTemplate, validateTemplateUpdate, validateGoal, validateGoalUpdate, validateEntry, validateEntryUpdate, MAX_TARGET_MINUTES };
+// F-15 S-3: "HH:MM" 24 ชั่วโมง 00:00 ถึง 23:59 ต้องมี 0 นำหน้า ไม่มีวินาที
+const REMINDER_TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+const REMINDER_FIELDS = ['day_of_week', 'time'];
+
+/**
+ * validateReminder — ตรวจ body ของ POST /api/goals/:id/reminders ตาม contract F-15 (S-2, S-3, S-12)
+ * รับเฉพาะ day_of_week (จำนวนเต็ม JSON 1–7) และ time ("HH:MM"); field อื่น → "not allowed"
+ * body ที่ไม่ใช่ object (null, สตริง, array) ถือเป็น {} จึงรายงานทั้งสอง field ที่ขาด
+ * @param {unknown} body — req.body
+ * @returns {{ ok: boolean, fields: object }} รายงานทุก field ที่ผิดพร้อมกัน
+ */
+function validateReminder(body) {
+  const b = body !== null && typeof body === 'object' && !Array.isArray(body) ? body : {};
+  const fields = {};
+
+  if (!isInt(b.day_of_week) || b.day_of_week < 1 || b.day_of_week > 7) {
+    fields.day_of_week = 'integer 1 to 7 required';
+  }
+  if (typeof b.time !== 'string' || !REMINDER_TIME.test(b.time)) {
+    fields.time = 'HH:MM (24-hour) required';
+  }
+  // S-12: กัน mass-assignment; defineProperty เพื่อให้ key อย่าง "__proto__" ถูกรายงานด้วย ไม่หายไปเงียบๆ
+  for (const key of Object.keys(b)) {
+    if (!REMINDER_FIELDS.includes(key)) {
+      Object.defineProperty(fields, key, { value: 'not allowed', enumerable: true, writable: true, configurable: true });
+    }
+  }
+
+  return { ok: Object.keys(fields).length === 0, fields };
+}
+
+module.exports = {
+  validateTemplate,
+  validateTemplateUpdate,
+  validateGoal,
+  validateGoalUpdate,
+  validateEntry,
+  validateEntryUpdate,
+  validateReminder,
+  MAX_TARGET_MINUTES,
+};
