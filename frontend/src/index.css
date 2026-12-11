@@ -582,3 +582,48 @@ body {
 .template-actions {
   margin-top: 0.75rem;
 }
+
+/* F-14: การ์ด Summary */
+.summary-card h3 {
+  margin-bottom: 1rem;
+}
+.summary-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+.summary-actions .btn-secondary {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+.summary-weeks {
+  margin-top: 1rem;
+}
+
+/* F-15: การ์ด Reminders */
+.reminders-card h3 {
+  margin-bottom: 0.5rem;
+}
+.reminders-note {
+  margin-bottom: 0.75rem;
+}
+.reminder-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+.reminder-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.reminder-slot {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.reminder-actions {
+  margin-top: 0.75rem;
+}

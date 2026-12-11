@@ -1,0 +1,2799 @@
+# F-14 UI RED run (tests written, implementation not added)
+# tested code: feature/f14-summary-filter-impl bc8085f
+# date: 2026-12-09 20:45 Asia/Bangkok | node v24.18.1
+# command: cd frontend && npx vitest run
+
+
+ RUN  v4.1.12 <repo>/frontend
+
+ ❯ src/tests/messages.test.js (9 tests | 1 failed) 12ms
+     × TEST-F14-10f: ข้อความ 400 ของสรุป (F-14 S-16) แปลเป็นภาษาอังกฤษ ไม่แสดงข้อความภายใน 6ms
+ ❯ src/tests/summary.test.jsx (5 tests | 5 failed) 5137ms
+     × 10a: shows status, days, minutes and one row per week from the API, with From/To filled in 1080ms
+     × 10b: Apply sends the chosen range and shows the new values; Reset asks for the default range 1015ms
+     × 10c: a 400 "before from" shows the translated message and keeps the previous summary 1012ms
+     × 10d: when the summary request fails the card says "Summary is unavailable." and the rest of the page works 1014ms
+     × 10e: recording an entry reloads the summary with the range that is currently filtered 1012ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/tests/messages.test.js > friendlyFieldError (UI polish) > TEST-F14-10f: ข้อความ 400 ของสรุป (F-14 S-16) แปลเป็นภาษาอังกฤษ ไม่แสดงข้อความภายใน
+AssertionError: expected 'invalid date' to be 'Choose a valid date.' // Object.is equality
+
+Expected: "Choose a valid date."
+Received: "invalid date"
+
+ ❯ src/tests/messages.test.js:56:67
+     54|
+     55|   it('TEST-F14-10f: ข้อความ 400 ของสรุป (F-14 S-16) แปลเป็นภาษาอังกฤษ …
+     56|     expect(friendlyFieldError('invalid date', undefined, 'from')).toBe…
+       |                                                                   ^
+     57|     expect(friendlyFieldError('invalid date', undefined, 'to')).toBe('…
+     58|     expect(friendlyFieldError('before from', undefined, 'to')).toBe('E…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/tests/summary.test.jsx > TEST-F14-10 (UI) — summary card on goal detail page > 10a: shows status, days, minutes and one row per week from the API, with From/To filled in
+TestingLibraryElementError: Unable to find an element by: [data-testid="summary-status"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"page-container goal-detail-page"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"detail-breadcrumb"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/goals"[39m
+        [36m>[39m
+          [0m← Back to Goals[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"page-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-with-status"[39m
+        [36m>[39m
+          [36m<h1>[39m
+            [0mReading[0m
+          [36m</h1>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"status-tag tag-active"[39m
+          [36m>[39m
+            [0mactive[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"page-subtitle"[39m
+        [36m>[39m
+          [0mAllowed per day: [0m
+          [0m10[0m
+          [0m–[0m
+          [0m120[0m
+          [0m mins | [0m
+          [0mPeriod: [0m
+          [0m2026-11-29[0m
+          [0m to [0m
+          [0m2027-01-07[0m
+          [0m | Target: [0m
+          [0m600[0m
+          [0m mins[0m
+        [36m</p>[39m
+      [36m</header>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn-secondary goal-edit-btn"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mEdit goal[0m
+      [36m</button>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"dashboard-card progress-card"[39m
+        [33mdata-testid[39m=[32m"progress-summary"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mOverall Progress[0m
+        [36m</h3>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"progress-metrics"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mCompleted[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"total-minutes"[39m
+            [36m>[39m
+              [0m30[0m
+              [0m mins[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mTarget[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+            [36m>[39m
+              [0m600[0m
+              [0m mins[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mProgress[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value metric-percent"[39m
+              [33mdata-testid[39m=[32m"progress-percent"[39m
+            [36m>[39m
+              [0m5%[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mCurrent streak[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"current-streak"[39m
+            [36m>[39m
+              [0m1 day[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mLongest streak[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"longest-streak"[39m
+            [36m>[39m
+              [0m1 day[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"progress-bar-container"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"progress-bar-fill"[39m
+            [33mstyle[39m=[32m"width: 5%;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"dashboard-card form-card"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mRecord Daily Study Minutes[0m
+        [36m</h3>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"form-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"form-row"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"form-group"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"entry-date"[39m
+              [36m>[39m
+                [0mDate[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mid[39m=[32m"entry-date"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m"2026-12-09"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"form-group"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"minutes"[39m
+              [36m>[39m
+                [0mMinutes Studied[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mid[39m=[32m"minutes"[39m
+                [33mmax[39m=[32m"960"[39m
+                [33mmin[39m=[32m"1"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"number"[39m
+                [33mvalue[39m=[32m"30"[39m
+              [36m/>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn-primary"[39m
+            [33mdata-testid[39m=[32m"record-entry-btn"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mRecord Minutes[0m
+          [36m</button>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"list-section"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mRecorded Daily Habits[0m
+        [36m</h3>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"entries-table-container"[39m
+        [36m>[39m
+          [36m<table[39m
+            [33mclass[39m=[32m"entries-table"[39m
+            [33mdata-testid[39m=[32m"entries-table"[39m
+          [36m>[39m
+            [36m<thead>[39m
+              [36m<tr>[39m
+                [36m<th>[39m
+                  [0mDate[0m
+                [36m</th>[39m
+                [36m<th>[39m
+                  [0mMinutes[0m
+                [36m</th>[39m
+                [36m<th>[39m
+                  [0mActions[0m
+                [36m</th>[39m
+              [36m</tr>[39m
+            [36m</thead>[39m
+            [36m<tbody>[39m
+              [36m<tr[39m
+                [33mdata-testid[39m=[32m"entry-row-1"[39m
+              [36m>[39m
+                [36m<td>[39m
+                  [0m2026-12-08[0m
+                [36m</td>[39m
+                [36m<td>[39m
+                  [0m30[0m
+                  [0m mins[0m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mclass[39m=[32m"entry-actions"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Edit entry 2026-12-08"[39m
+                    [33mclass[39m=[32m"btn-secondary btn-sm"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mEdit[0m
+                  [36m</button>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Delete entry 2026-12-08"[39m
+                    [33mclass[39m=[32m"btn-danger btn-sm"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mDelete[0m
+                  [36m</button>[39m
+                [36m</td>[39m
+              [36m</tr>[39m
+            [36m</tbody>[39m
+          [36m</table>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"page-container goal-detail-page"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"detail-breadcrumb"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/goals"[39m
+          [36m>[39m
+            [0m← Back to Goals[0m
+          [36m</a>[39m
+        [36m</div>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"page-header"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-with-status"[39m
+          [36m>[39m
+            [36m<h1>[39m
+              [0mReading[0m
+            [36m</h1>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"status-tag tag-active"[39m
+            [36m>[39m
+              [0mactive[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"page-subtitle"[39m
+          [36m>[39m
+            [0mAllowed per day: [0m
+            [0m10[0m
+            [0m–[0m
+            [0m120[0m
+            [0m mins | [0m
+            [0mPeriod: [0m
+            [0m2026-11-29[0m
+            [0m to [0m
+            [0m2027-01-07[0m
+            [0m | Target: [0m
+            [0m600[0m
+            [0m mins[0m
+          [36m</p>[39m
+        [36m</header>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"btn-secondary goal-edit-btn"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mEdit goal[0m
+        [36m</button>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dashboard-card progress-card"[39m
+          [33mdata-testid[39m=[32m"progress-summary"[39m
+        [36m>[39m
+          [36m<h3>[39m
+            [0mOverall Progress[0m
+          [36m</h3>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"progress-metrics"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mCompleted[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value"[39m
+                [33mdata-testid[39m=[32m"total-minutes"[39m
+              [36m>[39m
+                [0m30[0m
+                [0m mins[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mTarget[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value"[39m
+              [36m>[39m
+                [0m600[0m
+                [0m mins[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mProgress[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value metric-percent"[39m
+                [33mdata-testid[39m=[32m"progress-percent"[39m
+              [36m>[39m
+                [0m5%[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mCurrent streak[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value"[39m
+                [33mdata-testid[39m=[32m"current-streak"[39m
+              [36m>[39m
+                [0m1 day[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mLongest streak[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value"[39m
+                [33mdata-testid[39m=[32m"longest-streak"[39m
+              [36m>[39m
+                [0m1 day[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"progress-bar-container"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"progress-bar-fill"[39m
+              [33mstyle[39m=[32m"width: 5%;"[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dashboard-card form-card"[39m
+        [36m>[39m
+          [36m<h3>[39m
+            [0mRecord Daily Study Minutes[0m
+          [36m</h3>[39m
+          [36m<form[39m
+            [33mclass[39m=[32m"form-grid"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"form-row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"form-group"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mfor[39m=[32m"entry-date"[39m
+                [36m>[39m
+                  [0mDate[0m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33mid[39m=[32m"entry-date"[39m
+                  [33mrequired[39m=[32m""[39m
+                  [33mtype[39m=[32m"date"[39m
+                  [33mvalue[39m=[32m"2026-12-09"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"form-group"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mfor[39m=[32m"minutes"[39m
+                [36m>[39m
+                  [0mMinutes Studied[0m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33mid[39m=[32m"minutes"[39m
+                  [33mmax[39m=[32m"960"[39m
+                  [33mmin[39m=[32m"1"[39m
+                  [33mrequired[39m=[32m""[39m
+                  [33mtype[39m=[32m"number"[39m
+                  [33mvalue[39m=[32m"30"[39m
+                [36m/>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-primary"[39m
+              [33mdata-testid[39m=[32m"record-entry-btn"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mRecord Minutes[0m
+            [36m</button>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"list-section"[39m
+        [36m>[39m
+          [36m<h3>[39m
+            [0mRecorded Daily Habits[0m
+          [36m</h3>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"entries-table-container"[39m
+          [36m>[39m
+            [36m<table[39m
+              [33mclass[39m=[32m"entries-table"[39m
+              [33mdata-testid[39m=[32m"entries-table"[39m
+            [36m>[39m
+              [36m<thead>[39m
+                [36m<tr>[39m
+                  [36m<th>[39m
+                    [0mDate[0m
+                  [36m</th>[39m
+                  [36m<th>[39m
+                    [0mMinutes[0m
+                  [36m</th>[39m
+                  [36m<th>[39m
+                    [0mActions[0m
+                  [36m</th>[39m
+                [36m</tr>[39m
+              [36m</thead>[39m
+              [36m<tbody>[39m
+                [36m<tr[39m
+                  [33mdata-testid[39m=[32m"entry-row-1"[39m
+                [36m>[39m
+                  [36m<td>[39m
+                    [0m2026-12-08[0m
+                  [36m</td>[39m
+                  [36m<td>[39m
+                    [0m30[0m
+                    [0m mins[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"entry-actions"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Edit entry 2026-12-08"[39m
+                      [33mclass[39m=[32m"btn-secondary btn-sm"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0mEdit[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Delete entry 2026-12-08"[39m
+                      [33mclass[39m=[32m"btn-danger btn-sm"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0mDelete[0m
+                    [36m</button>[39m
+                  [36m</td>[39m
+                [36m</tr>[39m
+              [36m</tbody>[39m
+            [36m</table>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ Proxy.waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ src/tests/summary.test.jsx:133:11
+    131|     await loaded();
+    132|
+    133|     await waitFor(() => expect(screen.getByTestId('summary-status')).t…
+       |           ^
+    134|     expect(screen.getByTestId('summary-days')).toHaveTextContent('4');
+    135|     expect(screen.getByTestId('summary-minutes')).toHaveTextContent('1…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/tests/summary.test.jsx > TEST-F14-10 (UI) — summary card on goal detail page > 10b: Apply sends the chosen range and shows the new values; Reset asks for the default range
+TestingLibraryElementError: Unable to find an element by: [data-testid="summary-days"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"page-container goal-detail-page"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"detail-breadcrumb"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/goals"[39m
+        [36m>[39m
+          [0m← Back to Goals[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"page-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-with-status"[39m
+        [36m>[39m
+          [36m<h1>[39m
+            [0mReading[0m
+          [36m</h1>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"status-tag tag-active"[39m
+          [36m>[39m
+            [0mactive[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"page-subtitle"[39m
+        [36m>[39m
+          [0mAllowed per day: [0m
+          [0m10[0m
+          [0m–[0m
+          [0m120[0m
+          [0m mins | [0m
+          [0mPeriod: [0m
+          [0m2026-11-29[0m
+          [0m to [0m
+          [0m2027-01-07[0m
+          [0m | Target: [0m
+          [0m600[0m
+          [0m mins[0m
+        [36m</p>[39m
+      [36m</header>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn-secondary goal-edit-btn"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mEdit goal[0m
+      [36m</button>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"dashboard-card progress-card"[39m
+        [33mdata-testid[39m=[32m"progress-summary"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mOverall Progress[0m
+        [36m</h3>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"progress-metrics"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mCompleted[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"total-minutes"[39m
+            [36m>[39m
+              [0m30[0m
+              [0m mins[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mTarget[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+            [36m>[39m
+              [0m600[0m
+              [0m mins[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mProgress[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value metric-percent"[39m
+              [33mdata-testid[39m=[32m"progress-percent"[39m
+            [36m>[39m
+              [0m5%[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mCurrent streak[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"current-streak"[39m
+            [36m>[39m
+              [0m1 day[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mLongest streak[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"longest-streak"[39m
+            [36m>[39m
+              [0m1 day[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"progress-bar-container"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"progress-bar-fill"[39m
+            [33mstyle[39m=[32m"width: 5%;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"dashboard-card form-card"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mRecord Daily Study Minutes[0m
+        [36m</h3>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"form-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"form-row"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"form-group"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"entry-date"[39m
+              [36m>[39m
+                [0mDate[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mid[39m=[32m"entry-date"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m"2026-12-09"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"form-group"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"minutes"[39m
+              [36m>[39m
+                [0mMinutes Studied[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mid[39m=[32m"minutes"[39m
+                [33mmax[39m=[32m"960"[39m
+                [33mmin[39m=[32m"1"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"number"[39m
+                [33mvalue[39m=[32m"30"[39m
+              [36m/>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn-primary"[39m
+            [33mdata-testid[39m=[32m"record-entry-btn"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mRecord Minutes[0m
+          [36m</button>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"list-section"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mRecorded Daily Habits[0m
+        [36m</h3>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"entries-table-container"[39m
+        [36m>[39m
+          [36m<table[39m
+            [33mclass[39m=[32m"entries-table"[39m
+            [33mdata-testid[39m=[32m"entries-table"[39m
+          [36m>[39m
+            [36m<thead>[39m
+              [36m<tr>[39m
+                [36m<th>[39m
+                  [0mDate[0m
+                [36m</th>[39m
+                [36m<th>[39m
+                  [0mMinutes[0m
+                [36m</th>[39m
+                [36m<th>[39m
+                  [0mActions[0m
+                [36m</th>[39m
+              [36m</tr>[39m
+            [36m</thead>[39m
+            [36m<tbody>[39m
+              [36m<tr[39m
+                [33mdata-testid[39m=[32m"entry-row-1"[39m
+              [36m>[39m
+                [36m<td>[39m
+                  [0m2026-12-08[0m
+                [36m</td>[39m
+                [36m<td>[39m
+                  [0m30[0m
+                  [0m mins[0m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mclass[39m=[32m"entry-actions"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Edit entry 2026-12-08"[39m
+                    [33mclass[39m=[32m"btn-secondary btn-sm"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mEdit[0m
+                  [36m</button>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Delete entry 2026-12-08"[39m
+                    [33mclass[39m=[32m"btn-danger btn-sm"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mDelete[0m
+                  [36m</button>[39m
+                [36m</td>[39m
+              [36m</tr>[39m
+            [36m</tbody>[39m
+          [36m</table>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"page-container goal-detail-page"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"detail-breadcrumb"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/goals"[39m
+          [36m>[39m
+            [0m← Back to Goals[0m
+          [36m</a>[39m
+        [36m</div>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"page-header"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-with-status"[39m
+          [36m>[39m
+            [36m<h1>[39m
+              [0mReading[0m
+            [36m</h1>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"status-tag tag-active"[39m
+            [36m>[39m
+              [0mactive[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"page-subtitle"[39m
+          [36m>[39m
+            [0mAllowed per day: [0m
+            [0m10[0m
+            [0m–[0m
+            [0m120[0m
+            [0m mins | [0m
+            [0mPeriod: [0m
+            [0m2026-11-29[0m
+            [0m to [0m
+            [0m2027-01-07[0m
+            [0m | Target: [0m
+            [0m600[0m
+            [0m mins[0m
+          [36m</p>[39m
+        [36m</header>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"btn-secondary goal-edit-btn"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mEdit goal[0m
+        [36m</button>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dashboard-card progress-card"[39m
+          [33mdata-testid[39m=[32m"progress-summary"[39m
+        [36m>[39m
+          [36m<h3>[39m
+            [0mOverall Progress[0m
+          [36m</h3>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"progress-metrics"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mCompleted[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value"[39m
+                [33mdata-testid[39m=[32m"total-minutes"[39m
+              [36m>[39m
+                [0m30[0m
+                [0m mins[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mTarget[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value"[39m
+              [36m>[39m
+                [0m600[0m
+                [0m mins[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mProgress[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value metric-percent"[39m
+                [33mdata-testid[39m=[32m"progress-percent"[39m
+              [36m>[39m
+                [0m5%[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mCurrent streak[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value"[39m
+                [33mdata-testid[39m=[32m"current-streak"[39m
+              [36m>[39m
+                [0m1 day[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mLongest streak[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value"[39m
+                [33mdata-testid[39m=[32m"longest-streak"[39m
+              [36m>[39m
+                [0m1 day[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"progress-bar-container"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"progress-bar-fill"[39m
+              [33mstyle[39m=[32m"width: 5%;"[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dashboard-card form-card"[39m
+        [36m>[39m
+          [36m<h3>[39m
+            [0mRecord Daily Study Minutes[0m
+          [36m</h3>[39m
+          [36m<form[39m
+            [33mclass[39m=[32m"form-grid"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"form-row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"form-group"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mfor[39m=[32m"entry-date"[39m
+                [36m>[39m
+                  [0mDate[0m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33mid[39m=[32m"entry-date"[39m
+                  [33mrequired[39m=[32m""[39m
+                  [33mtype[39m=[32m"date"[39m
+                  [33mvalue[39m=[32m"2026-12-09"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"form-group"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mfor[39m=[32m"minutes"[39m
+                [36m>[39m
+                  [0mMinutes Studied[0m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33mid[39m=[32m"minutes"[39m
+                  [33mmax[39m=[32m"960"[39m
+                  [33mmin[39m=[32m"1"[39m
+                  [33mrequired[39m=[32m""[39m
+                  [33mtype[39m=[32m"number"[39m
+                  [33mvalue[39m=[32m"30"[39m
+                [36m/>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-primary"[39m
+              [33mdata-testid[39m=[32m"record-entry-btn"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mRecord Minutes[0m
+            [36m</button>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"list-section"[39m
+        [36m>[39m
+          [36m<h3>[39m
+            [0mRecorded Daily Habits[0m
+          [36m</h3>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"entries-table-container"[39m
+          [36m>[39m
+            [36m<table[39m
+              [33mclass[39m=[32m"entries-table"[39m
+              [33mdata-testid[39m=[32m"entries-table"[39m
+            [36m>[39m
+              [36m<thead>[39m
+                [36m<tr>[39m
+                  [36m<th>[39m
+                    [0mDate[0m
+                  [36m</th>[39m
+                  [36m<th>[39m
+                    [0mMinutes[0m
+                  [36m</th>[39m
+                  [36m<th>[39m
+                    [0mActions[0m
+                  [36m</th>[39m
+                [36m</tr>[39m
+              [36m</thead>[39m
+              [36m<tbody>[39m
+                [36m<tr[39m
+                  [33mdata-testid[39m=[32m"entry-row-1"[39m
+                [36m>[39m
+                  [36m<td>[39m
+                    [0m2026-12-08[0m
+                  [36m</td>[39m
+                  [36m<td>[39m
+                    [0m30[0m
+                    [0m mins[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"entry-actions"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Edit entry 2026-12-08"[39m
+                      [33mclass[39m=[32m"btn-secondary btn-sm"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0mEdit[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Delete entry 2026-12-08"[39m
+                      [33mclass[39m=[32m"btn-danger btn-sm"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0mDelete[0m
+                    [36m</button>[39m
+                  [36m</td>[39m
+                [36m</tr>[39m
+              [36m</tbody>[39m
+            [36m</table>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ Proxy.waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ src/tests/summary.test.jsx:153:11
+    151|     renderPage();
+    152|     await loaded();
+    153|     await waitFor(() => expect(screen.getByTestId('summary-days')).toH…
+       |           ^
+    154|     const user = userEvent.setup();
+    155|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/tests/summary.test.jsx > TEST-F14-10 (UI) — summary card on goal detail page > 10c: a 400 "before from" shows the translated message and keeps the previous summary
+TestingLibraryElementError: Unable to find an element by: [data-testid="summary-days"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"page-container goal-detail-page"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"detail-breadcrumb"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/goals"[39m
+        [36m>[39m
+          [0m← Back to Goals[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"page-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-with-status"[39m
+        [36m>[39m
+          [36m<h1>[39m
+            [0mReading[0m
+          [36m</h1>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"status-tag tag-active"[39m
+          [36m>[39m
+            [0mactive[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"page-subtitle"[39m
+        [36m>[39m
+          [0mAllowed per day: [0m
+          [0m10[0m
+          [0m–[0m
+          [0m120[0m
+          [0m mins | [0m
+          [0mPeriod: [0m
+          [0m2026-11-29[0m
+          [0m to [0m
+          [0m2027-01-07[0m
+          [0m | Target: [0m
+          [0m600[0m
+          [0m mins[0m
+        [36m</p>[39m
+      [36m</header>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn-secondary goal-edit-btn"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mEdit goal[0m
+      [36m</button>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"dashboard-card progress-card"[39m
+        [33mdata-testid[39m=[32m"progress-summary"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mOverall Progress[0m
+        [36m</h3>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"progress-metrics"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mCompleted[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"total-minutes"[39m
+            [36m>[39m
+              [0m30[0m
+              [0m mins[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mTarget[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+            [36m>[39m
+              [0m600[0m
+              [0m mins[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mProgress[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value metric-percent"[39m
+              [33mdata-testid[39m=[32m"progress-percent"[39m
+            [36m>[39m
+              [0m5%[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mCurrent streak[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"current-streak"[39m
+            [36m>[39m
+              [0m1 day[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mLongest streak[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"longest-streak"[39m
+            [36m>[39m
+              [0m1 day[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"progress-bar-container"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"progress-bar-fill"[39m
+            [33mstyle[39m=[32m"width: 5%;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"dashboard-card form-card"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mRecord Daily Study Minutes[0m
+        [36m</h3>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"form-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"form-row"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"form-group"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"entry-date"[39m
+              [36m>[39m
+                [0mDate[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mid[39m=[32m"entry-date"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m"2026-12-09"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"form-group"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"minutes"[39m
+              [36m>[39m
+                [0mMinutes Studied[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mid[39m=[32m"minutes"[39m
+                [33mmax[39m=[32m"960"[39m
+                [33mmin[39m=[32m"1"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"number"[39m
+                [33mvalue[39m=[32m"30"[39m
+              [36m/>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn-primary"[39m
+            [33mdata-testid[39m=[32m"record-entry-btn"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mRecord Minutes[0m
+          [36m</button>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"list-section"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mRecorded Daily Habits[0m
+        [36m</h3>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"entries-table-container"[39m
+        [36m>[39m
+          [36m<table[39m
+            [33mclass[39m=[32m"entries-table"[39m
+            [33mdata-testid[39m=[32m"entries-table"[39m
+          [36m>[39m
+            [36m<thead>[39m
+              [36m<tr>[39m
+                [36m<th>[39m
+                  [0mDate[0m
+                [36m</th>[39m
+                [36m<th>[39m
+                  [0mMinutes[0m
+                [36m</th>[39m
+                [36m<th>[39m
+                  [0mActions[0m
+                [36m</th>[39m
+              [36m</tr>[39m
+            [36m</thead>[39m
+            [36m<tbody>[39m
+              [36m<tr[39m
+                [33mdata-testid[39m=[32m"entry-row-1"[39m
+              [36m>[39m
+                [36m<td>[39m
+                  [0m2026-12-08[0m
+                [36m</td>[39m
+                [36m<td>[39m
+                  [0m30[0m
+                  [0m mins[0m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mclass[39m=[32m"entry-actions"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Edit entry 2026-12-08"[39m
+                    [33mclass[39m=[32m"btn-secondary btn-sm"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mEdit[0m
+                  [36m</button>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Delete entry 2026-12-08"[39m
+                    [33mclass[39m=[32m"btn-danger btn-sm"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mDelete[0m
+                  [36m</button>[39m
+                [36m</td>[39m
+              [36m</tr>[39m
+            [36m</tbody>[39m
+          [36m</table>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"page-container goal-detail-page"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"detail-breadcrumb"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/goals"[39m
+          [36m>[39m
+            [0m← Back to Goals[0m
+          [36m</a>[39m
+        [36m</div>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"page-header"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-with-status"[39m
+          [36m>[39m
+            [36m<h1>[39m
+              [0mReading[0m
+            [36m</h1>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"status-tag tag-active"[39m
+            [36m>[39m
+              [0mactive[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"page-subtitle"[39m
+          [36m>[39m
+            [0mAllowed per day: [0m
+            [0m10[0m
+            [0m–[0m
+            [0m120[0m
+            [0m mins | [0m
+            [0mPeriod: [0m
+            [0m2026-11-29[0m
+            [0m to [0m
+            [0m2027-01-07[0m
+            [0m | Target: [0m
+            [0m600[0m
+            [0m mins[0m
+          [36m</p>[39m
+        [36m</header>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"btn-secondary goal-edit-btn"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mEdit goal[0m
+        [36m</button>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dashboard-card progress-card"[39m
+          [33mdata-testid[39m=[32m"progress-summary"[39m
+        [36m>[39m
+          [36m<h3>[39m
+            [0mOverall Progress[0m
+          [36m</h3>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"progress-metrics"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mCompleted[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value"[39m
+                [33mdata-testid[39m=[32m"total-minutes"[39m
+              [36m>[39m
+                [0m30[0m
+                [0m mins[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mTarget[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value"[39m
+              [36m>[39m
+                [0m600[0m
+                [0m mins[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mProgress[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value metric-percent"[39m
+                [33mdata-testid[39m=[32m"progress-percent"[39m
+              [36m>[39m
+                [0m5%[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mCurrent streak[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value"[39m
+                [33mdata-testid[39m=[32m"current-streak"[39m
+              [36m>[39m
+                [0m1 day[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mLongest streak[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value"[39m
+                [33mdata-testid[39m=[32m"longest-streak"[39m
+              [36m>[39m
+                [0m1 day[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"progress-bar-container"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"progress-bar-fill"[39m
+              [33mstyle[39m=[32m"width: 5%;"[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dashboard-card form-card"[39m
+        [36m>[39m
+          [36m<h3>[39m
+            [0mRecord Daily Study Minutes[0m
+          [36m</h3>[39m
+          [36m<form[39m
+            [33mclass[39m=[32m"form-grid"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"form-row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"form-group"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mfor[39m=[32m"entry-date"[39m
+                [36m>[39m
+                  [0mDate[0m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33mid[39m=[32m"entry-date"[39m
+                  [33mrequired[39m=[32m""[39m
+                  [33mtype[39m=[32m"date"[39m
+                  [33mvalue[39m=[32m"2026-12-09"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"form-group"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mfor[39m=[32m"minutes"[39m
+                [36m>[39m
+                  [0mMinutes Studied[0m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33mid[39m=[32m"minutes"[39m
+                  [33mmax[39m=[32m"960"[39m
+                  [33mmin[39m=[32m"1"[39m
+                  [33mrequired[39m=[32m""[39m
+                  [33mtype[39m=[32m"number"[39m
+                  [33mvalue[39m=[32m"30"[39m
+                [36m/>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-primary"[39m
+              [33mdata-testid[39m=[32m"record-entry-btn"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mRecord Minutes[0m
+            [36m</button>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"list-section"[39m
+        [36m>[39m
+          [36m<h3>[39m
+            [0mRecorded Daily Habits[0m
+          [36m</h3>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"entries-table-container"[39m
+          [36m>[39m
+            [36m<table[39m
+              [33mclass[39m=[32m"entries-table"[39m
+              [33mdata-testid[39m=[32m"entries-table"[39m
+            [36m>[39m
+              [36m<thead>[39m
+                [36m<tr>[39m
+                  [36m<th>[39m
+                    [0mDate[0m
+                  [36m</th>[39m
+                  [36m<th>[39m
+                    [0mMinutes[0m
+                  [36m</th>[39m
+                  [36m<th>[39m
+                    [0mActions[0m
+                  [36m</th>[39m
+                [36m</tr>[39m
+              [36m</thead>[39m
+              [36m<tbody>[39m
+                [36m<tr[39m
+                  [33mdata-testid[39m=[32m"entry-row-1"[39m
+                [36m>[39m
+                  [36m<td>[39m
+                    [0m2026-12-08[0m
+                  [36m</td>[39m
+                  [36m<td>[39m
+                    [0m30[0m
+                    [0m mins[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"entry-actions"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Edit entry 2026-12-08"[39m
+                      [33mclass[39m=[32m"btn-secondary btn-sm"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0mEdit[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Delete entry 2026-12-08"[39m
+                      [33mclass[39m=[32m"btn-danger btn-sm"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0mDelete[0m
+                    [36m</button>[39m
+                  [36m</td>[39m
+                [36m</tr>[39m
+              [36m</tbody>[39m
+            [36m</table>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ Proxy.waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ src/tests/summary.test.jsx:180:11
+    178|     renderPage();
+    179|     await loaded();
+    180|     await waitFor(() => expect(screen.getByTestId('summary-days')).toH…
+       |           ^
+    181|     const user = userEvent.setup();
+    182|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/tests/summary.test.jsx > TEST-F14-10 (UI) — summary card on goal detail page > 10d: when the summary request fails the card says "Summary is unavailable." and the rest of the page works
+TestingLibraryElementError: Unable to find an element with the text: Summary is unavailable.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"page-container goal-detail-page"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"detail-breadcrumb"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/goals"[39m
+        [36m>[39m
+          [0m← Back to Goals[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"page-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-with-status"[39m
+        [36m>[39m
+          [36m<h1>[39m
+            [0mReading[0m
+          [36m</h1>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"status-tag tag-active"[39m
+          [36m>[39m
+            [0mactive[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"page-subtitle"[39m
+        [36m>[39m
+          [0mAllowed per day: [0m
+          [0m10[0m
+          [0m–[0m
+          [0m120[0m
+          [0m mins | [0m
+          [0mPeriod: [0m
+          [0m2026-11-29[0m
+          [0m to [0m
+          [0m2027-01-07[0m
+          [0m | Target: [0m
+          [0m600[0m
+          [0m mins[0m
+        [36m</p>[39m
+      [36m</header>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn-secondary goal-edit-btn"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mEdit goal[0m
+      [36m</button>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"dashboard-card progress-card"[39m
+        [33mdata-testid[39m=[32m"progress-summary"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mOverall Progress[0m
+        [36m</h3>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"progress-metrics"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mCompleted[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"total-minutes"[39m
+            [36m>[39m
+              [0m30[0m
+              [0m mins[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mTarget[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+            [36m>[39m
+              [0m600[0m
+              [0m mins[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mProgress[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value metric-percent"[39m
+              [33mdata-testid[39m=[32m"progress-percent"[39m
+            [36m>[39m
+              [0m5%[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mCurrent streak[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"current-streak"[39m
+            [36m>[39m
+              [0m1 day[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mLongest streak[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"longest-streak"[39m
+            [36m>[39m
+              [0m1 day[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"progress-bar-container"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"progress-bar-fill"[39m
+            [33mstyle[39m=[32m"width: 5%;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"dashboard-card form-card"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mRecord Daily Study Minutes[0m
+        [36m</h3>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"form-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"form-row"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"form-group"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"entry-date"[39m
+              [36m>[39m
+                [0mDate[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mid[39m=[32m"entry-date"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m"2026-12-09"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"form-group"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"minutes"[39m
+              [36m>[39m
+                [0mMinutes Studied[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mid[39m=[32m"minutes"[39m
+                [33mmax[39m=[32m"960"[39m
+                [33mmin[39m=[32m"1"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"number"[39m
+                [33mvalue[39m=[32m"30"[39m
+              [36m/>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn-primary"[39m
+            [33mdata-testid[39m=[32m"record-entry-btn"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mRecord Minutes[0m
+          [36m</button>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"list-section"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mRecorded Daily Habits[0m
+        [36m</h3>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"entries-table-container"[39m
+        [36m>[39m
+          [36m<table[39m
+            [33mclass[39m=[32m"entries-table"[39m
+            [33mdata-testid[39m=[32m"entries-table"[39m
+          [36m>[39m
+            [36m<thead>[39m
+              [36m<tr>[39m
+                [36m<th>[39m
+                  [0mDate[0m
+                [36m</th>[39m
+                [36m<th>[39m
+                  [0mMinutes[0m
+                [36m</th>[39m
+                [36m<th>[39m
+                  [0mActions[0m
+                [36m</th>[39m
+              [36m</tr>[39m
+            [36m</thead>[39m
+            [36m<tbody>[39m
+              [36m<tr[39m
+                [33mdata-testid[39m=[32m"entry-row-1"[39m
+              [36m>[39m
+                [36m<td>[39m
+                  [0m2026-12-08[0m
+                [36m</td>[39m
+                [36m<td>[39m
+                  [0m30[0m
+                  [0m mins[0m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mclass[39m=[32m"entry-actions"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Edit entry 2026-12-08"[39m
+                    [33mclass[39m=[32m"btn-secondary btn-sm"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mEdit[0m
+                  [36m</button>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Delete entry 2026-12-08"[39m
+                    [33mclass[39m=[32m"btn-danger btn-sm"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mDelete[0m
+                  [36m</button>[39m
+                [36m</td>[39m
+              [36m</tr>[39m
+            [36m</tbody>[39m
+          [36m</table>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"page-container goal-detail-page"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"detail-breadcrumb"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/goals"[39m
+        [36m>[39m
+          [0m← Back to Goals[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"page-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-with-status"[39m
+        [36m>[39m
+          [36m<h1>[39m
+            [0mReading[0m
+          [36m</h1>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"status-tag tag-active"[39m
+          [36m>[39m
+            [0mactive[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"page-subtitle"[39m
+        [36m>[39m
+          [0mAllowed per day: [0m
+          [0m10[0m
+          [0m–[0m
+          [0m120[0m
+          [0m mins | [0m
+          [0mPeriod: [0m
+          [0m2026-11-29[0m
+          [0m to [0m
+          [0m2027-01-07[0m
+          [0m | Target: [0m
+          [0m600[0m
+          [0m mins[0m
+        [36m</p>[39m
+      [36m</header>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn-secondary goal-edit-btn"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mEdit goal[0m
+      [36m</button>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"dashboard-card progress-card"[39m
+        [33mdata-testid[39m=[32m"progress-summary"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mOverall Progress[0m
+        [36m</h3>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"progress-metrics"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mCompleted[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"total-minutes"[39m
+            [36m>[39m
+              [0m30[0m
+              [0m mins[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mTarget[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+            [36m>[39m
+              [0m600[0m
+              [0m mins[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mProgress[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value metric-percent"[39m
+              [33mdata-testid[39m=[32m"progress-percent"[39m
+            [36m>[39m
+              [0m5%[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mCurrent streak[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"current-streak"[39m
+            [36m>[39m
+              [0m1 day[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mLongest streak[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"longest-streak"[39m
+            [36m>[39m
+              [0m1 day[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"progress-bar-container"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"progress-bar-fill"[39m
+            [33mstyle[39m=[32m"width: 5%;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"dashboard-card form-card"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mRecord Daily Study Minutes[0m
+        [36m</h3>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"form-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"form-row"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"form-group"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"entry-date"[39m
+              [36m>[39m
+                [0mDate[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mid[39m=[32m"entry-date"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m"2026-12-09"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"form-group"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"minutes"[39m
+              [36m>[39m
+                [0mMinutes Studied[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mid[39m=[32m"minutes"[39m
+                [33mmax[39m=[32m"960"[39m
+                [33mmin[39m=[32m"1"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"number"[39m
+                [33mvalue[39m=[32m"30"[39m
+              [36m/>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn-primary"[39m
+            [33mdata-testid[39m=[32m"record-entry-btn"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mRecord Minutes[0m
+          [36m</button>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"list-section"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mRecorded Daily Habits[0m
+        [36m</h3>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"entries-table-container"[39m
+        [36m>[39m
+          [36m<table[39m
+            [33mclass[39m=[32m"entries-table"[39m
+            [33mdata-testid[39m=[32m"entries-table"[39m
+          [36m>[39m
+            [36m<thead>[39m
+              [36m<tr>[39m
+                [36m<th>[39m
+                  [0mDate[0m
+                [36m</th>[39m
+                [36m<th>[39m
+                  [0mMinutes[0m
+                [36m</th>[39m
+                [36m<th>[39m
+                  [0mActions[0m
+                [36m</th>[39m
+              [36m</tr>[39m
+            [36m</thead>[39m
+            [36m<tbody>[39m
+              [36m<tr[39m
+                [33mdata-testid[39m=[32m"entry-row-1"[39m
+              [36m>[39m
+                [36m<td>[39m
+                  [0m2026-12-08[0m
+                [36m</td>[39m
+                [36m<td>[39m
+                  [0m30[0m
+                  [0m mins[0m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mclass[39m=[32m"entry-actions"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Edit entry 2026-12-08"[39m
+                    [33mclass[39m=[32m"btn-secondary btn-sm"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mEdit[0m
+                  [36m</button>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Delete entry 2026-12-08"[39m
+                    [33mclass[39m=[32m"btn-danger btn-sm"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mDelete[0m
+                  [36m</button>[39m
+                [36m</td>[39m
+              [36m</tr>[39m
+            [36m</tbody>[39m
+          [36m</table>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/tests/summary.test.jsx:198:25
+    196|     await loaded();
+    197|
+    198|     expect(await screen.findByText('Summary is unavailable.')).toBeInT…
+       |                         ^
+    199|     expect(screen.getByTestId('progress-percent')).toHaveTextContent('…
+    200|     expect(screen.getByTestId('entries-table')).toBeInTheDocument();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/tests/summary.test.jsx > TEST-F14-10 (UI) — summary card on goal detail page > 10e: recording an entry reloads the summary with the range that is currently filtered
+TestingLibraryElementError: Unable to find an element by: [data-testid="summary-days"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"page-container goal-detail-page"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"detail-breadcrumb"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/goals"[39m
+        [36m>[39m
+          [0m← Back to Goals[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"page-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"header-with-status"[39m
+        [36m>[39m
+          [36m<h1>[39m
+            [0mReading[0m
+          [36m</h1>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"status-tag tag-active"[39m
+          [36m>[39m
+            [0mactive[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"page-subtitle"[39m
+        [36m>[39m
+          [0mAllowed per day: [0m
+          [0m10[0m
+          [0m–[0m
+          [0m120[0m
+          [0m mins | [0m
+          [0mPeriod: [0m
+          [0m2026-11-29[0m
+          [0m to [0m
+          [0m2027-01-07[0m
+          [0m | Target: [0m
+          [0m600[0m
+          [0m mins[0m
+        [36m</p>[39m
+      [36m</header>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn-secondary goal-edit-btn"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mEdit goal[0m
+      [36m</button>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"dashboard-card progress-card"[39m
+        [33mdata-testid[39m=[32m"progress-summary"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mOverall Progress[0m
+        [36m</h3>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"progress-metrics"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mCompleted[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"total-minutes"[39m
+            [36m>[39m
+              [0m30[0m
+              [0m mins[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mTarget[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+            [36m>[39m
+              [0m600[0m
+              [0m mins[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mProgress[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value metric-percent"[39m
+              [33mdata-testid[39m=[32m"progress-percent"[39m
+            [36m>[39m
+              [0m5%[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mCurrent streak[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"current-streak"[39m
+            [36m>[39m
+              [0m1 day[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-label"[39m
+            [36m>[39m
+              [0mLongest streak[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"metric-value"[39m
+              [33mdata-testid[39m=[32m"longest-streak"[39m
+            [36m>[39m
+              [0m1 day[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"progress-bar-container"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"progress-bar-fill"[39m
+            [33mstyle[39m=[32m"width: 5%;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"dashboard-card form-card"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mRecord Daily Study Minutes[0m
+        [36m</h3>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"form-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"form-row"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"form-group"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"entry-date"[39m
+              [36m>[39m
+                [0mDate[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mid[39m=[32m"entry-date"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m"2026-12-09"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"form-group"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"minutes"[39m
+              [36m>[39m
+                [0mMinutes Studied[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mid[39m=[32m"minutes"[39m
+                [33mmax[39m=[32m"960"[39m
+                [33mmin[39m=[32m"1"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"number"[39m
+                [33mvalue[39m=[32m"30"[39m
+              [36m/>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn-primary"[39m
+            [33mdata-testid[39m=[32m"record-entry-btn"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mRecord Minutes[0m
+          [36m</button>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"list-section"[39m
+      [36m>[39m
+        [36m<h3>[39m
+          [0mRecorded Daily Habits[0m
+        [36m</h3>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"entries-table-container"[39m
+        [36m>[39m
+          [36m<table[39m
+            [33mclass[39m=[32m"entries-table"[39m
+            [33mdata-testid[39m=[32m"entries-table"[39m
+          [36m>[39m
+            [36m<thead>[39m
+              [36m<tr>[39m
+                [36m<th>[39m
+                  [0mDate[0m
+                [36m</th>[39m
+                [36m<th>[39m
+                  [0mMinutes[0m
+                [36m</th>[39m
+                [36m<th>[39m
+                  [0mActions[0m
+                [36m</th>[39m
+              [36m</tr>[39m
+            [36m</thead>[39m
+            [36m<tbody>[39m
+              [36m<tr[39m
+                [33mdata-testid[39m=[32m"entry-row-1"[39m
+              [36m>[39m
+                [36m<td>[39m
+                  [0m2026-12-08[0m
+                [36m</td>[39m
+                [36m<td>[39m
+                  [0m30[0m
+                  [0m mins[0m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mclass[39m=[32m"entry-actions"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Edit entry 2026-12-08"[39m
+                    [33mclass[39m=[32m"btn-secondary btn-sm"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mEdit[0m
+                  [36m</button>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Delete entry 2026-12-08"[39m
+                    [33mclass[39m=[32m"btn-danger btn-sm"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mDelete[0m
+                  [36m</button>[39m
+                [36m</td>[39m
+              [36m</tr>[39m
+            [36m</tbody>[39m
+          [36m</table>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"page-container goal-detail-page"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"detail-breadcrumb"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/goals"[39m
+          [36m>[39m
+            [0m← Back to Goals[0m
+          [36m</a>[39m
+        [36m</div>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"page-header"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"header-with-status"[39m
+          [36m>[39m
+            [36m<h1>[39m
+              [0mReading[0m
+            [36m</h1>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"status-tag tag-active"[39m
+            [36m>[39m
+              [0mactive[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"page-subtitle"[39m
+          [36m>[39m
+            [0mAllowed per day: [0m
+            [0m10[0m
+            [0m–[0m
+            [0m120[0m
+            [0m mins | [0m
+            [0mPeriod: [0m
+            [0m2026-11-29[0m
+            [0m to [0m
+            [0m2027-01-07[0m
+            [0m | Target: [0m
+            [0m600[0m
+            [0m mins[0m
+          [36m</p>[39m
+        [36m</header>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"btn-secondary goal-edit-btn"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mEdit goal[0m
+        [36m</button>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dashboard-card progress-card"[39m
+          [33mdata-testid[39m=[32m"progress-summary"[39m
+        [36m>[39m
+          [36m<h3>[39m
+            [0mOverall Progress[0m
+          [36m</h3>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"progress-metrics"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mCompleted[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value"[39m
+                [33mdata-testid[39m=[32m"total-minutes"[39m
+              [36m>[39m
+                [0m30[0m
+                [0m mins[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mTarget[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value"[39m
+              [36m>[39m
+                [0m600[0m
+                [0m mins[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mProgress[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value metric-percent"[39m
+                [33mdata-testid[39m=[32m"progress-percent"[39m
+              [36m>[39m
+                [0m5%[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mCurrent streak[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value"[39m
+                [33mdata-testid[39m=[32m"current-streak"[39m
+              [36m>[39m
+                [0m1 day[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"metric-box metric-box-streak"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-label"[39m
+              [36m>[39m
+                [0mLongest streak[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"metric-value"[39m
+                [33mdata-testid[39m=[32m"longest-streak"[39m
+              [36m>[39m
+                [0m1 day[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"progress-bar-container"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"progress-bar-fill"[39m
+              [33mstyle[39m=[32m"width: 5%;"[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dashboard-card form-card"[39m
+        [36m>[39m
+          [36m<h3>[39m
+            [0mRecord Daily Study Minutes[0m
+          [36m</h3>[39m
+          [36m<form[39m
+            [33mclass[39m=[32m"form-grid"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"form-row"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"form-group"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mfor[39m=[32m"entry-date"[39m
+                [36m>[39m
+                  [0mDate[0m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33mid[39m=[32m"entry-date"[39m
+                  [33mrequired[39m=[32m""[39m
+                  [33mtype[39m=[32m"date"[39m
+                  [33mvalue[39m=[32m"2026-12-09"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"form-group"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mfor[39m=[32m"minutes"[39m
+                [36m>[39m
+                  [0mMinutes Studied[0m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33mid[39m=[32m"minutes"[39m
+                  [33mmax[39m=[32m"960"[39m
+                  [33mmin[39m=[32m"1"[39m
+                  [33mrequired[39m=[32m""[39m
+                  [33mtype[39m=[32m"number"[39m
+                  [33mvalue[39m=[32m"30"[39m
+                [36m/>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn-primary"[39m
+              [33mdata-testid[39m=[32m"record-entry-btn"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mRecord Minutes[0m
+            [36m</button>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"list-section"[39m
+        [36m>[39m
+          [36m<h3>[39m
+            [0mRecorded Daily Habits[0m
+          [36m</h3>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"entries-table-container"[39m
+          [36m>[39m
+            [36m<table[39m
+              [33mclass[39m=[32m"entries-table"[39m
+              [33mdata-testid[39m=[32m"entries-table"[39m
+            [36m>[39m
+              [36m<thead>[39m
+                [36m<tr>[39m
+                  [36m<th>[39m
+                    [0mDate[0m
+                  [36m</th>[39m
+                  [36m<th>[39m
+                    [0mMinutes[0m
+                  [36m</th>[39m
+                  [36m<th>[39m
+                    [0mActions[0m
+                  [36m</th>[39m
+                [36m</tr>[39m
+              [36m</thead>[39m
+              [36m<tbody>[39m
+                [36m<tr[39m
+                  [33mdata-testid[39m=[32m"entry-row-1"[39m
+                [36m>[39m
+                  [36m<td>[39m
+                    [0m2026-12-08[0m
+                  [36m</td>[39m
+                  [36m<td>[39m
+                    [0m30[0m
+                    [0m mins[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mclass[39m=[32m"entry-actions"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Edit entry 2026-12-08"[39m
+                      [33mclass[39m=[32m"btn-secondary btn-sm"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0mEdit[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Delete entry 2026-12-08"[39m
+                      [33mclass[39m=[32m"btn-danger btn-sm"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0mDelete[0m
+                    [36m</button>[39m
+                  [36m</td>[39m
+                [36m</tr>[39m
+              [36m</tbody>[39m
+            [36m</table>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ Proxy.waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ src/tests/summary.test.jsx:209:11
+    207|     renderPage();
+    208|     await loaded();
+    209|     await waitFor(() => expect(screen.getByTestId('summary-days')).toH…
+       |           ^
+    210|     const user = userEvent.setup();
+    211|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed | 8 passed (10)
+      Tests  6 failed | 53 passed (59)
+   Start at  20:45:53
+   Duration  6.84s (transform 607ms, setup 1.66s, import 2.26s, tests 9.32s, environment 10.57s)
+

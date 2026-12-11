@@ -24,6 +24,15 @@ export async function getGoalStreak(goalId) {
   return apiClient(`/api/goals/${goalId}/streak`, { method: 'GET' });
 }
 
+// F-14: สรุปและการกรองตามช่วงวันที่ (FR-15) ส่งเฉพาะ from/to ที่มีค่า
+export async function getGoalSummary(goalId, { from, to } = {}) {
+  const params = new URLSearchParams();
+  if (from) params.set('from', from);
+  if (to) params.set('to', to);
+  const qs = params.toString();
+  return apiClient(`/api/goals/${goalId}/summary${qs ? `?${qs}` : ''}`, { method: 'GET' });
+}
+
 export async function getGoalEntries(goalId) {
   return apiClient(`/api/goals/${goalId}/entries`, { method: 'GET' });
 }
@@ -51,4 +60,17 @@ export async function deleteGoalEntry(goalId, entryId) {
 // F-10: แก้ target_minutes / end_date ของ goal ที่ยัง active (backend ตรวจ S-1 เสมอ)
 export async function updateGoal(goalId, data) {
   return apiClient(`/api/goals/${goalId}`, { method: 'PATCH', body: data });
+}
+
+// F-15: ตารางเตือนประจำสัปดาห์ของ goal (FR-16) — เก็บและแสดงเท่านั้น ไม่ส่งข้อความจริง
+export async function getGoalReminders(goalId) {
+  return apiClient(`/api/goals/${goalId}/reminders`, { method: 'GET' });
+}
+
+export async function createGoalReminder(goalId, data) {
+  return apiClient(`/api/goals/${goalId}/reminders`, { method: 'POST', body: data });
+}
+
+export async function deleteGoalReminder(goalId, reminderId) {
+  return apiClient(`/api/goals/${goalId}/reminders/${reminderId}`, { method: 'DELETE' });
 }

@@ -33,6 +33,11 @@ async function loginAs(app, username) {
 
 async function cleanupPrefix(prefix) {
   const like = `${prefix}%`;
+  // F-15 S-13: goal_reminders อ้าง goals โดยไม่มี cascade จึงต้องลบก่อน goals
+  await pool.query(
+    'DELETE FROM goal_reminders WHERE goal_id IN (SELECT id FROM goals WHERE user_id IN (SELECT id FROM users WHERE username LIKE $1))',
+    [like]
+  );
   await pool.query(
     'DELETE FROM habit_entries WHERE goal_id IN (SELECT id FROM goals WHERE user_id IN (SELECT id FROM users WHERE username LIKE $1))',
     [like]

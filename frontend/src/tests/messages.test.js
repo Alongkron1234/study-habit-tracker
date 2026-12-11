@@ -51,4 +51,11 @@ describe('friendlyFieldError (UI polish)', () => {
       minutes: 'Enter a whole number of minutes.',
     });
   });
+
+  it('TEST-F14-10f: ข้อความ 400 ของสรุป (F-14 S-16) แปลเป็นภาษาอังกฤษ ไม่แสดงข้อความภายใน', () => {
+    expect(friendlyFieldError('invalid date', undefined, 'from')).toBe('Choose a valid date.');
+    expect(friendlyFieldError('invalid date', undefined, 'to')).toBe('Choose a valid date.');
+    expect(friendlyFieldError('before from', undefined, 'to')).toBe('End date must be on or after the start date.');
+    expect(friendlyFieldError('range too long', undefined, 'to')).toBe('The date range can be at most 366 days.');
+  });
 });

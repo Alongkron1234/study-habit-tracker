@@ -1,0 +1,634 @@
+# F-15 GREEN run (implementation done, tests unchanged since RED 61bb5a9; helpers/fixtures.js cleanupPrefix updated per S-13)
+# tested code: feature/f15-reminders-impl 8904402
+# test database: npm run migrate applied 003_goal_reminders.sql (001-002 already applied; also verified on a fresh database)
+# date: 2026-12-11 04:27 Asia/Bangkok | node v24.24.0 | postgres 16.6 (Windows binaries)
+# command: cd backend && npx jest --forceExit --runInBand
+
+PASS tests/perf-baseline.test.js
+  F-12 perf-baseline script (child process)
+    √ TEST-F12-05: วัดครบ E1–E8 ผ่าน, ข้อมูล 1,095 entry, ไม่เหลือข้อมูล perf_ (1832 ms)
+    √ TEST-F12-06: เกณฑ์ 0.001 ms → exit 1, มี FAIL, ยังล้างข้อมูลครบ (1701 ms)
+    √ TEST-F12-07: ไม่มี PERF_/TEST_DATABASE_URL → exit 2 และไม่ใช้ DATABASE_URL (74 ms)
+    TEST-F12-09: ไม่แตะข้อมูลที่ไม่ใช่ perf_
+      √ perfx1 และ session ของผู้ใช้อื่นยังอยู่หลังรัน (791 ms)
+
+PASS tests/reminders.test.js
+  F-15 API (ต้องมีฐานข้อมูลทดสอบที่รัน migration แล้ว)
+    เพิ่มและอ่านตารางเตือน (AC-F15-01, AC-F15-02)
+      √ TEST-F15-02: POST (1, 08:00) → 201 { reminder: { id, day_of_week, time } } พอดี และมี 1 แถวใน DB (26 ms)
+      √ TEST-F15-03a: GET เรียงตามวันแล้วเวลา, time เป็น HH:MM ไม่มีวินาที, key เฉพาะ id/day_of_week/time (9 ms)
+      √ TEST-F15-03b: goal ที่ยังไม่มีช่อง → 200 { reminders: [] } (6 ms)
+      √ TEST-F15-03c: ไม่รวมช่องของ goal อื่นของผู้ใช้คนเดียวกัน (8 ms)
+    ข้อมูลผิด (AC-F15-03)
+      √ TEST-F15-04a: day_of_week = 0 → 400 fields.day_of_week และไม่มีแถวใน DB (9 ms)
+      √ TEST-F15-04b: time = "24:00" → 400 fields.time และไม่มีแถวใน DB (9 ms)
+      √ TEST-F15-04c: ส่ง goal_id → not allowed; body ว่าง → รายงานทั้งสอง field; ไม่มีแถวถูกสร้าง (7 ms)
+    ห้ามซ้ำ (AC-F15-04, AC-F15-05)
+      √ TEST-F15-05a: POST ช่องเดิมซ้ำ → 409 { error: "Conflict" } และยังมี 1 แถว (27 ms)
+      √ TEST-F15-05b: วันเดียวกันต่างเวลา และเวลาเดียวกันต่างวัน → 201 ทั้งคู่ รวม 3 แถว (13 ms)
+      √ TEST-F15-05c: ค่าเดียวกันใน goal ต่างกันของผู้ใช้คนเดียว → 201 ทั้งคู่ (9 ms)
+      √ TEST-F15-06: POST ค่าเดียวกันพร้อมกัน 5 คำขอ → 201 หนึ่งครั้ง, 409 สี่ครั้ง และมี 1 แถว (60 ms)
+    goal ที่จบแล้ว (AC-F15-06)
+      √ TEST-F15-07a: GET ของ goal ที่จบแล้ว → 200 และเห็นช่องเดิม (12 ms)
+      √ TEST-F15-07b: POST ที่ถูกต้องไป goal ที่จบแล้ว → 409 และ DB ไม่เปลี่ยน (5 ms)
+      √ TEST-F15-07c: POST ข้อมูลผิดไป goal ที่จบแล้ว → 409 ไม่ใช่ 400 (S-7) (6 ms)
+      √ TEST-F15-07d: DELETE ช่องของ goal ที่จบแล้ว → 409 และแถวยังอยู่ (5 ms)
+      √ TEST-F15-07e: ตัดสินจาก end_date ไม่ดู status — end_date = วันนี้ → 201; end_date = เมื่อวาน แต่ status active → 409 (10 ms)
+    ลบช่องเตือน (AC-F15-07)
+      √ TEST-F15-08a: DELETE ช่องของตนเอง → 204 ไม่มี body และแถวหายจาก DB (7 ms)
+      √ TEST-F15-08b: DELETE ซ้ำหลังลบไปแล้ว → 404 (10 ms)
+      √ TEST-F15-08c: :reminderId ที่อยู่ใน goal อื่นของผู้ใช้เดียวกัน → 404 และไม่ลบ (5 ms)
+      √ TEST-F15-08d: :reminderId = abc → 404 ไม่ใช่ 500 และไม่ลบอะไร (5 ms)
+      √ TEST-F15-08d: :reminderId = 0 → 404 ไม่ใช่ 500 และไม่ลบอะไร (4 ms)
+      √ TEST-F15-08d: :reminderId = -1 → 404 ไม่ใช่ 500 และไม่ลบอะไร (3 ms)
+      √ TEST-F15-08d: :reminderId = 999999999 → 404 ไม่ใช่ 500 และไม่ลบอะไร (4 ms)
+      √ TEST-F15-08d: :reminderId = 1234567890 → 404 ไม่ใช่ 500 และไม่ลบอะไร (3 ms)
+    สิทธิ์และ error (AC-F15-08)
+      √ TEST-F15-09a: PM → 403 { error: "Forbidden" } ทั้งสาม endpoint และ DB ไม่เปลี่ยน (8 ms)
+      √ TEST-F15-09b: Participant B เรียก goal ของ A → 404 ทั้งสาม, DB ไม่เปลี่ยน และไม่เห็นข้อมูลช่อง (7 ms)
+      √ TEST-F15-09c: :id = abc → 404 ทั้ง GET, POST และ DELETE (6 ms)
+      √ TEST-F15-09c: :id = 0 → 404 ทั้ง GET, POST และ DELETE (6 ms)
+      √ TEST-F15-09c: :id = -1 → 404 ทั้ง GET, POST และ DELETE (5 ms)
+      √ TEST-F15-09c: :id = 999999999 → 404 ทั้ง GET, POST และ DELETE (6 ms)
+      √ TEST-F15-09c: :id = 1234567890 → 404 ทั้ง GET, POST และ DELETE (6 ms)
+    constraint ในฐานข้อมูล (AC-F15-01, AC-F15-04)
+      √ TEST-F15-10: INSERT ตรงด้วย day_of_week 8, 0 และช่องซ้ำ ถูกฐานข้อมูลปฏิเสธ; มี uq_goal_reminders_slot (45 ms)
+  ไม่มี dependency สำหรับส่งข้อความหรือตั้งเวลา (AC-F15-09)
+    √ TEST-F15-11: backend/package.json ไม่มี nodemailer, web-push, twilio, node-cron, node-schedule, agenda, bull (1 ms)
+    √ TEST-F15-11: frontend/package.json ไม่มี nodemailer, web-push, twilio, node-cron, node-schedule, agenda, bull (1 ms)
+
+PASS tests/template-edit.test.js
+  TEST-F09-01/02 — แก้ไขสำเร็จ (AC-F09-01)
+    √ TEST-F09-01: 200, ชื่อถูก trim, ไม่มี field ต้องห้าม; DB ตรงกันและ updated_at ใหม่กว่าเดิม (7 ms)
+    √ TEST-F09-02: ส่งเฉพาะ name → 200 เปลี่ยนเฉพาะที่ส่ง, unit ยัง minutes (3 ms)
+    √ TEST-F09-02: ส่งเฉพาะ min_value → 200 เปลี่ยนเฉพาะที่ส่ง, unit ยัง minutes (3 ms)
+    √ TEST-F09-02: ส่งเฉพาะ max_value → 200 เปลี่ยนเฉพาะที่ส่ง, unit ยัง minutes (4 ms)
+    √ TEST-F09-02: ส่งเฉพาะ min_value + unit minutes → 200 เปลี่ยนเฉพาะที่ส่ง, unit ยัง minutes (3 ms)
+  TEST-F09-03 — ตรวจค่า (AC-F09-02, BR-02, BR-09)
+    √ TEST-F09-03a: name="" → 400 (3 ms)
+    √ TEST-F09-03a: name="   " → 400 (6 ms)
+    √ TEST-F09-03a: name="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" → 400 (6 ms)
+    √ TEST-F09-03a: name=123 → 400 (5 ms)
+    √ TEST-F09-03a: name=null → 400 (6 ms)
+    √ TEST-F09-03b: min_value=0 → 400 integer 1-960 (5 ms)
+    √ TEST-F09-03b: min_value=961 → 400 integer 1-960 (5 ms)
+    √ TEST-F09-03b: min_value=1.5 → 400 integer 1-960 (4 ms)
+    √ TEST-F09-03b: min_value="10" → 400 integer 1-960 (7 ms)
+    √ TEST-F09-03b: min_value=null → 400 integer 1-960 (11 ms)
+    √ TEST-F09-03b: max_value=0 → 400 integer 1-960 (4 ms)
+    √ TEST-F09-03b: max_value=961 → 400 integer 1-960 (3 ms)
+    √ TEST-F09-03b: max_value=1.5 → 400 integer 1-960 (3 ms)
+    √ TEST-F09-03b: max_value="10" → 400 integer 1-960 (3 ms)
+    √ TEST-F09-03b: max_value=null → 400 integer 1-960 (3 ms)
+    √ TEST-F09-03c: ค่าขอบ 1–960 และ min = max → 200 (5 ms)
+    √ TEST-F09-03d: ตรวจข้ามกัน min/max (แยกข้อความตามฝั่งที่ส่ง) (7 ms)
+    √ TEST-F09-03e: unit ที่ไม่ใช่ minutes → 400 must be minutes; ชื่อไม่เปลี่ยน (3 ms)
+  TEST-F09-04 — field ที่แก้ไม่ได้ / body ว่าง (AC-F09-03, BR-07, NFR-06)
+    √ TEST-F09-04a: {"name":"X","is_archived":true} → 400 not editable (3 ms)
+    √ TEST-F09-04a: {"name":"X","created_by":999} → 400 not editable (4 ms)
+    √ TEST-F09-04a: {"name":"X","id":999} → 400 not editable (3 ms)
+    √ TEST-F09-04b: body ว่าง / มีแต่ unit → fields.body; ผิดหลาย field → รายงานครบ (6 ms)
+  TEST-F09-05 — archive (AC-F09-04, FR-11)
+    √ TEST-F09-05a: 200 is_archived=true; DB เก็บและ updated_at ใหม่กว่าเดิม (3 ms)
+    √ TEST-F09-05b: archive ซ้ำ → 200 และ updated_at ไม่เปลี่ยน (idempotent) (5 ms)
+    √ TEST-F09-05c: PATCH แม่แบบที่ archived → 409; DB เดิม (5 ms)
+  TEST-F09-06 — ผลของ archive ต่อ feature อื่น (AC-F09-05, S-8)
+    √ TEST-F09-06a: Participant ไม่เห็นแม่แบบที่ archived; PM เห็นพร้อม is_archived: true (6 ms)
+    √ TEST-F09-06b: POST /api/goals ด้วยแม่แบบที่ archived → 404; ไม่มี goal ใหม่ (6 ms)
+    √ TEST-F09-06c: goal active เดิมยังบันทึก entry ได้หลัง archive และ progress ถูกต้อง (11 ms)
+  TEST-F09-07 — แก้ช่วงค่ามีผลกับ entry ใหม่เท่านั้น (AC-F09-06, S-7)
+    √ TEST-F09-07: entry เดิมคงอยู่/นับ progress; entry ใหม่ตรวจกับช่วงใหม่ (12 ms)
+  TEST-F09-08 — สิทธิ์ (AC-F09-07, BR-07, NFR-01)
+    √ TEST-F09-08a: Participant → 403 ทั้งสอง endpoint; แม่แบบไม่เปลี่ยน (5 ms)
+    √ TEST-F09-08b: PM B กับแม่แบบของ PM A → 404 ทั้งสอง; แม่แบบของ A คงค่าที่ A แก้ (8 ms)
+    √ TEST-F09-08c: id=abc → 404 ทั้งสอง endpoint (7 ms)
+    √ TEST-F09-08c: id=0 → 404 ทั้งสอง endpoint (7 ms)
+    √ TEST-F09-08c: id=-1 → 404 ทั้งสอง endpoint (5 ms)
+    √ TEST-F09-08c: id=999999 → 404 ทั้งสอง endpoint (7 ms)
+
+PASS tests/auth.test.js
+  TEST-F01-01 — login สำเร็จ (AC-F01-01)
+    √ TEST-F01-01: ข้อมูลถูกต้อง → 200 ได้ {id, username, role} + cookie HttpOnly (7 ms)
+  TEST-F01-02 — login ล้มเหลว (AC-F01-02)
+    √ TEST-F01-02a: รหัสผ่านผิด → 401 ข้อความทั่วไป (3 ms)
+    √ TEST-F01-02b: ไม่มี username นี้ → 401 และ body เหมือน 02a ทุกตัวอักษร (51 ms)
+    √ TEST-F01-02c: ไม่ส่ง password → 400 (2 ms)
+    √ TEST-F01-02c: password ว่าง → 400 (1 ms)
+    √ TEST-F01-02c: password เป็นตัวเลข → 400 (2 ms)
+    √ TEST-F01-02c: ไม่ส่ง username → 400 (1 ms)
+  TEST-F01-03 — ผู้ใช้ปัจจุบัน (AC-F01-03)
+    √ TEST-F01-03: GET /me ด้วย session ที่ถูกต้อง → 200 ตรงกับผู้ใช้ที่ login (6 ms)
+  TEST-F01-04 — logout (AC-F01-04)
+    √ TEST-F01-04a: logout → 204 แล้วใช้ cookie เดิมเรียก /me ได้ 401 (6 ms)
+    √ TEST-F01-04b: logout แล้วแถวของ session ถูกลบจากตาราง session (5 ms)
+  TEST-F01-05 — อายุ session (AC-F01-05, NFR-03)
+    √ TEST-F01-05a: session ที่ expire เลยเวลาแล้ว → 401 (6 ms)
+    √ TEST-F01-05b: cookie ที่ออกตอน login มีอายุ 8 ชม. (28800 วินาที ±5) (3 ms)
+  TEST-F01-06 — เก็บรหัสผ่านเป็น hash (AC-F01-06, NFR-02)
+    √ TEST-F01-06: password_hash ของผู้ใช้จาก seed ไม่ใช่รหัสผ่านจริง และเป็น bcrypt (191 ms)
+  TEST-F01-07 — session id ใหม่ทุกครั้งที่ login (AC-F01-07)
+    √ TEST-F01-07: login ซ้ำขณะถือ cookie เดิม → ได้ cookie/sid ใหม่ที่ต่างจากเดิม (8 ms)
+
+PASS tests/persistence.test.js
+  TEST-F07-01 — NFR-04 data persistence across restart
+    √ TEST-F07-01: row written to DB persists after full pool shutdown and reconnect (44 ms)
+  TEST-F07-02 — NFR-05 / BR-01 unique constraint (goal_id, entry_date)
+    √ TEST-F07-02a: initial habit entry insert succeeds (7 ms)
+    √ TEST-F07-02b: duplicate (goal_id, entry_date) is rejected by DB constraint with code 23505 (5 ms)
+    √ TEST-F07-02c: different entry dates on the same goal both succeed (5 ms)
+  TEST-F07-03 — Seed data idempotency (AC-F07-03)
+    √ TEST-F07-03: running seed logic twice does not duplicate records (329 ms)
+  TEST-F07-04 — habit_entries minutes boundaries (BR-02, D-07, AC-F07-04)
+    √ TEST-F07-04a: minutes = 0 is rejected by DB check constraint with code 23514 (3 ms)
+    √ TEST-F07-04b: minutes = 1 (minimum allowed) is accepted (3 ms)
+    √ TEST-F07-04c: minutes = 960 (platform ceiling) is accepted (3 ms)
+    √ TEST-F07-04d: minutes = 961 (above platform ceiling) is rejected with code 23514 (3 ms)
+  TEST-F07-05 — goals active status constraint (BR-05, AC-F07-05)
+    √ TEST-F07-05a: multiple ended goals for the same user and template are allowed (3 ms)
+    √ TEST-F07-05b: second active goal on the same template is rejected with code 23505 (3 ms)
+
+PASS tests/goals.test.js
+  TEST-F04-01 — สร้างเป้าหมาย (AC-F04-01)
+    √ TEST-F04-01: 201, active, เจ้าของ = ผู้ใช้, ไม่มี user_id ใน response (6 ms)
+  TEST-F04-02 — validation (AC-F04-02, BR-04)
+    √ TEST-F04-02a: target_minutes=0 → 400 (4 ms)
+    √ TEST-F04-02a: target_minutes=-5 → 400 (5 ms)
+    √ TEST-F04-02a: target_minutes=1.5 → 400 (4 ms)
+    √ TEST-F04-02a: target_minutes="100" → 400 (4 ms)
+    √ TEST-F04-02a: target_minutes=1 → 201 (3 ms)
+    √ TEST-F04-02c: target_minutes=350401 → 400 must not exceed 350400 (3 ms)
+    √ TEST-F04-02c: target_minutes=2147483648 → 400 must not exceed 350400 (4 ms)
+    √ TEST-F04-02c: target_minutes=3000000000 → 400 must not exceed 350400 (4 ms)
+    √ TEST-F04-02c: target_minutes=350400 (เพดานพอดี) → 201 (3 ms)
+    √ TEST-F04-02b: end_date="2026-02-30" → 400 (3 ms)
+    √ TEST-F04-02b: end_date="x" → 400 (6 ms)
+    √ TEST-F04-02b: end_date=undefined → 400 (2 ms)
+    √ TEST-F04-02b: start_date ผิดรูปแบบ → 400 (2 ms)
+    √ TEST-F04-02c: end ก่อน start → 400; end = start → 201 (5 ms)
+    √ TEST-F04-02d: start เมื่อวาน → 400; start วันนี้ → 201 (4 ms)
+    √ TEST-F04-02e: 366 วัน → 400; 365 วัน (นับรวมปลาย) → 201 (5 ms)
+  TEST-F04-03 — 1 active ต่อแม่แบบ (AC-F04-03, BR-05)
+    √ TEST-F04-03a: ซ้ำในแม่แบบเดียวกัน → 409 และจำนวนไม่เพิ่ม (26 ms)
+    √ TEST-F04-03b: คนละแม่แบบ → 201 (11 ms)
+    √ TEST-F04-03c: 5 คำขอพร้อมกัน → สำเร็จ 1 ที่เหลือ 409 ไม่มี 500 (40 ms)
+    √ TEST-F04-03d: goal เก่าที่ end_date ผ่านแล้ว (status ยัง active) ไม่ขวาง และถูกปรับเป็น ended (6 ms)
+    √ TEST-F04-03e: คนละผู้ใช้สร้างในแม่แบบเดียวกันได้ (10 ms)
+  TEST-F04-04 — แม่แบบไม่ถูกต้อง (AC-F04-04)
+    √ TEST-F04-04: template_id=999999 → 404 (3 ms)
+    √ TEST-F04-04: template_id="archived" → 404 (3 ms)
+    √ TEST-F04-04: template_id ไม่ใช่ตัวเลข → 400 (2 ms)
+  TEST-F04-05 — PM ถูกปฏิเสธ (AC-F04-05, BR-08)
+    √ TEST-F04-05: PM POST/GET /goals → 403 (8 ms)
+  TEST-F04-06 — ความเป็นเจ้าของ (AC-F04-06, BR-08)
+    √ TEST-F04-06a: รายการเห็นเฉพาะของตน (13 ms)
+    √ TEST-F04-06b: GET /goals/:id เจ้าของ 200 / คนอื่น 404 / PM 403 / id ไม่ใช่เลข 404 (16 ms)
+  TEST-F04-07 — สถานะคำนวณจากวันที่ (AC-F04-07, BR-05)
+    √ TEST-F04-07: end เมื่อวาน → ended; end วันนี้ → active (4 ms)
+  TEST-F04-08 — ต้อง login (NFR-01)
+    √ TEST-F04-08: post /api/goals → 401 (4 ms)
+    √ TEST-F04-08: get /api/goals → 401 (2 ms)
+    √ TEST-F04-08: get /api/goals/1 → 401 (3 ms)
+
+PASS tests/goal-edit.test.js
+  TEST-F10-01 — แก้ target_minutes สำเร็จ (AC-F10-01)
+    √ TEST-F10-01: 200, goal.target_minutes ใหม่, ไม่มี field ต้องห้าม; DB เก็บค่าใหม่และ updated_at ใหม่กว่าเดิม (6 ms)
+  TEST-F10-02 — แก้ end_date และทั้งสอง field (AC-F10-02)
+    √ TEST-F10-02a: ขยายแล้วย่น end_date → 200 ทั้งคู่; target_minutes ไม่เปลี่ยน (9 ms)
+    √ TEST-F10-02b: ส่งทั้งสอง field → 200 และทั้งสองค่าเปลี่ยนใน DB (6 ms)
+    √ TEST-F10-02c: field หนึ่งผิด → 400 และอีก field ไม่เปลี่ยนครึ่งเดียว (6 ms)
+  TEST-F10-03 — entry คงอยู่และ progress ใช้เป้าใหม่ (AC-F10-03, BR-06)
+    √ TEST-F10-03a: เป้า 200 → 300: total=150, percent=50; entries ยัง 2 แถวค่าเดิม (12 ms)
+    √ TEST-F10-03b: ลดเป้าเหลือ 100 (ต่ำกว่ายอดรวม) → total=150, percent=100 ไม่เกิน 100 (10 ms)
+  TEST-F10-04 — ตรวจ target_minutes (AC-F10-04, BR-04)
+    √ TEST-F10-04a: target_minutes=0 → 400 positive integer (6 ms)
+    √ TEST-F10-04a: target_minutes=-5 → 400 positive integer (5 ms)
+    √ TEST-F10-04a: target_minutes=1.5 → 400 positive integer (4 ms)
+    √ TEST-F10-04a: target_minutes="100" → 400 positive integer (5 ms)
+    √ TEST-F10-04a: target_minutes=null → 400 positive integer (4 ms)
+    √ TEST-F10-04b: target_minutes=350401 → 400 must not exceed 350400 (ไม่ใช่ 500) (7 ms)
+    √ TEST-F10-04b: target_minutes=3000000000 → 400 must not exceed 350400 (ไม่ใช่ 500) (4 ms)
+    √ TEST-F10-04c: target_minutes=350400 (เพดานพอดี) → 200 (3 ms)
+  TEST-F10-05 — ตรวจ end_date (AC-F10-05, BR-03, BR-04)
+    √ TEST-F10-05a: end_date="2026-13-45" → 400 date YYYY-MM-DD (3 ms)
+    √ TEST-F10-05a: end_date="abc" → 400 date YYYY-MM-DD (4 ms)
+    √ TEST-F10-05a: end_date=20261130 → 400 date YYYY-MM-DD (3 ms)
+    √ TEST-F10-05b: ก่อน start_date → must not be before start_date; ระยะเวลา 366 วัน → duration must not exceed 365 days (5 ms)
+    √ TEST-F10-05c: end_date = วันนี้ − 1 → 400 must not be in the past (4 ms)
+    √ TEST-F10-05d: ย่น end_date เป็นวันนี้ (ขอบ) → 200; entry เดิมครบและยอดรวมเท่าเดิม (8 ms)
+    √ TEST-F10-05e: ระยะเวลา 365 วันพอดี → 200 (3 ms)
+  TEST-F10-06 — field ที่แก้ไม่ได้ / body ว่าง (AC-F10-06, BR-08, NFR-06)
+    √ TEST-F10-06a: template_id / start_date / status → 400 not editable (7 ms)
+    √ TEST-F10-06b: body ว่าง → fields.body; ผิดหลาย field → รายงานครบ (S-8) (6 ms)
+  TEST-F10-07 — goal ที่จบแล้วแก้ไม่ได้ (AC-F10-07, BR-05)
+    √ TEST-F10-07a: end_date = วันนี้ − 1 → 409 ทั้งแก้ target และ end_date; DB เดิม (5 ms)
+    √ TEST-F10-07b: end_date = วันนี้ ยังแก้ได้ → 200 (3 ms)
+    √ TEST-F10-07c: goal จบระหว่างตรวจกับบันทึก → UPDATE ไม่มีแถว (null); DB เดิม (2 ms)
+  TEST-F10-08 — สิทธิ์ (AC-F10-08, BR-08, NFR-01)
+    √ TEST-F10-08a: PM → 403; goal ไม่เปลี่ยน (3 ms)
+    √ TEST-F10-08b: Participant B แก้ goal ของ A → 404; goal ของ A คงค่าที่ A แก้ (5 ms)
+    √ TEST-F10-08c: id=abc → 404 (5 ms)
+    √ TEST-F10-08c: id=0 → 404 (5 ms)
+    √ TEST-F10-08c: id=-1 → 404 (5 ms)
+    √ TEST-F10-08c: id=999999 → 404 (5 ms)
+
+PASS tests/entries.test.js
+  TEST-F05-01 — บันทึก entry สำเร็จ (AC-F05-01)
+    √ TEST-F05-01: 201, response มี id/entry_date/minutes ไม่มี goal_id/user_id/created_at/updated_at; แถวอยู่ใน DB (9 ms)
+  TEST-F05-02 — บันทึกซ้ำวันเดียวกันสะสมนาที + concurrent (AC-F05-02, AC-F05-08, BR-01, NFR-05)
+    √ TEST-F05-02a: มี entry วันนี้ 30 → POST วันเดิม 20 → 200 id เดิม minutes 50; DB มี 1 แถวค่า 50 (7 ms)
+    √ TEST-F05-02b: ส่ง 5 request พร้อมกัน minutes 20 → 201 หนึ่งครั้ง 200 สี่ครั้ง; ไม่มี 500; DB มี 1 แถวค่า 100 (149 ms)
+  TEST-F05-03 — validation minutes (AC-F05-03, BR-02)
+    √ TEST-F05-03a: minutes = ทศนิยม → 400 มี fields.minutes (7 ms)
+    √ TEST-F05-03a: minutes = string → 400 มี fields.minutes (3 ms)
+    √ TEST-F05-03a: minutes = null → 400 มี fields.minutes (3 ms)
+    √ TEST-F05-03a: minutes = ไม่ส่ง → 400 มี fields.minutes (3 ms)
+    √ TEST-F05-03a: minutes = ติดลบ → 400 มี fields.minutes (3 ms)
+    √ TEST-F05-03a: minutes = ศูนย์ → 400 มี fields.minutes (3 ms)
+    √ TEST-F05-03b: minutes นอกช่วง template (min=10,max=120): 9 → 400, 121 → 400, 10 → 201, 120 → 201 (14 ms)
+  TEST-F05-04 — validation entry_date (AC-F05-04, BR-03)
+    √ TEST-F05-04a: entry_date = พรุ่งนี้ (อนาคต) → 400 fields.entry_date (6 ms)
+    √ TEST-F05-04b: entry_date = วันนี้ − 8 วัน (เกิน 7 วัน) → 400 fields.entry_date (5 ms)
+    √ TEST-F05-04c: entry_date ก่อน start_date ของ goal → 400 fields.entry_date (4 ms)
+    √ TEST-F05-04d: entry_date รูปแบบผิด/วันที่ไม่มีจริง → 400 fields.entry_date (7 ms)
+    √ TEST-F05-04e: entry_date = วันนี้ (ขอบ) → 201 (5 ms)
+    √ TEST-F05-04f: entry_date = วันนี้ − 7 วัน (ขอบล่าง 7 วัน) และอยู่ใน goal period → 201 (5 ms)
+  TEST-F05-05 — goal ended (AC-F05-05, BR-05)
+    √ TEST-F05-05a: goal ที่ end_date เมื่อวาน → 409 Conflict (5 ms)
+    √ TEST-F05-05b: goal ที่ end_date = วันนี้ → 201 (ยังถือเป็น active) (5 ms)
+  TEST-F05-06 — RBAC สำหรับ POST entries (AC-F05-06, BR-08)
+    √ TEST-F05-06a: PM เรียก POST entries → 403 (4 ms)
+    √ TEST-F05-06b: Participant B เรียก POST entries ใต้ goal ของ A → 404 (3 ms)
+  TEST-F05-07 — ไม่มี session → 401 (NFR-01)
+    √ TEST-F05-07a: POST /api/goals/1/entries ไม่มี cookie → 401 (2 ms)
+    √ TEST-F05-07b: GET /api/goals/1/progress ไม่มี cookie → 401 (2 ms)
+    √ TEST-F05-07c: GET /api/goals/1/entries ไม่มี cookie → 401 (1 ms)
+  TEST-F06-01 — progress calculation (AC-F06-01, BR-06)
+    √ TEST-F06-01a: 2 entries รวม 150 min, target 200 → percent 75.0 (4 ms)
+    √ TEST-F06-01b: total_minutes > target → percent = 100.0 (capped), total_minutes = ค่าจริง (4 ms)
+    √ TEST-F06-01c: ไม่มี entry → total_minutes = 0, percent = 0.0 (5 ms)
+  TEST-F06-02 — entry history (AC-F06-02, FR-10)
+    √ TEST-F06-02: 3 entries เรียง entry_date DESC; ไม่มี goal_id/user_id/created_at/updated_at (6 ms)
+  TEST-F06-03 — RBAC สำหรับ GET progress/entries (AC-F06-03, BR-08)
+    √ TEST-F06-03a: PM เรียก GET progress และ GET entries → 403 ทั้งคู่ (4 ms)
+    √ TEST-F06-03b: Participant B เรียก endpoint ของ goal A → 404 ทั้งคู่ (4 ms)
+
+PASS tests/entry-edit.test.js
+  TEST-F11-01 — แก้ minutes สำเร็จ (AC-F11-01)
+    √ TEST-F11-01: 200, entry.minutes ใหม่, ไม่มี field ต้องห้าม; DB เก็บค่าใหม่และ updated_at ใหม่กว่าเดิม (9 ms)
+  TEST-F11-02 — progress หลังแก้/ลบ (AC-F11-02, BR-06)
+    √ TEST-F11-02a: แก้ entry 60 เป็น 80 → progress total=170, percent=85 (10 ms)
+    √ TEST-F11-02b: ลบ entry 90 → progress total=60, percent=30; entry ที่ลบไม่อยู่ใน GET entries (13 ms)
+  TEST-F11-03 — ตรวจค่า minutes (AC-F11-03, BR-02)
+    √ TEST-F11-03a: ทศนิยม / string / null / ไม่มี field → 400 "integer required"; DB = 30 (14 ms)
+    √ TEST-F11-03b: 0, -5, 9, 121 → 400 "out of template range"; DB = 30 (11 ms)
+    √ TEST-F11-03c: ค่าขอบ 10 และ 120 → 200 ทั้งคู่; DB = 120 (6 ms)
+  TEST-F11-04 — แก้ field อื่นไม่ได้ (AC-F11-04, S-4, S-13)
+    √ TEST-F11-04a: ส่ง entry_date หรือ goal_id → 400 "not editable"; DB เดิม (7 ms)
+    √ TEST-F11-04b: minutes ผิดและมี entry_date เกินมา → 400 มีทั้ง fields.minutes และ fields.entry_date (3 ms)
+  TEST-F11-05 — ช่วงที่แก้/ลบได้ 7 วัน (AC-F11-05, S-1, S-2, BR-03)
+    √ TEST-F11-05a: entry วันที่ วันนี้−8 → PATCH และ DELETE ได้ 409 Conflict; DB เดิม (5 ms)
+    √ TEST-F11-05b: entry วันที่ วันนี้−7 (ขอบ) → PATCH 200, DELETE 204 (6 ms)
+  TEST-F11-06 — goal ที่จบแล้ว (AC-F11-06, S-1, BR-05)
+    √ TEST-F11-06: end_date = เมื่อวาน, entry เมื่อวาน (อยู่ในหน้าต่าง 7 วัน) → PATCH และ DELETE 409; DB เดิม (5 ms)
+  TEST-F11-07 — ลบแล้วบันทึกวันเดิมใหม่ได้ (AC-F11-07, S-9, BR-01)
+    √ TEST-F11-07: DELETE 204 ไม่มี body, แถวหายจาก DB; POST entry วันเดิม → 201 (6 ms)
+  TEST-F11-08 — สิทธิ์และ ownership (AC-F11-08, BR-08, NFR-01)
+    √ TEST-F11-08a: PM เรียก PATCH และ DELETE → 403 ทั้งคู่; entry ไม่เปลี่ยน (8 ms)
+    √ TEST-F11-08b: Participant B เรียกกับ entry ของ A → 404 ทั้งคู่; entry ของ A ไม่เปลี่ยนและยังอยู่ (7 ms)
+    √ TEST-F11-08c: entry อยู่ goal อื่น หรือ entryId ผิดรูปแบบ/ไม่มี → 404 ทุกกรณี; entry ใน goalY ไม่เปลี่ยน (21 ms)
+
+PASS tests/streak-api.test.js
+  streak ของ goal ตนเอง (AC-F13-01 ถึง AC-F13-05)
+    √ TEST-F13-02: 200 และ body เป็น { streak: { current_days, longest_days } } เป็นตัวเลขล้วน (29 ms)
+    √ TEST-F13-03: ช่วงเก่า 4 วัน + ช่วงล่าสุด 2 วัน → current 2, longest 4 (11 ms)
+    √ TEST-F13-04: ไม่มี entry วันนี้และเมื่อวาน → current 0, longest 2 (4 ms)
+    √ TEST-F13-05: goal ไม่มี entry → 0 และ 0 (3 ms)
+    √ TEST-F13-06: goal จบแล้ว (end_date = วันนี้ − 1) → current 0, longest 3 (5 ms)
+    √ TEST-F13-07: ไม่นับ entry ของ goal อื่นของผู้ใช้คนเดียวกัน (7 ms)
+  streak เปลี่ยนตามการบันทึก/แก้/ลบ entry (AC-F13-06)
+    √ TEST-F13-08a: บันทึก entry วันนี้ผ่าน API แล้ว streak เพิ่มเป็น 3 (6 ms)
+    √ TEST-F13-08b: แก้ minutes ไม่เปลี่ยน streak; ลบ entry กลางช่วงทำให้ช่วงแยก (10 ms)
+  สิทธิ์และ error (AC-F13-07)
+    √ TEST-F13-09a: PM → 403 { error: "Forbidden" } (2 ms)
+    √ TEST-F13-09b: Participant B เรียก goal ของ A → 404 { error: "Not Found" } (3 ms)
+    √ TEST-F13-09c: :id = abc → 404 ไม่ใช่ 500 (2 ms)
+    √ TEST-F13-09c: :id = 0 → 404 ไม่ใช่ 500 (2 ms)
+    √ TEST-F13-09c: :id = -1 → 404 ไม่ใช่ 500 (2 ms)
+    √ TEST-F13-09c: :id = 999999999 → 404 ไม่ใช่ 500 (2 ms)
+    √ TEST-F13-09c: :id = 1234567890 → 404 ไม่ใช่ 500 (2 ms)
+
+PASS tests/summary-api.test.js
+  สรุปของ goal ตนเอง (AC-F14-01 ถึง AC-F14-06)
+    √ TEST-F14-03: ไม่ส่ง query → 200 ช่วงเริ่มต้น, ยอดถูกต้อง และ key ตรงตาม S-11 พอดี (9 ms)
+    √ TEST-F14-04: กรองช่วง 2026-01-05 ถึง 2026-01-18 → ตรงกับตัวอย่างใน contract §2 ทุกค่า (7 ms)
+    √ TEST-F14-05: status ดูจาก end_date ไม่ขึ้นกับช่วงที่กรอง (active และ ended) (8 ms)
+    √ TEST-F14-06: ช่วงผิด → 400 พร้อม fields ตาม S-7 ถึง S-10 และไม่มี field อื่น (9 ms)
+    √ TEST-F14-07: ไม่นับ entry ของ goal อื่นของผู้ใช้คนเดียวกัน (5 ms)
+  สรุปเปลี่ยนตามการแก้/ลบ entry (AC-F14-07)
+    √ TEST-F14-08: PATCH entry วันนี้เป็น 60 → {2, 90}; DELETE entry เมื่อวาน → {1, 60} (10 ms)
+  สิทธิ์และ error (AC-F14-08)
+    √ TEST-F14-09a: PM → 403 { error: "Forbidden" } (3 ms)
+    √ TEST-F14-09b: Participant B เรียก goal ของ A → 404 ทั้งแบบไม่มี query และ query ผิด (5 ms)
+    √ TEST-F14-09c: :id = abc → 404 ไม่ใช่ 500 (3 ms)
+    √ TEST-F14-09c: :id = 0 → 404 ไม่ใช่ 500 (2 ms)
+    √ TEST-F14-09c: :id = -1 → 404 ไม่ใช่ 500 (2 ms)
+    √ TEST-F14-09c: :id = 999999999 → 404 ไม่ใช่ 500 (2 ms)
+    √ TEST-F14-09c: :id = 1234567890 → 404 ไม่ใช่ 500 (2 ms)
+
+PASS tests/entry-accumulate.test.js
+  สะสมนาทีในวันเดียวกัน (AC-F05-02)
+    √ TEST-F05-02c: ครั้งแรก 201 minutes 30; ครั้งที่สองวันเดิม 10 → 200 id เดียวกัน minutes 40 (9 ms)
+  เพดานรายวัน = max_value ของแม่แบบ (AC-F05-07)
+    √ TEST-F05-08a: มี 100 แล้วบันทึก 20 → ยอด 120 เท่าเพดานพอดี → 200 (5 ms)
+    √ TEST-F05-08b: มี 100 แล้วบันทึก 21 → ยอด 121 เกินเพดาน → 400 fields.minutes; DB ยังเป็น 100 (4 ms)
+  ส่งพร้อมกันจนเกินเพดาน (AC-F05-08, NFR-05)
+    √ TEST-F05-08c: 5 request พร้อมกัน minutes 40 → สำเร็จ 3 (201 หนึ่ง 200 สอง), 400 สอง; DB มี 1 แถวค่า 120; ไม่มี 500 (37 ms)
+  พฤติกรรมที่ต้องคงเดิมหลังสะสม (AC-F05-09)
+    √ TEST-F05-08d: บันทึก 30 แล้ว 20 → progress 50/200 = 25.0%, entries 1 แถว 50, streak 1/1 (23 ms)
+    √ TEST-F05-08e: B บวกเข้า goal ของ A → 404 ยอดของ A ไม่เปลี่ยน; goal ended ที่มี entry วันนั้นแล้ว → 409 (13 ms)
+
+PASS tests/rbac.test.js
+  TEST-F02-01 — ไม่มี session ต้องได้ 401 (AC-F02-01, NFR-01)
+    √ TEST-F02-01a: get /api/auth/me ไม่มี cookie → 401 Unauthorized (2 ms)
+    √ TEST-F02-01a: post /api/auth/logout ไม่มี cookie → 401 Unauthorized (2 ms)
+    √ TEST-F02-01a: get /__test/pm-only ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: get /__test/participant-only ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: get /__test/items/1 ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: post /api/templates ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: get /api/templates ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: patch /api/templates/1 ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: post /api/templates/1/archive ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: post /api/goals ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: get /api/goals ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: get /api/goals/1 ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: patch /api/goals/1 ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: post /api/goals/1/entries ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: get /api/goals/1/progress ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: get /api/goals/1/entries ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: patch /api/goals/1/entries/1 ไม่มี cookie → 401 Unauthorized (2 ms)
+    √ TEST-F02-01a: delete /api/goals/1/entries/1 ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: get /api/goals/1/streak ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: get /api/goals/1/summary ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: get /api/goals/1/reminders ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: post /api/goals/1/reminders ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01a: delete /api/goals/1/reminders/1 ไม่มี cookie → 401 Unauthorized (1 ms)
+    √ TEST-F02-01b: get /api/auth/me cookie ปลอม → 401 (2 ms)
+    √ TEST-F02-01b: post /api/auth/logout cookie ปลอม → 401 (2 ms)
+    √ TEST-F02-01b: get /__test/pm-only cookie ปลอม → 401 (1 ms)
+    √ TEST-F02-01b: get /__test/participant-only cookie ปลอม → 401 (2 ms)
+    √ TEST-F02-01b: get /__test/items/1 cookie ปลอม → 401 (1 ms)
+    √ TEST-F02-01b: post /api/templates cookie ปลอม → 401 (2 ms)
+    √ TEST-F02-01b: get /api/templates cookie ปลอม → 401 (1 ms)
+    √ TEST-F02-01b: patch /api/templates/1 cookie ปลอม → 401 (1 ms)
+    √ TEST-F02-01b: post /api/templates/1/archive cookie ปลอม → 401 (1 ms)
+    √ TEST-F02-01b: post /api/goals cookie ปลอม → 401 (1 ms)
+    √ TEST-F02-01b: get /api/goals cookie ปลอม → 401 (1 ms)
+    √ TEST-F02-01b: get /api/goals/1 cookie ปลอม → 401 (1 ms)
+    √ TEST-F02-01b: patch /api/goals/1 cookie ปลอม → 401 (2 ms)
+    √ TEST-F02-01b: post /api/goals/1/entries cookie ปลอม → 401 (1 ms)
+    √ TEST-F02-01b: get /api/goals/1/progress cookie ปลอม → 401 (1 ms)
+    √ TEST-F02-01b: get /api/goals/1/entries cookie ปลอม → 401 (1 ms)
+    √ TEST-F02-01b: patch /api/goals/1/entries/1 cookie ปลอม → 401 (2 ms)
+    √ TEST-F02-01b: delete /api/goals/1/entries/1 cookie ปลอม → 401 (1 ms)
+    √ TEST-F02-01b: get /api/goals/1/streak cookie ปลอม → 401 (1 ms)
+    √ TEST-F02-01b: get /api/goals/1/summary cookie ปลอม → 401 (1 ms)
+    √ TEST-F02-01b: get /api/goals/1/reminders cookie ปลอม → 401 (2 ms)
+    √ TEST-F02-01b: post /api/goals/1/reminders cookie ปลอม → 401 (1 ms)
+    √ TEST-F02-01b: delete /api/goals/1/reminders/1 cookie ปลอม → 401 (1 ms)
+  TEST-F02-02 — บังคับ role (AC-F02-02, BR-07/BR-08)
+    √ TEST-F02-02a: Participant เรียก endpoint เฉพาะ PM → 403 (9 ms)
+    √ TEST-F02-02b: PM เรียก endpoint เฉพาะ Participant → 403 (6 ms)
+    √ TEST-F02-02c: PM เรียก endpoint ของ PM → 200 (7 ms)
+  TEST-F02-03 — ความเป็นเจ้าของข้อมูล (AC-F02-03, BR-08)
+    √ TEST-F02-03a: เจ้าของทรัพยากร (Participant A) → 200 (6 ms)
+    √ TEST-F02-03b: Participant คนอื่น (B) → 404 ไม่ยืนยันว่าข้อมูลมีอยู่ (5 ms)
+    √ TEST-F02-03c: PM อ่านทรัพยากรของ Participant → 403 (5 ms)
+  TEST-F02-04 — error ที่ปลอดภัย (AC-F02-04, NFR-06)
+    √ TEST-F02-04a: error ที่ไม่คาดคิด → 500 ข้อความกลาง ไม่มี SQL/stack/message ภายใน (3 ms)
+    √ TEST-F02-04b: JSON พัง → 400 ข้อความคงที่ ไม่มีข้อความ parse ของ library (2 ms)
+    √ TEST-F02-04c: route ที่ไม่มีอยู่ → 404 JSON ข้อความคงที่ (2 ms)
+
+PASS tests/templates.test.js
+  TEST-F03-01 — PM สร้างแม่แบบ (AC-F03-01)
+    √ TEST-F03-01: 201, unit=minutes, บันทึกใน DB ด้วย created_by = PM (6 ms)
+  TEST-F03-02 — Participant สร้างไม่ได้ (AC-F03-02, BR-07)
+    √ TEST-F03-02: 403 และไม่มีแถวใหม่ (4 ms)
+  TEST-F03-03 — validation (AC-F03-03, BR-02, BR-09)
+    √ TEST-F03-03a: min_value=0 → 400 พร้อม fields (4 ms)
+    √ TEST-F03-03a: min_value=961 → 400 พร้อม fields (4 ms)
+    √ TEST-F03-03a: max_value=961 → 400; min=1,max=960 → 201 (7 ms)
+    √ TEST-F03-03b: max < min → 400 (3 ms)
+    √ TEST-F03-03b: ทศนิยม → 400 (4 ms)
+    √ TEST-F03-03b: เป็น string → 400 (3 ms)
+    √ TEST-F03-03b: ขาด min_value → 400 (3 ms)
+    √ TEST-F03-03b: ขาด max_value → 400 (4 ms)
+    √ TEST-F03-03c: ชื่อไม่ถูกต้อง (0) → 400 (3 ms)
+    √ TEST-F03-03c: ชื่อไม่ถูกต้อง (1) → 400 (3 ms)
+    √ TEST-F03-03c: ชื่อไม่ถูกต้อง (2) → 400 (4 ms)
+    √ TEST-F03-03c: ชื่อ 100 ตัวอักษร → 201; unit=hours → 400 (5 ms)
+  TEST-F03-04/05 — รายการแม่แบบ (AC-F03-04, AC-F03-05)
+    √ TEST-F03-04: PM เห็นเฉพาะของตน (8 ms)
+    √ TEST-F03-05: Participant เห็นเฉพาะที่ไม่ archived (8 ms)
+  TEST-F03-06 — ต้อง login (NFR-01)
+    √ TEST-F03-06: post /api/templates ไม่มี cookie → 401 (1 ms)
+    √ TEST-F03-06: get /api/templates ไม่มี cookie → 401 (1 ms)
+
+PASS tests/create-user.test.js
+  √ creates a user who can log in, with a hashed password (63 ms)
+  √ is idempotent: an existing user is not overwritten (8 ms)
+  √ rejects short password without touching the DB (7 ms)
+  √ rejects missing password without touching the DB (1 ms)
+  √ rejects bad role without touching the DB (1 ms)
+  √ rejects bad email without touching the DB (1 ms)
+  √ rejects short username without touching the DB (1 ms)
+
+PASS tests/ready.test.js
+  GET /api/ready — Readiness check for Cloud Run and K8s
+    √ returns 200 { status: "ready", db: "connected" } when DB is connected (23 ms)
+
+PASS tests/streak.test.js
+  computeStreak (S-2 ถึง S-7)
+    √ TEST-F13-01a: ไม่มี entry → 0 และ 0 (1 ms)
+    √ TEST-F13-01b: มี entry วันนี้อย่างเดียว → 1 และ 1
+    √ TEST-F13-01c: ไม่มีวันนี้แต่มีเมื่อวาน → 1 และ 1 (S-4)
+    √ TEST-F13-01d: มีแค่เมื่อวานซืน → current 0, longest 1
+    √ TEST-F13-01e: ช่วงเก่า 3 วัน + ช่วงล่าสุด 2 วัน → current 2, longest 3 (1 ms)
+    √ TEST-F13-01f: ส่งวันที่ลำดับกลับด้านได้ผลเท่ากัน (S-7)
+    √ TEST-F13-01g: ข้ามปี 2026-12-30 ถึง 2027-01-02 → 4 และ 4
+    √ TEST-F13-01h: ปีอธิกสุรทิน 2028 นับ 29 ก.พ. ส่วน 2027 ไม่มี 29 ก.พ.
+    √ TEST-F13-01i: goal จบแล้ว (endDate = วันนี้ − 1) → current 0, longest ตามปกติ (S-5)
+    √ TEST-F13-01j: endDate = วันนี้ ยัง active → current นับตามปกติ
+
+PASS tests/validate.test.js
+  TEST-F03-U1 — validateTemplate (S-2, S-3, S-1)
+    √ ข้อมูลถูกต้อง → ok (1 ms)
+    √ min_value=0 → ไม่ผ่าน
+    √ min_value=961 → ไม่ผ่าน
+    √ min_value=-1 → ไม่ผ่าน
+    √ min_value=10.5 → ไม่ผ่าน
+    √ min_value="10" → ไม่ผ่าน
+    √ min_value=null → ไม่ผ่าน (1 ms)
+    √ min_value=undefined → ไม่ผ่าน
+    √ ขอบเขต 1 และ 960 ผ่าน
+    √ max < min → ไม่ผ่านที่ max_value
+    √ name="" → ไม่ผ่าน
+    √ name="   " → ไม่ผ่าน
+    √ name="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" → ไม่ผ่าน
+    √ name=5 → ไม่ผ่าน
+    √ name=undefined → ไม่ผ่าน
+    √ name 100 ตัวอักษรผ่าน
+    √ unit ที่ไม่ใช่ minutes ไม่ผ่าน; minutes ผ่าน
+  TEST-F03-U1 — validateGoal (S-5)
+    √ ข้อมูลถูกต้อง → ok
+    √ target_minutes=0 → ไม่ผ่าน
+    √ target_minutes=-5 → ไม่ผ่าน
+    √ target_minutes=1.5 → ไม่ผ่าน
+    √ target_minutes="100" → ไม่ผ่าน
+    √ target_minutes=null → ไม่ผ่าน
+    √ target_minutes=undefined → ไม่ผ่าน
+    √ target_minutes = 1 ผ่าน
+    √ target_minutes = 350400 (เพดาน) ผ่าน
+    √ target_minutes=350401 → must not exceed 350400
+    √ target_minutes=2147483648 → must not exceed 350400
+    √ target_minutes=3000000000 → must not exceed 350400
+    √ end_date="2026-02-30" → ไม่ผ่าน
+    √ end_date="x" → ไม่ผ่าน
+    √ end_date="2026-1-5" → ไม่ผ่าน
+    √ end_date=undefined → ไม่ผ่าน (1 ms)
+    √ end_date=20261120 → ไม่ผ่าน
+    √ end ก่อน start → ไม่ผ่าน; end = start ผ่าน
+    √ start ก่อนวันนี้ → ไม่ผ่าน; start = วันนี้ ผ่าน
+    √ ระยะ 365 วันผ่าน 366 วันไม่ผ่าน (นับรวมปลาย)
+  TEST-F03-U1 — dates (S-11)
+    √ daysInclusive นับรวมวันปลายทั้งสอง
+    √ isValidDate
+    √ todayBangkok: 17:00Z ของวันก่อนหน้าคือเที่ยงคืน Bangkok (วันถัดไป) (1 ms)
+  TEST-F11-09 — validateEntryUpdate (S-4, S-5, S-13)
+    √ minutes=10 (ในช่วง/ขอบ) → ok
+    √ minutes=11 (ในช่วง/ขอบ) → ok
+    √ minutes=60 (ในช่วง/ขอบ) → ok
+    √ minutes=119 (ในช่วง/ขอบ) → ok
+    √ minutes=120 (ในช่วง/ขอบ) → ok
+    √ minutes=-1 (จำนวนเต็มนอกช่วง) → "out of template range"
+    √ minutes=0 (จำนวนเต็มนอกช่วง) → "out of template range"
+    √ minutes=1 (จำนวนเต็มนอกช่วง) → "out of template range"
+    √ minutes=9 (จำนวนเต็มนอกช่วง) → "out of template range" (1 ms)
+    √ minutes=121 (จำนวนเต็มนอกช่วง) → "out of template range"
+    √ minutes=1.5 (ไม่ใช่จำนวนเต็ม) → "integer required"
+    √ minutes="60" (ไม่ใช่จำนวนเต็ม) → "integer required"
+    √ minutes=null (ไม่ใช่จำนวนเต็ม) → "integer required"
+    √ minutes=undefined (ไม่ใช่จำนวนเต็ม) → "integer required"
+    √ minutes=true (ไม่ใช่จำนวนเต็ม) → "integer required"
+    √ minutes=NaN (ไม่ใช่จำนวนเต็ม) → "integer required"
+    √ ไม่มี field minutes (body ว่าง / ไม่มี body) → "integer required"
+    √ field เกิน (entry_date, goal_id) → "not editable" แม้ minutes ถูกต้อง
+    √ S-13: minutes ผิดและมี field เกิน → รายงานทุก field พร้อมกัน (1 ms)
+  TEST-F10-09 — validateGoalUpdate (F-10)
+    √ ข้อมูลถูกต้องอย่างใดอย่างหนึ่งหรือทั้งสอง → ok
+    √ target_minutes=0 → positive integer
+    √ target_minutes=-5 → positive integer
+    √ target_minutes=1.5 → positive integer
+    √ target_minutes="1" → positive integer
+    √ target_minutes=null → positive integer
+    √ target_minutes = 1 และ 350400 ผ่าน; 350401 → must not exceed 350400
+    √ end_date="2026-13-45" → date YYYY-MM-DD
+    √ end_date="abc" → date YYYY-MM-DD
+    √ end_date=20261130 → date YYYY-MM-DD
+    √ end_date=null → date YYYY-MM-DD
+    √ end_date ก่อน start_date → must not be before start_date (แม้ผ่านมาแล้วด้วย: ข้อความแรกตาม S-7) (1 ms)
+    √ ระยะเวลา 365 วันพอดีผ่าน, 366 วัน → duration must not exceed 365 days
+    √ end_date ก่อนวันนี้ → must not be in the past; วันนี้ผ่าน
+    √ field template_id → not editable
+    √ field start_date → not editable
+    √ field status → not editable
+    √ field user_id → not editable
+    √ field id → not editable
+    √ body ว่าง หรือมีแต่ field ที่แก้ไม่ได้ → fields.body (1 ms)
+    √ ผิดหลาย field → รายงานครบ (S-8)
+  TEST-F09-09 — validateTemplateUpdate (F-09)
+    √ ส่งบางตัวหรือทั้งหมดที่ถูกต้อง → ok
+    √ name="" → required, 1-100 characters
+    √ name="   " → required, 1-100 characters
+    √ name="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" → required, 1-100 characters
+    √ name=123 → required, 1-100 characters
+    √ name=null → required, 1-100 characters
+    √ name 100 ตัวอักษรผ่าน
+    √ min_value: 0, 961, 1.5, "10", null → integer 1-960; 1 และ 960 ผ่าน (1 ms)
+    √ max_value: 0, 961, 1.5, "10", null → integer 1-960; 1 และ 960 ผ่าน
+    √ ตรวจข้ามกัน: ส่งเฉพาะ max ต่ำกว่า min เดิม → max_value; ส่งเฉพาะ min สูงกว่า max เดิม → min_value
+    √ ส่งทั้งคู่และ max < min → ชี้ที่ max_value; min = max ผ่าน
+    √ unit: minutes ผ่าน (ไม่นับเป็นข้อมูลที่แก้), hours → must be minutes
+    √ field is_archived → not editable
+    √ field created_by → not editable
+    √ field id → not editable
+    √ field created_at → not editable
+    √ body ว่าง / มีแต่ unit → fields.body (1 ms)
+    √ ผิดหลาย field → รายงานครบ (S-10)
+  validateReminder (F-15)
+    √ TEST-F15-01a: วัน 1/7/3 และเวลา 08:00/23:59/00:00 → ok, fields ว่าง
+    √ TEST-F15-01b: day_of_week = 0 → integer 1 to 7 required และไม่มี fields.time
+    √ TEST-F15-01b: day_of_week = 8 → integer 1 to 7 required และไม่มี fields.time
+    √ TEST-F15-01b: day_of_week = -1 → integer 1 to 7 required และไม่มี fields.time
+    √ TEST-F15-01b: day_of_week = 1.5 → integer 1 to 7 required และไม่มี fields.time
+    √ TEST-F15-01b: day_of_week = "1" → integer 1 to 7 required และไม่มี fields.time
+    √ TEST-F15-01b: day_of_week = null → integer 1 to 7 required และไม่มี fields.time
+    √ TEST-F15-01b: day_of_week = true → integer 1 to 7 required และไม่มี fields.time (1 ms)
+    √ TEST-F15-01c: time = "8:00" → HH:MM (24-hour) required และไม่มี fields.day_of_week
+    √ TEST-F15-01c: time = "24:00" → HH:MM (24-hour) required และไม่มี fields.day_of_week
+    √ TEST-F15-01c: time = "12:60" → HH:MM (24-hour) required และไม่มี fields.day_of_week
+    √ TEST-F15-01c: time = "08:00:00" → HH:MM (24-hour) required และไม่มี fields.day_of_week
+    √ TEST-F15-01c: time = "0800" → HH:MM (24-hour) required และไม่มี fields.day_of_week
+    √ TEST-F15-01c: time = "" → HH:MM (24-hour) required และไม่มี fields.day_of_week
+    √ TEST-F15-01c: time = 800 → HH:MM (24-hour) required และไม่มี fields.day_of_week
+    √ TEST-F15-01c: time = null → HH:MM (24-hour) required และไม่มี fields.day_of_week (1 ms)
+    √ TEST-F15-01d: field อื่น (goal_id, id) → not allowed
+    √ TEST-F15-01e: body = {} → รายงานทั้ง day_of_week และ time
+    √ TEST-F15-01e: body = null → รายงานทั้ง day_of_week และ time
+    √ TEST-F15-01e: body = undefined → รายงานทั้ง day_of_week และ time
+    √ TEST-F15-01e: body = "x" → รายงานทั้ง day_of_week และ time
+    √ TEST-F15-01e: body = [] → รายงานทั้ง day_of_week และ time
+    √ TEST-F15-01f: { day_of_week: 9, time: "99:99" } → รายงานทั้งสอง field พร้อมกัน
+
+PASS tests/perf-lib.test.js
+  percentile (nearest-rank, S-6)
+    √ TEST-F12-01a: p95 ของ 1..100 = 95, p95 ของ 1..200 = 190, p50 ของ [1,2,3,4] = 2
+    √ TEST-F12-01b: ค่าขอบ N=1, p=100 (ค่าสูงสุด), p=0 (ค่าต่ำสุด)
+    √ TEST-F12-01c: อินพุตไม่เรียงให้ผลถูก และไม่แก้ array เดิม (1 ms)
+    √ TEST-F12-01d: array ว่าง หรือ p นอก 0–100 / NaN → RangeError (4 ms)
+  summarize และ measure
+    √ TEST-F12-02a: summarize คืน count, p50, p95, max
+    √ TEST-F12-02b: measure เรียก fn warmup + requests ครั้ง และคืนเวลาเฉพาะ requests ครั้งหลัง
+    √ TEST-F12-02c: fn โยนข้อผิดพลาดครั้งที่ 4 → measure ปฏิเสธด้วยข้อผิดพลาดนั้น (1 ms)
+  evaluate (S-7: p95 < เกณฑ์ ถือว่าผ่าน, เทียบค่าดิบ)
+    √ TEST-F12-03a: ทุก endpoint ต่ำกว่าเกณฑ์ → pass
+    √ TEST-F12-03c: 499.96 ผ่าน (ไม่ปัดเป็น 500.0 ก่อนเทียบ)
+    √ TEST-F12-03b: เท่ากับเกณฑ์พอดีไม่ผ่าน และ failures มีเฉพาะ endpoint นั้น
+  resolveDatabaseUrl (S-10)
+    √ TEST-F12-04: ใช้ PERF_ ก่อน แล้ว TEST_; มีแค่ DATABASE_URL → ปฏิเสธ
+
+PASS tests/summary.test.js
+  summarize (S-2 ถึง S-4)
+    √ TEST-F14-01a: นับเฉพาะ entry ในช่วง และแบ่งสัปดาห์จันทร์ถึงอาทิตย์ (สัปดาห์แรก/สุดท้ายถูกช่วงตัด) (1 ms)
+    √ TEST-F14-01b: ไม่มี entry → 0, 0 และทุกสัปดาห์ในช่วงเป็น 0
+    √ TEST-F14-01c: สัปดาห์เดียวที่ข้ามปี (2026-12-28 ถึง 2027-01-03)
+    √ TEST-F14-01d: from = to เป็นวันอาทิตย์ → week_start เป็นวันจันทร์ก่อนหน้า (1 ms)
+    √ TEST-F14-01e: ลำดับของ entry ไม่มีผลต่อผล
+  resolveRange (S-6 ถึง S-10)
+    √ TEST-F14-02a: ไม่ส่ง query → from = start_date, to = วันนี้
+    √ TEST-F14-02b: goal จบแล้ว → to = end_date
+    √ TEST-F14-02c: goal ยังไม่เริ่ม → from = to = start_date
+    √ TEST-F14-02d: ส่งมาแค่ตัวเดียว อีกตัวใช้ค่าเริ่มต้น
+    √ TEST-F14-02e: from = "2026-02-30" → fields.from = "invalid date"
+    √ TEST-F14-02e: from = "2026/11/01" → fields.from = "invalid date" (1 ms)
+    √ TEST-F14-02e: from = "abc" → fields.from = "invalid date"
+    √ TEST-F14-02e: from = ["2026-11-01","2026-11-02"] → fields.from = "invalid date"
+    √ TEST-F14-02f: from > to → fields.to = "before from"
+    √ TEST-F14-02g: ช่วง 366 วันพอดีผ่าน, 367 วัน → "range too long"
+    √ TEST-F14-02h: ผิดทั้งสอง field → รายงานครบ และไม่ตรวจ "before from"
+
+Test Suites: 20 passed, 20 total
+Tests:       484 passed, 484 total
+Snapshots:   0 total
+Time:        9.668 s, estimated 11 s
+Ran all test suites.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

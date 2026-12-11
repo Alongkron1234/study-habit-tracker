@@ -1,0 +1,14 @@
+# F-14 UI GREEN run (implementation done, tests unchanged since RED bc8085f)
+# tested code: feature/f14-summary-filter-impl 17ca66b
+# date: 2026-12-09 20:59 Asia/Bangkok | node v24.18.1
+# command: cd frontend && npx vitest run
+
+
+ RUN  v4.1.12 <repo>/frontend
+
+
+ Test Files  10 passed (10)
+      Tests  59 passed (59)
+   Start at  20:59:28
+   Duration  3.95s (transform 683ms, setup 1.68s, import 2.35s, tests 4.83s, environment 10.65s)
+
