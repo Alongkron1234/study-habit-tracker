@@ -47,6 +47,9 @@ const PROTECTED_ENDPOINTS = [
   ['delete', '/api/goals/1/entries/1'],
   ['get', '/api/goals/1/streak'],
   ['get', '/api/goals/1/summary'], // F-14 TEST-F14-09d
+  ['get', '/api/goals/1/reminders'], // F-15 TEST-F15-09d
+  ['post', '/api/goals/1/reminders'],
+  ['delete', '/api/goals/1/reminders/1'],
 ];
 
 let app;

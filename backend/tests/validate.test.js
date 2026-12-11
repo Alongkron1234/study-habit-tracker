@@ -4,7 +4,8 @@
  * Contract: docs/sprints/sprint-2/F-11-edit-delete-entry.md  TEST-F11-09
  * Contract: docs/sprints/sprint-2/F-10-edit-goal.md  TEST-F10-09
  * Contract: docs/sprints/sprint-2/F-09-edit-archive-template.md  TEST-F09-09
- * Requirements: BR-02, BR-04, BR-09, BR-01, BR-08, NFR-06
+ * Contract: docs/sprints/sprint-3/F-15-reminders.md  TEST-F15-01a ถึง 01f
+ * Requirements: BR-02, BR-04, BR-09, BR-01, BR-08, NFR-06, FR-16
  */
 const {
   validateTemplate,
@@ -12,6 +13,7 @@ const {
   validateGoal,
   validateGoalUpdate,
   validateEntryUpdate,
+  validateReminder,
 } = require('../src/lib/validate');
 const { todayBangkok, isValidDate, daysInclusive } = require('../src/lib/dates');
 
@@ -246,5 +248,65 @@ describe('TEST-F09-09 — validateTemplateUpdate (F-09)', () => {
   test('ผิดหลาย field → รายงานครบ (S-10)', () => {
     const r = v({ name: '', min_value: 1.5, is_archived: true });
     expect(Object.keys(r.fields).sort()).toEqual(['is_archived', 'min_value', 'name']);
+  });
+});
+
+// ═══════════════════════════════════════════════════════════════
+// F-15 validateReminder(body) — contract §4 Unit (S-2, S-3, S-12)
+describe('validateReminder (F-15)', () => {
+  const DAY_MSG = 'integer 1 to 7 required';
+  const TIME_MSG = 'HH:MM (24-hour) required';
+
+  test('TEST-F15-01a: วัน 1/7/3 และเวลา 08:00/23:59/00:00 → ok, fields ว่าง', () => {
+    [
+      { day_of_week: 1, time: '08:00' },
+      { day_of_week: 7, time: '23:59' },
+      { day_of_week: 3, time: '00:00' },
+    ].forEach((body) => {
+      expect(validateReminder(body)).toEqual({ ok: true, fields: {} });
+    });
+  });
+
+  test.each([[0], [8], [-1], [1.5], ['1'], [null], [true]])(
+    'TEST-F15-01b: day_of_week = %p → integer 1 to 7 required และไม่มี fields.time',
+    (d) => {
+      const r = validateReminder({ day_of_week: d, time: '08:00' });
+      expect(r.ok).toBe(false);
+      expect(r.fields.day_of_week).toBe(DAY_MSG);
+      expect(r.fields).not.toHaveProperty('time');
+    }
+  );
+
+  test.each([['8:00'], ['24:00'], ['12:60'], ['08:00:00'], ['0800'], [''], [800], [null]])(
+    'TEST-F15-01c: time = %p → HH:MM (24-hour) required และไม่มี fields.day_of_week',
+    (tm) => {
+      const r = validateReminder({ day_of_week: 1, time: tm });
+      expect(r.ok).toBe(false);
+      expect(r.fields.time).toBe(TIME_MSG);
+      expect(r.fields).not.toHaveProperty('day_of_week');
+    }
+  );
+
+  test('TEST-F15-01d: field อื่น (goal_id, id) → not allowed', () => {
+    const r = validateReminder({ day_of_week: 1, time: '08:00', goal_id: 2, id: 9 });
+    expect(r.ok).toBe(false);
+    expect(r.fields).toEqual({ goal_id: 'not allowed', id: 'not allowed' });
+  });
+
+  test.each([[{}], [null], [undefined], ['x'], [[]]])(
+    'TEST-F15-01e: body = %p → รายงานทั้ง day_of_week และ time',
+    (body) => {
+      const r = validateReminder(body);
+      expect(r.ok).toBe(false);
+      expect(r.fields.day_of_week).toBe(DAY_MSG);
+      expect(r.fields.time).toBe(TIME_MSG);
+    }
+  );
+
+  test('TEST-F15-01f: { day_of_week: 9, time: "99:99" } → รายงานทั้งสอง field พร้อมกัน', () => {
+    expect(validateReminder({ day_of_week: 9, time: '99:99' })).toEqual({
+      ok: false,
+      fields: { day_of_week: DAY_MSG, time: TIME_MSG },
+    });
   });
 });
