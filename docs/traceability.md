@@ -81,3 +81,26 @@
 | 27 พ.ย. 2026 | F-11 นำ UI เข้ามาในขอบเขต (contract v1.1 S-14, AC-F11-09, TEST-F11-10) และ F-09/F-10 ทำ UI ในแนวเดียวกัน | สเปก Sprint 2 ต้องแสดงให้เห็นว่าการแก้ไขข้อมูลใช้งานได้จริงบนหน้าจอ ไม่ใช่แค่ API | เพิ่ม AC-F09-08, AC-F10-09, AC-F11-09 และ TEST-F09-10, TEST-F10-10, TEST-F11-10 (demo พร้อม screenshot) |
 | 28 พ.ย. 2026 | แก้บั๊ก #42: `POST /api/goals` จำกัด `target_minutes` ไม่เกิน 350400 (PR #47) | ค่าเกินช่วง INTEGER ทำให้ API ตอบ 500 แทนที่จะตอบ 400 พร้อมรายละเอียด field | เพิ่มกฎใน F-04 (BR-04) และ validation ใช้ร่วมกับ F-10; ผ่านทั้ง suite; ปิด Issue #42 ตอน release |
 | 28 พ.ย. 2026 | ข้อความ UI ทั้งหมดเป็นภาษาอังกฤษ; contract F-09 v1.2, F-10 v1.2, F-11 v1.3 แก้ชื่อปุ่มและข้อความให้ตรงกับ UI | ผล review PR #46: ทั้งแอปเป็นภาษาอังกฤษ | ไม่เปลี่ยน requirement หรือ AC ที่เป็นพฤติกรรม |
+
+## 6. Independent UAT บนเวอร์ชันสุดท้าย (ทีม SO)
+
+ทดสอบโดยทีม SO (Krittaphat) ที่ `v3.0-sprint3` (`main @ d5b63aa`) บนเว็บจริง เมื่อ 2026-12-11 18:05–18:06 +07:00 รายละเอียดและภาพหลักฐานอยู่ใน `docs/labs/lab-06/final-retest.md` และ `docs/labs/lab-06/SO-UAT-evidence/`
+
+| เคส UAT | Requirement | Feature / AC | ผล |
+|---|---|---|---|
+| UAT-01..08 (Lab 6 regression) | FR-01–FR-10, BR-01–BR-09 | ตาม workbook Lab 6 | **PENDING** ผู้ทดสอบยังไม่มี workbook Lab 6 |
+| B-1..B-4 (re-test SO-F01, #37) | FR-01, FR-02, BR-07 | route guard หลัง logout/login | PASS 4/4 |
+| UAT-R01 | FR-11 | F-09 / AC-F09-08 | PASS |
+| UAT-R02 | FR-12, BR-04 | F-10 / AC-F10-09 | PASS |
+| UAT-R03 | FR-13, BR-02 | F-11 / AC-F11-09 | PASS |
+| UAT-R04 | FR-07, BR-04 | F-04 / Issue #42 | PASS |
+| UAT-R05 | FR-08, BR-01 (CR #60) | F-05 / AC-F05-07, AC-F05-10 | PASS |
+| UAT-R06 | FR-14 | F-13 / AC-F13-08 | PASS |
+| UAT-R07 | FR-15 | F-14 / AC-F14-09 | PASS |
+| UAT-R08 | FR-16 | F-15 / AC-F15-09, AC-F15-10 | PASS |
+| UAT-R09 | NFR-01, BR-08 (PM อ่านข้อมูล Participant ไม่ได้) | AC-F13-07, AC-F14-08, AC-F15-08 | PASS (401 ไม่ login, 403 PM) |
+
+ข้อสังเกต
+- ส่วน A ยังไม่มีผล ต้องส่ง workbook Lab 6 ให้ทีม SO และทดสอบใหม่ก่อนส่ง Final
+- UAT ชุดนี้ไม่มีกรณี Participant เข้า goal ของ Participant อีกคน (ownership ของ BR-08) สำหรับ endpoint ของ Sprint 3
+- ไม่มี defect ใหม่จากรอบนี้
