@@ -84,11 +84,11 @@
 
 ## 6. Independent UAT บนเวอร์ชันสุดท้าย (ทีม SO)
 
-ทดสอบโดยทีม SO (Krittaphat) ที่ `v3.0-sprint3` (`main @ d5b63aa`) บนเว็บจริง เมื่อ 2026-12-11 18:05–18:06 +07:00 รายละเอียดและภาพหลักฐานอยู่ใน `docs/labs/lab-06/final-retest.md` และ `docs/labs/lab-06/SO-UAT-evidence/`
+ทดสอบโดยทีม SO (Krittaphat) ที่ `v3.0-sprint3` (`main @ d5b63aa`) บนเว็บจริง (ส่วน B/C เมื่อ 2026-12-11 18:05–18:06, ส่วน A เมื่อ 2026-12-12 21:10–21:11 +07:00; รันด้วยสคริปต์ Playwright ตามที่ผู้ทดสอบเปิดเผย) รายละเอียดและภาพหลักฐานอยู่ใน `docs/labs/lab-06/final-retest.md` และ `docs/labs/lab-06/SO-UAT-evidence/`
 
 | เคส UAT | Requirement | Feature / AC | ผล |
 |---|---|---|---|
-| UAT-01..08 (Lab 6 regression) | FR-01–FR-10, BR-01–BR-09 | ตาม workbook Lab 6 | **PENDING** ผู้ทดสอบยังไม่มี workbook Lab 6 |
+| UAT-01..08 (Lab 6 regression) | FR-01–FR-10, BR-01–BR-09 | ตาม workbook Lab 6 (UAT-06 = ownership BR-08, UAT-07 ปรับตาม CR #60) | PASS 8/8 |
 | B-1..B-4 (re-test SO-F01, #37) | FR-01, FR-02, BR-07 | route guard หลัง logout/login | PASS 4/4 |
 | UAT-R01 | FR-11 | F-09 / AC-F09-08 | PASS |
 | UAT-R02 | FR-12, BR-04 | F-10 / AC-F10-09 | PASS |
@@ -101,6 +101,6 @@
 | UAT-R09 | NFR-01, BR-08 (PM อ่านข้อมูล Participant ไม่ได้) | AC-F13-07, AC-F14-08, AC-F15-08 | PASS (401 ไม่ login, 403 PM) |
 
 ข้อสังเกต
-- ส่วน A ยังไม่มีผล ต้องส่ง workbook Lab 6 ให้ทีม SO และทดสอบใหม่ก่อนส่ง Final
-- UAT ชุดนี้ไม่มีกรณี Participant เข้า goal ของ Participant อีกคน (ownership ของ BR-08) สำหรับ endpoint ของ Sprint 3
+- ownership ของ BR-08 ผ่านใน UAT-06 (`demo_participant2` เปิด goal ของ P1 ได้ "Goal not found")
+- endpoint ของ Sprint 3 (streak/summary/reminders) ตรวจใน UAT เฉพาะ 401/403 (UAT-R09) ส่วน ownership ข้ามผู้ใช้ของ endpoint เหล่านี้ไม่ได้อยู่ใน UAT
 - ไม่มี defect ใหม่จากรอบนี้
