@@ -50,4 +50,4 @@ Journey ที่ใช้ demo: PM สร้างแม่แบบ → Partic
 
 Sprint 1 มี 8 feature (F-01 ถึง F-08) โดย F-02, F-07, F-08 เป็นงานพื้นฐานที่ใช้ร่วมกัน ส่วนที่เป็น domain slice จริงคือ F-03 ถึง F-06
 **UI-01 (issue #6)** เพิ่มเมื่อ 7 พ.ย. 2026: หน้าจอ React (login, แม่แบบ, เป้าหมาย, บันทึกรายวัน, ความคืบหน้า) เพราะสเปก Sprint 1 ต้องมี journey UI → API → DB ไม่ได้เพิ่ม FR/BR/NFR ใหม่ จึงไม่กระทบจำนวน feature 16 รายการของ baseline
-Feature ของ Sprint 2–3 (F-09 ถึง F-15) ตั้งชื่อ ระบุ requirement และ dependency ไว้แล้ว แต่ยังไม่ลงรายละเอียด AC และ test ตามที่สเปกอนุญาต
+Feature ของ Sprint 2–3 (F-09 ถึง F-15) implement และ release แล้ว AC และ test อยู่ใน contract ที่ `docs/sprints/sprint-2/` และ `sprint-3/`
