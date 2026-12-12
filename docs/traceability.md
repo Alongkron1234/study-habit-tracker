@@ -102,5 +102,5 @@
 
 ข้อสังเกต
 - ownership ของ BR-08 ผ่านใน UAT-06 (`demo_participant2` เปิด goal ของ P1 ได้ "Goal not found")
-- endpoint ของ Sprint 3 (streak/summary/reminders) ตรวจใน UAT เฉพาะ 401/403 (UAT-R09) ส่วน ownership ข้ามผู้ใช้ของ endpoint เหล่านี้ไม่ได้อยู่ใน UAT
+- endpoint ของ Sprint 3 (streak/summary/reminders) ตรวจใน UAT เฉพาะ 401/403 (UAT-R09); ownership ข้ามผู้ใช้ของ endpoint เหล่านี้ตรวจด้วย automated test แทน: TEST-F13-09b, TEST-F14-09b, TEST-F15-09b (Participant B เรียก goal ของ A → 404, DB ไม่เปลี่ยน) ผ่านใน CI ของ commit สุดท้าย `d5b63aa` (GitHub Actions run 48715912430: backend 484/484, frontend 67/67; `docs/sprints/sprint-3/evidence/final-d5b63aa-ci-tests.txt`)
 - ไม่มี defect ใหม่จากรอบนี้
