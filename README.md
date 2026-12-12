@@ -12,8 +12,8 @@
 | Release ล่าสุด | `v3.0-sprint3` (`main` @`d5b63aa`) |
 | Feature | Sprint 1–3 (F-01 ถึง F-15 และ UI-01) release แล้ว |
 | เทสต์อัตโนมัติ | backend 484, frontend 67 ผ่านทั้งหมดที่ `d5b63aa` |
-| Deploy | Cloud Run + Cloud SQL: https://study-habit-d2p2wkaucq-as.a.run.app |
-| UAT อิสระของ release ล่าสุด | รอผลจากทีมผู้ทดสอบ |
+| Deploy | Cloud Run + Cloud SQL: https://study-habit-111716415181.asia-southeast1.run.app (URL อีกแบบของ service เดียวกัน: https://study-habit-d2p2wkaucq-as.a.run.app) |
+| UAT อิสระของ release ล่าสุด | ทีม SO ผ่าน: A 8/8, B 4/4, C 9/9 |
 | Defect และ technical debt | `docs/known-defects.md` |
 
 ## เอกสาร
