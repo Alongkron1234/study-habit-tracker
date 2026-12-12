@@ -1,0 +1,82 @@
+# Final evidence: full frontend suite
+# tested code: main d5b63aa (tag v3.0-sprint3), clean checkout, npm ci
+# date: 2026-12-12 21:14 Asia/Bangkok | node v24.18.1 | postgres 16.15 (local, fresh database, migrations 001-003)
+# command: cd frontend && npx vitest run
+
+
+ RUN  v4.1.12 /private/tmp/claude-501/s/011431082922/scratchpad/final-d5b63aa/frontend
+
+ ✓ src/tests/reminders.test.jsx > TEST-F15-12 (UI) — reminders card on goal detail page > 12a: lists reminders as "Mon 08:00" before "Sat 09:00" with the shown-only note 92ms
+ ✓ src/tests/template-edit.test.jsx > TEST-F09-10 (UI) — edit/archive template on the templates page > shows Edit and Archive only on templates that are not archived 140ms
+ ✓ src/tests/template-edit.test.jsx > TEST-F09-10 (UI) — edit/archive template on the templates page > opens the edit form with the current name and range 34ms
+ ✓ src/tests/reminders.test.jsx > TEST-F15-12 (UI) — reminders card on goal detail page > 12b: an empty list shows "No reminders yet." 16ms
+ ✓ src/tests/entry-edit.test.jsx > TEST-F11-10 (UI) — edit/delete entry on goal detail page > shows Edit/Delete only on rows within the last 7 days of an active goal 146ms
+ ✓ src/tests/entry-edit.test.jsx > TEST-F11-10 (UI) — edit/delete entry on goal detail page > shows no Edit/Delete buttons when the goal has ended 9ms
+ ✓ src/tests/auth.test.jsx > Auth & Route Protection (AC-UI-01, AC-UI-02, AC-UI-03, AC-UI-04, AC-UI-06) > TEST-UI-01: AC-UI-01 เข้าหน้าที่ป้องกันโดยยังไม่ login จะถูก redirect ไป /login 155ms
+ ✓ src/tests/template-edit.test.jsx > TEST-F09-10 (UI) — edit/archive template on the templates page > saves: PATCH with the new values, closes the form, shows the new values from the reload 166ms
+ ✓ src/tests/reminders.test.jsx > TEST-F15-12 (UI) — reminders card on goal detail page > 12c: choosing Tuesday 07:30 and pressing "Add reminder" sends it and shows "Tue 07:30" without a reload 154ms
+ ✓ src/tests/reminders.test.jsx > TEST-F15-12 (UI) — reminders card on goal detail page > 12d: a 400 on time shows "Enter a time as HH:MM (24-hour)." and keeps the current list 60ms
+ ✓ src/tests/entry-edit.test.jsx > TEST-F11-10 (UI) — edit/delete entry on goal detail page > edits minutes: sends PATCH with the number, then refreshes entries and progress 179ms
+ ✓ src/tests/entry-accumulate.test.jsx > TEST-F05-UI (Lab 7) — accumulate minutes on the same day > UI-01: adding to an existing day shows the new total for that day 220ms
+ ✓ src/tests/auth.test.jsx > Auth & Route Protection (AC-UI-01, AC-UI-02, AC-UI-03, AC-UI-04, AC-UI-06) > TEST-UI-02a: AC-UI-02 Login สำเร็จ นำทางไปหน้า Dashboard แสดงชื่อผู้ใช้และ role 193ms
+ ✓ src/tests/reminders.test.jsx > TEST-F15-12 (UI) — reminders card on goal detail page > 12e: a 409 shows the duplicate/ended message and reloads the list 81ms
+ ✓ src/tests/reminders.test.jsx > TEST-F15-12 (UI) — reminders card on goal detail page > 12f: "Remove reminder Mon 08:00" deletes without asking to confirm and the row goes away 38ms
+ ✓ src/tests/reminders.test.jsx > TEST-F15-12 (UI) — reminders card on goal detail page > 12g: an ended goal shows the list but no add form and no Remove buttons 10ms
+ ✓ src/tests/reminders.test.jsx > TEST-F15-12 (UI) — reminders card on goal detail page > 12h: when loading reminders fails the card says so and progress and entries still show 21ms
+ ✓ src/tests/template-edit.test.jsx > TEST-F09-10 (UI) — edit/archive template on the templates page > Cancel closes the form without calling the API 62ms
+ ✓ src/tests/template-edit.test.jsx > TEST-F09-10 (UI) — edit/archive template on the templates page > 400 on max_value: shows the translated message under the max field and stays open 84ms
+ ✓ src/tests/entry-accumulate.test.jsx > TEST-F05-UI (Lab 7) — accumulate minutes on the same day > UI-02: a daily total over the template max shows the limit under the minutes field 103ms
+ ✓ src/tests/entry-accumulate.test.jsx > TEST-F05-UI (Lab 7) — accumulate minutes on the same day > UI-03: a new day still shows the original success message 65ms
+ ✓ src/tests/template-edit.test.jsx > TEST-F09-10 (UI) — edit/archive template on the templates page > 400 on min_value cross-check: translated message "at most the max minutes" 58ms
+ ✓ src/tests/template-edit.test.jsx > TEST-F09-10 (UI) — edit/archive template on the templates page > 409: tells the user the template is archived, closes the form and reloads the list 49ms
+ ✓ src/tests/template-edit.test.jsx > TEST-F09-10 (UI) — edit/archive template on the templates page > archives after confirmation: the card shows Archived and loses its buttons 19ms
+ ✓ src/tests/template-edit.test.jsx > TEST-F09-10 (UI) — edit/archive template on the templates page > does not archive when the confirmation is dismissed 16ms
+ ✓ src/tests/auth.test.jsx > Auth & Route Protection (AC-UI-01, AC-UI-02, AC-UI-03, AC-UI-04, AC-UI-06) > TEST-UI-02b: AC-UI-02 Login ผิดพลาด (401) แสดงข้อความ Invalid username or password (NFR-06) 117ms
+ ✓ src/tests/auth.test.jsx > Auth & Route Protection (AC-UI-01, AC-UI-02, AC-UI-03, AC-UI-04, AC-UI-06) > TEST-UI-03: AC-UI-03 กดปุ่ม Logout ล้าง session และพากลับหน้า Login 27ms
+ ✓ src/tests/auth.test.jsx > Auth & Route Protection (AC-UI-01, AC-UI-02, AC-UI-03, AC-UI-04, AC-UI-06) > TEST-UI-04: AC-UI-04 API ตอบ 401 ขณะใช้งาน ดักจับและพากลับหน้า Login พร้อมแจ้งเตือน 11ms
+ ✓ src/tests/auth.test.jsx > Auth & Route Protection (AC-UI-01, AC-UI-02, AC-UI-03, AC-UI-04, AC-UI-06) > TEST-UI-06: AC-UI-06 Navbar แสดงเมนูและ Badge ตามบทบาท 7ms
+ ✓ src/tests/entry-edit.test.jsx > TEST-F11-10 (UI) — edit/delete entry on goal detail page > Cancel leaves edit mode without calling the API 151ms
+ ✓ src/tests/streak.test.jsx > TEST-F13-10 (UI) — streak on goal detail page > 10a: shows "1 day" and "5 days" from the API 74ms
+ ✓ src/tests/streak.test.jsx > TEST-F13-10 (UI) — streak on goal detail page > 10a (0): shows "0 days" when there is no streak 16ms
+ ✓ src/tests/summary.test.jsx > TEST-F14-10 (UI) — summary card on goal detail page > 10a: shows status, days, minutes and one row per week from the API, with From/To filled in 297ms
+ ✓ src/tests/auth.test.jsx > Auth & Route Protection (AC-UI-01, AC-UI-02, AC-UI-03, AC-UI-04, AC-UI-06) > TEST-UI-09: PM logout จาก /templates แล้ว Participant login ต่อ -> ไป /dashboard ไม่ใช่หน้า 403 /templates 81ms
+ ✓ src/tests/auth.test.jsx > Auth & Route Protection (AC-UI-01, AC-UI-02, AC-UI-03, AC-UI-04, AC-UI-06) > TEST-UI-09b: Participant logout จาก /goals แล้ว PM login ต่อ -> ไป /dashboard ไม่ใช่หน้า 403 /goals (SO-F01 กรณีกลับกัน) 85ms
+ ✓ src/tests/entry-edit.test.jsx > TEST-F11-10 (UI) — edit/delete entry on goal detail page > 400 out of template range: shows the message under the field and stays in edit mode 122ms
+ ✓ src/tests/entry-edit.test.jsx > TEST-F11-10 (UI) — edit/delete entry on goal detail page > 409: tells the user the entry can no longer be edited and reloads the list 67ms
+ ✓ src/tests/streak.test.jsx > TEST-F13-10 (UI) — streak on goal detail page > 10b: recording an entry reloads the streak without a page reload 113ms
+ ✓ src/tests/streak.test.jsx > TEST-F13-10 (UI) — streak on goal detail page > 10c: when the streak request fails both fields show "–" and the rest of the page works 10ms
+ ✓ src/tests/goal-edit.test.jsx > TEST-F10-10 (UI) — edit goal on goal detail page > shows the Edit goal button only for an active goal 243ms
+ ✓ src/tests/goal-edit.test.jsx > TEST-F10-10 (UI) — edit goal on goal detail page > opens a form prefilled with the current target and end date 40ms
+ ✓ src/tests/summary.test.jsx > TEST-F14-10 (UI) — summary card on goal detail page > 10b: Apply sends the chosen range and shows the new values; Reset asks for the default range 101ms
+ ✓ src/tests/summary.test.jsx > TEST-F14-10 (UI) — summary card on goal detail page > 10c: a 400 "before from" shows the translated message and keeps the previous summary 38ms
+ ✓ src/tests/summary.test.jsx > TEST-F14-10 (UI) — summary card on goal detail page > 10d: when the summary request fails the card says "Summary is unavailable." and the rest of the page works 13ms
+ ✓ src/tests/entry-edit.test.jsx > TEST-F11-10 (UI) — edit/delete entry on goal detail page > deletes after confirmation: row disappears and progress is refreshed 37ms
+ ✓ src/tests/entry-edit.test.jsx > TEST-F11-10 (UI) — edit/delete entry on goal detail page > does not delete when the confirmation is dismissed 23ms
+ ✓ src/tests/entry-edit.test.jsx > TEST-F11-10 (UI) — edit/delete entry on goal detail page > 409 on delete: shows the same message and reloads the list 33ms
+ ✓ src/tests/summary.test.jsx > TEST-F14-10 (UI) — summary card on goal detail page > 10e: recording an entry reloads the summary with the range that is currently filtered 85ms
+ ✓ src/tests/journey.test.jsx > Complete Journey Tests (UI -> API -> DB Simulation) > PM Journey: เข้าสู่ระบบ -> เปิดหน้า Templates -> สร้างแม่แบบสำเร็จ -> เห็นในรายการ 193ms
+ ✓ src/tests/journey.test.jsx > Complete Journey Tests (UI -> API -> DB Simulation) > Participant Journey: ดูเป้าหมาย -> สร้างเป้าหมาย -> เข้าดูความคืบหน้า -> บันทึก entry 65ms
+ ✓ src/tests/goal-edit.test.jsx > TEST-F10-10 (UI) — edit goal on goal detail page > saves: sends PATCH with the new values, closes the form, shows the new target and progress 129ms
+ ✓ src/tests/goal-edit.test.jsx > TEST-F10-10 (UI) — edit goal on goal detail page > Cancel closes the form without calling the API 38ms
+ ✓ src/tests/goal-edit.test.jsx > TEST-F10-10 (UI) — edit goal on goal detail page > 400 on target_minutes: shows the translated message under the field and stays open 56ms
+ ✓ src/tests/goal-edit.test.jsx > TEST-F10-10 (UI) — edit goal on goal detail page > 400 on end_date in the past: says "end date", not "start date" 32ms
+ ✓ src/tests/goal-edit.test.jsx > TEST-F10-10 (UI) — edit goal on goal detail page > 409: tells the user the goal has ended, closes the form and reloads the goal 39ms
+ ✓ src/tests/messages.test.js > friendlyFieldError (UI polish) > บอกช่วงที่ถูกต้องเมื่อรู้ template 1ms
+ ✓ src/tests/messages.test.js > friendlyFieldError (UI polish) > ไม่มี template ก็ยังได้ข้อความที่อ่านรู้เรื่อง 0ms
+ ✓ src/tests/messages.test.js > friendlyFieldError (UI polish) > แปลข้อความเทคนิค ไม่เหลือชื่อ field ภายใน 0ms
+ ✓ src/tests/messages.test.js > friendlyFieldError (UI polish) > แปลข้อความเพดาน target_minutes (bug #42) 0ms
+ ✓ src/tests/messages.test.js > friendlyFieldError (UI polish) > TEST-F10-11: "must not be in the past" แปลตาม field (end_date ไม่ใช่ "start date") 0ms
+ ✓ src/tests/messages.test.js > friendlyFieldError (UI polish) > TEST-F10-11: เพดาน target_minutes แปลได้ผ่าน friendlyFields 0ms
+ ✓ src/tests/messages.test.js > friendlyFieldError (UI polish) > TEST-F09-11: ข้อความตรวจข้ามกันของ min/max ของแม่แบบ 0ms
+ ✓ src/tests/messages.test.js > friendlyFieldError (UI polish) > ข้อความที่ไม่รู้จักแสดงตามเดิม และแปลทั้งชุด field ได้ 0ms
+ ✓ src/tests/messages.test.js > friendlyFieldError (UI polish) > TEST-F14-10f: ข้อความ 400 ของสรุป (F-14 S-16) แปลเป็นภาษาอังกฤษ ไม่แสดงข้อความภายใน 0ms
+ ✓ src/tests/components.test.jsx > StateFeedback Components (AC-UI-05) > renders LoadingSpinner with default and custom message 39ms
+ ✓ src/tests/components.test.jsx > StateFeedback Components (AC-UI-05) > renders EmptyState with message and action button 15ms
+ ✓ src/tests/components.test.jsx > StateFeedback Components (AC-UI-05) > renders ErrorAlert with retry option 8ms
+
+ Test Files  11 passed (11)
+      Tests  67 passed (67)
+   Start at  21:14:04
+   Duration  2.58s (transform 419ms, setup 1.31s, import 1.70s, tests 4.59s, environment 6.07s)
+
+exit=0

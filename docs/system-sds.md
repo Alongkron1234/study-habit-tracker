@@ -1,10 +1,10 @@
 # System-Level SDS (Part C)
 
-**ผลิตภัณฑ์:** Study Habit Tracker | **เวอร์ชัน:** 0.2 (ร่าง) | **อ้างอิง:** SRS v0.2, `features.md`, `traceability.md`
-**วันที่:** 2026-11-07
+**ผลิตภัณฑ์:** Study Habit Tracker | **เวอร์ชัน:** 0.3 | **อ้างอิง:** SRS v0.3, `features.md`, `traceability.md`, `known-defects.md`
+**วันที่:** 2026-12-12
 
 เอกสารนี้อธิบายการออกแบบระดับทั้งระบบ รายละเอียดของแต่ละ feature (endpoint, AC, test) อยู่ใน contract ของ feature นั้นที่ `docs/sprints/sprint-N/`
-ส่วนที่ระบุว่า **"ทำแล้ว"** ตรงกับโค้ดบน `sprint-1-staging` ส่วนที่ระบุว่า **"แผน"** ยังไม่ได้ implement และจะยืนยันใน contract ของ feature นั้น
+ส่วนที่ระบุว่า **"ทำแล้ว"** ตรงกับโค้ดบน `main` @`d5b63aa` (tag `v3.0-sprint3`)
 
 ## 1. สถาปัตยกรรมและ stack
 
@@ -18,7 +18,7 @@
 | Session | `express-session` เก็บใน Postgres ผ่าน `connect-pg-simple` | ทำแล้ว |
 | รหัสผ่าน | `bcrypt` (10 rounds) | ทำแล้ว |
 | ทดสอบ | Jest + supertest (unit, API/DB integration); E2E สำหรับ journey หลักเลือกเครื่องมือใน contract ของ UI | Jest (backend) และ Vitest + React Testing Library (frontend) ทำแล้ว; เทสต์ journey ของ UI ใช้ mock API ยังไม่มี E2E อัตโนมัติ |
-| Container / Deploy | Docker, GCP (ดู §7) | แผน (Lab 5) |
+| Container / Deploy | Docker (multi-stage), Cloud Run, Cloud SQL, GitHub Actions (ดู §7) | ทำแล้ว (Lab 5) |
 
 สเปกวิชา §5.1 ให้เลือก stack เองและให้อธิบายเหตุผลที่นี่ (ไม่ต้องตรงกับ Lab 1–4)
 
@@ -41,6 +41,7 @@
 │ (Vite)       │  cookie       │  (requireAuth/Role/Owned) │            │ templates    │
 │ - หน้าจอ     │ ◀──────────── │ → routes → SQL            │ ◀───────── │ goals        │
 │ - เรียก API  │   JSON        │ → error handler           │            │ entries      │
+│              │               │                           │            │ reminders    │
 └──────────────┘               └───────────────────────────┘            │ session      │
   dev: Vite proxy /api → :3000   ไฟล์ static ของ SPA เสิร์ฟจาก Express    └──────────────┘
   prod: ไฟล์ static เสิร์ฟจาก Express (container เดียว)
@@ -56,8 +57,8 @@
 
 ```
 backend/src/  app.js (createApp) · index.js (listen) · db/ (pool, migrate, migrations/, seeds/)
-              middleware/ (auth.js, errors.js) · routes/ (auth, templates, goals, entries)
-backend/tests/  persistence · auth · rbac · templates · goals · entries · validate (+ helpers/)
+              middleware/ (auth.js, errors.js) · routes/ (auth, templates, goals, entries, reminders) · lib/ (validate, dates, goal-update, streak, summary)
+backend/tests/  เทสต์ต่อ feature (auth, rbac, templates, goals, entries, streak, summary, reminders, perf และอื่นๆ) (+ helpers/)
 frontend/       src/ (api/ context/ components/ pages/ config/ tests/) · vite.config.js (proxy /api)
 docs/           เอกสารทั้งหมด · docs/sprints/sprint-N/ contract และ evidence
 ```
@@ -68,7 +69,7 @@ docs/           เอกสารทั้งหมด · docs/sprints/sprint-N
 
 | กฎ | API (app) | ฐานข้อมูล | สถานะ |
 |---|---|---|---|
-| BR-01 1 entry ต่อวัน สะสมนาทีได้ (รวม NFR-05 คำขอพร้อมกัน) | upsert คำสั่งเดียว บวกนาทีเมื่อวันซ้ำ เกินเพดานรายวันตอบ 400 (SRS v0.3, Lab 7 #60) | `UNIQUE(goal_id, entry_date)` | v1.0 ทำแล้ว (F-05, PR #10); การสะสมรอ implement ใน Lab 7 |
+| BR-01 1 entry ต่อวัน สะสมนาทีได้ (รวม NFR-05 คำขอพร้อมกัน) | upsert คำสั่งเดียว บวกนาทีเมื่อวันซ้ำ เกินเพดานรายวันตอบ 400 (SRS v0.3, Lab 7 #60) | `UNIQUE(goal_id, entry_date)` | ทำแล้ว (F-05 v1.1, PR #62) |
 | BR-02 ช่วงค่า entry | ตรวจจำนวนเต็ม อยู่ในช่วงของแม่แบบ | CHECK minutes 1–960, template min ≥ 1 และ max ≤ 960 | DB และ API ทำแล้ว (F-03, F-05) |
 | BR-03 ช่วงวันที่ของ entry | ตรวจในช่วงเป้าหมาย ไม่อนาคต ย้อนหลังไม่เกิน 7 วัน | ไม่มี (ขึ้นกับวันปัจจุบัน) | ทำแล้ว (F-05, PR #10) |
 | BR-04 เงื่อนไขเป้าหมาย | ยอดเป็นจำนวนเต็มบวก วันเริ่มไม่ก่อนวันนี้ ระยะไม่เกิน 365 วัน | CHECK target_minutes > 0, end_date ≥ start_date | DB และ API ทำแล้ว (F-04, PR #9) |
@@ -80,19 +81,20 @@ docs/           เอกสารทั้งหมด · docs/sprints/sprint-N
 
 ### 1.5 กลยุทธ์การทดสอบ (สรุป)
 - **Unit:** ตรรกะล้วน เช่น คำนวณความคืบหน้า กฎวันที่ (เขียนเป็นฟังก์ชันบริสุทธิ์เพื่อทดสอบง่าย)
-- **API/DB integration:** supertest กับ Postgres จริง (`TEST_DATABASE_URL`) ครอบคลุมสิทธิ์ ownership constraint และ persistence ทำแล้วสำหรับ F-01, F-02, F-07
+- **API/DB integration:** supertest กับ Postgres จริง (`TEST_DATABASE_URL`) ครอบคลุมสิทธิ์ ownership constraint และ persistence ทุก feature; ผลล่าสุดที่ `d5b63aa`: backend 484/484, frontend 67/67 (`docs/sprints/sprint-3/evidence/final-*-run-d5b63aa.txt`)
 - **UI/E2E:** journey หลัก (login → สร้างเป้า → บันทึก → ดูความคืบหน้า) และกรณีถูกปฏิเสธ เลือกเครื่องมือใน contract ของ UI
 - ทุก endpoint ที่ป้องกันต้องอยู่ในรายการทดสอบ 401 ของ `backend/tests/rbac.test.js` (regression ของ NFR-01)
 
 ## 2. โมเดลข้อมูล
 
-### 2.1 Entities และความสัมพันธ์ (ทำแล้ว — `001_initial_schema.sql`, `002_session_store.sql`)
+### 2.1 Entities และความสัมพันธ์ (ทำแล้ว — `001_initial_schema.sql`, `002_session_store.sql`, `003_goal_reminders.sql`)
 
 ```
 users 1 ──< activity_templates   (created_by)      PM สร้างแม่แบบ
 users 1 ──< goals                (user_id)         Participant เป็นเจ้าของเป้าหมาย
 activity_templates 1 ──< goals   (template_id)
 goals 1 ──< habit_entries        (goal_id)         entry สังกัดเป้าหมาย (เจ้าของ = goals.user_id)
+goals 1 ──< goal_reminders         (goal_id)         ตารางเตือนประจำสัปดาห์ของเป้าหมาย (F-15)
 session, schema_migrations       ตารางระบบ (ไม่มี FK)
 ```
 
@@ -102,6 +104,7 @@ session, schema_migrations       ตารางระบบ (ไม่มี FK
 | `activity_templates` | id, created_by→users, name, unit, min_value, max_value, is_archived | min_value 1–960, max_value ≥ min_value และ ≤ 960, unit default 'minutes' |
 | `goals` | id, user_id→users, template_id→templates, target_minutes, start_date, end_date, status | target_minutes > 0, end_date ≥ start_date, status IN ('active','ended'), partial UNIQUE (user_id, template_id) WHERE status='active' |
 | `habit_entries` | id, goal_id→goals, entry_date, minutes | minutes 1–960, **UNIQUE(goal_id, entry_date)** |
+| `goal_reminders` | id, goal_id→goals, day_of_week, remind_time, created_at | day_of_week 1–7 (1 = จันทร์), **UNIQUE(goal_id, day_of_week, remind_time)**, เวลาเป็นเวลา Asia/Bangkok |
 | `session` | sid, sess, expire | PRIMARY KEY(sid), index บน expire |
 | `schema_migrations` | filename, applied_at | PRIMARY KEY(filename) |
 
@@ -125,9 +128,9 @@ session, schema_migrations       ตารางระบบ (ไม่มี FK
 |---|---|---|---|
 | `/login` | สาธารณะ | ฟอร์ม username/password | UI-01 |
 | `/dashboard` | ทุกบทบาทที่ login | ข้อมูลผู้ใช้ + ปุ่มลัดตามบทบาท | UI-01 |
-| `/templates` | PM | รายการแม่แบบของตน + ฟอร์มสร้าง | F-03 |
+| `/templates` | PM | รายการแม่แบบของตน + ฟอร์มสร้าง แก้ไข และเก็บถาวร | F-03, F-09 |
 | `/goals` | Participant | รายการเป้าหมายของตน + ฟอร์มตั้งเป้าจากแม่แบบ (เลือกแม่แบบที่ใช้ได้ในฟอร์มนี้) | F-04 |
-| `/goals/:id` | Participant (เจ้าของ) | ความคืบหน้า (ยอดรวม %) ประวัติ entry (ใหม่ → เก่า) ฟอร์มบันทึกรายวัน | F-05, F-06 |
+| `/goals/:id` | Participant (เจ้าของ) | แก้เป้าหมาย, ความคืบหน้าและ streak, ตารางเตือน, สรุปและกรองตามช่วงวันที่, ฟอร์มบันทึกรายวัน, ประวัติ entry (แก้/ลบได้ตามเงื่อนไข) | F-05, F-06, F-10, F-11, F-13, F-14, F-15 |
 | `/unauthorized` | ที่ login แล้ว | หน้า 403 เมื่อ role เข้า route นั้นไม่ได้ | UI-01 |
 
 - โครงหน้า (Navbar) มีชื่อ/บทบาทผู้ใช้ ปุ่ม logout และเมนูตามบทบาท (PM เห็น Templates, Participant เห็น My Goals) หลัง login ไป `/dashboard` หรือหน้าที่ตั้งใจเข้าถ้า role เข้าได้
@@ -166,17 +169,29 @@ session, schema_migrations       ตารางระบบ (ไม่มี FK
 | `POST /api/goals/:id/entries` | Participant (เจ้าของ) | F-05 | ทำแล้ว (PR #10) |
 | `GET /api/goals/:id/entries` | Participant (เจ้าของ) | F-06 | ทำแล้ว (PR #10) |
 | `GET /api/goals/:id/progress` | Participant (เจ้าของ) | F-06 | ทำแล้ว (PR #10) |
+| `PATCH /api/templates/:id` | PM (เจ้าของ) | F-09 | ทำแล้ว |
+| `POST /api/templates/:id/archive` | PM (เจ้าของ) | F-09 | ทำแล้ว |
+| `PATCH /api/goals/:id` | Participant (เจ้าของ) | F-10 | ทำแล้ว |
+| `PATCH /api/goals/:id/entries/:entryId` | Participant (เจ้าของ) | F-11 | ทำแล้ว |
+| `DELETE /api/goals/:id/entries/:entryId` | Participant (เจ้าของ) | F-11 | ทำแล้ว |
+| `GET /api/goals/:id/streak` | Participant (เจ้าของ) | F-13 | ทำแล้ว |
+| `GET /api/goals/:id/summary` | Participant (เจ้าของ) | F-14 | ทำแล้ว |
+| `GET /api/goals/:id/reminders` | Participant (เจ้าของ) | F-15 | ทำแล้ว |
+| `POST /api/goals/:id/reminders` | Participant (เจ้าของ) | F-15 | ทำแล้ว |
+| `DELETE /api/goals/:id/reminders/:reminderId` | Participant (เจ้าของ) | F-15 | ทำแล้ว |
+| `GET /health` | สาธารณะ | F-07 | ทำแล้ว |
+| `GET /api/ready` | สาธารณะ | Lab 5 | ทำแล้ว |
 
-endpoint ทั้ง 11 ตัวทำแล้ว รูปแบบ request/response และรหัสสถานะที่แน่นอนอยู่ใน contract ของแต่ละ feature: `docs/sprints/sprint-1/F-01-F-02-auth-rbac.md`, `F-03-F-04-templates-goals.md`, `F-05-F-06-entry-progress.md`
+รูปแบบ request/response และรหัสสถานะที่แน่นอนอยู่ใน contract ของแต่ละ feature ใน `docs/sprints/sprint-1/`, `sprint-2/` และ `sprint-3/`
 
 ### 4.3 รูปแบบ error ที่ปลอดภัย (NFR-06) — ทำแล้ว
 ทุก error ตอบ `{ "error": "<ข้อความคงที่ตามสถานะ>" }` เท่านั้น: 400 `Bad Request`, 401 `Unauthorized`, 403 `Forbidden`, 404 `Not Found`, 5xx `Internal Server Error` (login ผิดใช้ `Invalid username or password`)
 ไม่ส่ง stack trace, SQL หรือ `err.message` ของ library รายละเอียดจริง log ฝั่งเซิร์ฟเวอร์เฉพาะ 5xx
-**ข้อกำหนดที่ต้องตัดสินใน F-03/F-05:** error ของการตรวจกฎธุรกิจ (เช่น ค่านอกช่วง) ต้องบอกผู้ใช้ได้ว่าผิดข้อไหน จึงอาจเพิ่มฟิลด์ที่ปลอดภัย เช่น `"fields": { "minutes": "..." }` โดยข้อความต้องมาจากรายการคงที่ ไม่ใช่ข้อความภายใน
+error ของการตรวจข้อมูลและกฎธุรกิจเพิ่มฟิลด์ที่ปลอดภัย เช่น `"fields": { "minutes": "..." }` โดยข้อความมาจากรายการคงที่ ไม่ใช่ข้อความภายใน
 
 ## 5. บทบาทและสิทธิ์
 
-หนึ่งบัญชีมีหนึ่งบทบาท (SRS §2) บัญชีมาจาก seed บทบาทและ id มาจาก session ฝั่งเซิร์ฟเวอร์เสมอ ไม่รับจากผู้ใช้
+หนึ่งบัญชีมีหนึ่งบทบาท (SRS §2) บัญชีในเครื่องมาจาก seed บัญชีบนคลาวด์สร้างด้วย `create-user.js` บทบาทและ id มาจาก session ฝั่งเซิร์ฟเวอร์เสมอ ไม่รับจากผู้ใช้
 
 ### 5.1 Permission matrix
 
@@ -187,7 +202,8 @@ endpoint ทั้ง 11 ตัวทำแล้ว รูปแบบ request/
 | สร้างแม่แบบ | 401 | **403** | ได้ | – |
 | ดูรายการแม่แบบ | 401 | ได้ (ที่ใช้ได้) | ได้ (ที่ตนสร้าง) | ตามบทบาท |
 | ตั้งเป้าหมาย / ดูรายการเป้าหมายของตน | 401 | ได้ | **403** | ของตนเอง |
-| ดู/บันทึก entry และความคืบหน้าของเป้าหมาย | 401 | ได้เฉพาะเจ้าของ (ของคนอื่น → **404**) | **403** | ของเจ้าของเท่านั้น |
+| แก้/เก็บถาวรแม่แบบ | 401 | **403** | ได้เฉพาะเจ้าของ (ของคนอื่น → **404**) | แม่แบบของตน |
+| ดู/แก้เป้าหมาย, entry, ความคืบหน้า, streak, สรุป และตารางเตือน | 401 | ได้เฉพาะเจ้าของ (ของคนอื่น → **404**) | **403** | ของเจ้าของเท่านั้น |
 
 ### 5.2 การบังคับที่ backend (ทำแล้ว — `middleware/auth.js`)
 ลำดับ `requireAuth` → `requireRole(...)` → `ownedBy(loader)` และ query ที่กรองด้วยผู้ใช้ปัจจุบัน
@@ -198,7 +214,7 @@ endpoint ทั้ง 11 ตัวทำแล้ว รูปแบบ request/
 | role ไม่พอ | 403 | BR-07, BR-08 |
 | ทรัพยากรเป็นของ Participant คนอื่น | 404 | ไม่ยืนยันว่ามีข้อมูลของคนอื่น (BR-08) |
 
-ตรวจด้วย `backend/tests/rbac.test.js` ซึ่งทดสอบ middleware กับ route ทดสอบ การทดสอบกับ endpoint จริงเกิดใน contract ของ F-03 ถึง F-06
+ตรวจด้วย `backend/tests/rbac.test.js` (ทุก endpoint ที่ป้องกันอยู่ในรายการทดสอบ 401) และเทสต์สิทธิ์ของแต่ละ feature
 
 ## 6. การยืนยันตัวตน (ทำแล้ว — F-01, `routes/auth.js`)
 
@@ -206,7 +222,7 @@ endpoint ทั้ง 11 ตัวทำแล้ว รูปแบบ request/
 |---|---|
 | รหัสผ่าน (NFR-02) | `bcrypt` 10 rounds เก็บเฉพาะ hash ไม่เก็บ plaintext |
 | Login (FR-01) | username + password ผิดทุกกรณีตอบ 401 ข้อความเดียวกัน (กัน enumeration) ไม่พบ username ก็เทียบกับ hash หลอกเพื่อให้เวลาตอบใกล้เคียงกัน |
-| Session (NFR-03) | เก็บในตาราง `session` ส่ง session id ผ่าน cookie `connect.sid` (`HttpOnly`, `SameSite=Lax`, `Secure` เมื่อ `NODE_ENV=production`) อายุ **คงที่ 8 ชม.นับจาก login** (`SESSION_TTL_HOURS`, ไม่ต่ออายุเมื่อใช้งาน) |
+| Session (NFR-03) | เก็บในตาราง `session` ส่ง session id ผ่าน cookie `connect.sid` (`HttpOnly`, `SameSite=Lax`, `Secure` ตาม `COOKIE_SECURE` หรือเมื่อ `NODE_ENV=production`) อายุ **คงที่ 8 ชม.นับจาก login** (`SESSION_TTL_HOURS`, ไม่ต่ออายุเมื่อใช้งาน) |
 | กัน session fixation | ออก session id ใหม่ (`regenerate`) ทุกครั้งที่ login สำเร็จ |
 | ผู้ใช้ปัจจุบัน (FR-03) | `GET /api/auth/me` คืน `{id, username, role}` จาก session |
 | Logout (FR-02) | ทำลายแถวใน `session` และลบ cookie ใช้ cookie เดิมต่อไม่ได้ (401) |
@@ -221,7 +237,9 @@ endpoint ทั้ง 11 ตัวทำแล้ว รูปแบบ request/
 | `DATABASE_URL` | connection string ของ Postgres | บังคับ |
 | `SESSION_SECRET` | key ลงนาม cookie | บังคับ แอปไม่เริ่มถ้าไม่ตั้ง |
 | `SESSION_TTL_HOURS` | อายุ session (ค่าเริ่มต้น 8) | NFR-03 |
-| `APP_PORT` | port ของ Express (ค่าเริ่มต้น 3000) | |
+| `PORT` / `APP_PORT` | port ของ Express (ค่าเริ่มต้น 3000) | Cloud Run กำหนด `PORT` |
+| `COOKIE_SECURE` | บังคับค่า `Secure` ของ cookie | `true` บน Cloud Run |
+| `DB_POOL_MAX` | จำนวน connection สูงสุดต่อ instance | Cloud Run ตั้ง 5 |
 | `TZ` | เขตเวลา `Asia/Bangkok` | กฎวันที่ (A-02) |
 | `NODE_ENV` | `production` → cookie `Secure` | |
 | `TEST_DATABASE_URL` | DB สำหรับเทสต์เท่านั้น | เทสต์ไม่ fallback ไป `DATABASE_URL` เพื่อกันลบข้อมูลจริง |
@@ -234,29 +252,23 @@ endpoint ทั้ง 11 ตัวทำแล้ว รูปแบบ request/
 ### 7.3 การรันในเครื่อง
 `backend`: `npm install` → ตั้ง `.env` → `npm run migrate` → `npm run seed` → `npm run dev` (ดูรายละเอียดใน README) `frontend`: `npm install` → `npm run dev` (Vite) ตั้ง proxy `/api` ไป `http://localhost:3000`
 
-### 7.4 แผน Docker และ GCP (NFR-10, Lab 5 — **ยังไม่ได้ทำ**)
+### 7.4 Docker และ GCP (NFR-10, Lab 5 — ทำแล้ว)
 
-| ส่วน | แผน |
+| ส่วน | ที่ใช้จริง |
 |---|---|
-| อิมเมจ | Docker multi-stage: build frontend (Vite) แล้วให้ Express เสิร์ฟไฟล์ static ได้ container เดียว config มาจาก environment variable ไม่ฝังในอิมเมจ |
-| Compute | Cloud Run (container ไม่เก็บสถานะ เหมาะกับ session ที่เก็บใน Postgres) |
-| ฐานข้อมูล | Cloud SQL for PostgreSQL (ข้อมูลอยู่รอดหลังรีสตาร์ต/ deploy ใหม่ ตาม NFR-04) |
-| Secret | Secret Manager สำหรับ `SESSION_SECRET` และรหัสผ่านฐานข้อมูล |
-| Registry / CI-CD | Artifact Registry + GitHub Actions: build + เทสต์บน PR, deploy จาก `main` ผ่าน pipeline (ตาม Lab 5) |
-| Migration | รัน `npm run migrate` เป็นขั้นตอนของ release ก่อนเปิดรับ traffic |
+| อิมเมจ | Docker multi-stage (`node:20-alpine`): build frontend (Vite) แล้วให้ Express เสิร์ฟไฟล์ static ได้ container เดียว |
+| Compute | Cloud Run service `study-habit` (region `asia-southeast1`) |
+| ฐานข้อมูล | Cloud SQL for PostgreSQL 16 `study-habit-pg` (ข้อมูลอยู่รอดหลัง deploy ใหม่ ตาม NFR-04) |
+| Secret | Secret Manager: `DATABASE_URL`, `SESSION_SECRET` และรหัสผ่านของบัญชีบนคลาวด์ |
+| CI-CD | GitHub Actions: `ci-docker.yml` เทสต์และ build บน PR, `deploy.yml` deploy เมื่อ push เข้า `main` (Workload Identity Federation ไม่ใช้ key file) |
+| Migration | Cloud Run job `study-habit-migrate` รันก่อนอัปเดต service ถ้าล้มเหลวจะไม่ deploy |
+| Proxy / pool | `trust proxy` = 1, `DB_POOL_MAX` = 5 |
 
-รายละเอียดการเข้าถึง GCP จะได้จากคำแนะนำของ Lab 5 แผนนี้จะปรับตามนั้น สิ่งที่ต้องทำตอน deploy ที่รู้ล่วงหน้า:
-- ตั้ง `app.set('trust proxy', 1)` เมื่ออยู่หลัง load balancer ของ Cloud Run มิฉะนั้น cookie `Secure` ของ session อาจไม่ถูกตั้ง (ปัจจุบันยังไม่ได้ตั้ง)
-- ตั้งค่า pool ของ `pg` ให้เหมาะกับ Cloud SQL (จำนวน connection ต่อ instance)
+รายละเอียดชื่อ resource, การ rollback และการ deploy อยู่ใน `docs/labs/lab-05/deployment.md`
 
 ## 8. ช่องว่างที่รู้ตอนนี้ (Known gaps)
 
-| # | ช่องว่าง | แนวทาง |
-|---|---|---|
-| G-1 | SRS §8 ระบุแม่แบบ seed 2 รายการ แต่ `seed.js` สร้างแม่แบบ "Reading Practice" 1 รายการ | ปรับ seed ให้มี 2 รายการ หรือปรับ SRS (บันทึกเป็นการเปลี่ยนที่มีเหตุผล) |
-| G-2 | seed สร้างเป้าหมายที่เริ่มย้อนหลัง 7 วันเพื่อโชว์ประวัติ ซึ่งขัด BR-04 (วันเริ่มต้องไม่ก่อนวันนี้) ถ้านับเป็นข้อมูลปกติ | BR-04 บังคับที่ชั้น API ตอนสร้าง ไม่ใช่ที่ DB และ seed ข้าม API จึงสร้างได้ ควรบันทึกใน contract หรือปรับ BR-04 ตาม Q-02 ของ SRS |
-| G-3 | ยังไม่มี `trust proxy` (ทำใน Lab 5) และ E2E อัตโนมัติ (เทสต์ journey ของ UI ใช้ mock API; ยืนยันกับ backend จริงด้วยการกดทดสอบมือ) ส่วน type parser ของ DATE ทำแล้วใน F-04 | Lab 5 / Sprint 2 |
-| G-4 | `seed.js` hash รหัสผ่านและเขียนทับทุกครั้งที่รัน (ข้อเสนอจาก review PR #7) | ติดตามเป็น issue แยก ไม่บล็อก Deliverable 1 |
+ทะเบียน defect และ technical debt ฉบับล่าสุดอยู่ใน `docs/known-defects.md`
 
 ## 9. ประวัติการแก้ไข
 
@@ -265,3 +277,4 @@ endpoint ทั้ง 11 ตัวทำแล้ว รูปแบบ request/
 | 0.0 | 2026-11-02 | โครงเปล่า | เริ่มทำ |
 | 0.1 | 2026-11-07 | เขียนครบ §1–§8 จาก schema, contract F-01/F-02, F-07/F-08 ที่ merge แล้ว และ SRS v0.2 | ส่ง Deliverable 1 |
 | 0.2 | 2026-11-07 | ปรับสถานะให้ตรงโค้ดหลัง merge F-03–F-06 และ UI-01 (PR #9, #10, #11): endpoint ทั้งหมด, หน้าจอ, โครงโค้ด, ข้อจำกัดเรื่อง E2E | ให้เอกสารตรงกับ `sprint-1-staging` |
+| 0.3 | 2026-12-12 | ปรับให้ตรง `main` @`d5b63aa`: ตาราง `goal_reminders`, endpoint ของ Sprint 2–3, หน้าจอ, การ deploy จริง, ย้ายช่องว่างไป `known-defects.md` | เอกสารค้างที่ Sprint 1 |

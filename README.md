@@ -9,11 +9,12 @@
 
 | รายการ | สถานะ |
 |---|---|
-| SRS v0.2 | ร่างแล้ว (`docs/srs.md`) |
-| Feature inventory + traceability | ร่างแล้ว |
-| แผน 3 sprint | ร่างแล้ว |
-| System-Level SDS | v0.2 ตรงกับโค้ดบน staging (ส่วนที่ยังเป็นแผน เช่น Docker/GCP ระบุไว้ในเอกสาร) |
-| Sprint 1 | feature ครบ (F-01 ถึง F-08 และ UI-01) merge เข้า `sprint-1-staging` แล้ว เทสต์ผ่าน (backend 171, frontend 12); เหลือ release PR เข้า `main` และติด tag |
+| Release ล่าสุด | `v3.0-sprint3` (`main` @`d5b63aa`) |
+| Feature | Sprint 1–3 (F-01 ถึง F-15 และ UI-01) release แล้ว |
+| เทสต์อัตโนมัติ | backend 484, frontend 67 ผ่านทั้งหมดที่ `d5b63aa` |
+| Deploy | Cloud Run + Cloud SQL: https://study-habit-111716415181.asia-southeast1.run.app (URL อีกแบบของ service เดียวกัน: https://study-habit-d2p2wkaucq-as.a.run.app) |
+| UAT อิสระของ release ล่าสุด | ทีม SO ผ่าน: A 8/8, B 4/4, C 9/9 |
+| Defect และ technical debt | `docs/known-defects.md` |
 
 ## เอกสาร
 
@@ -24,7 +25,8 @@
 | Traceability | `docs/traceability.md` |
 | System-Level SDS | `docs/system-sds.md` |
 | แผน 3 sprint | `docs/sprints/plan.md` |
-| Contract ของ Sprint 1 | `docs/sprints/sprint-1/` |
+| Contract ของ Sprint 1–3 | `docs/sprints/sprint-1/`, `sprint-2/`, `sprint-3/` |
+| Known defects และ debt | `docs/known-defects.md` |
 | หลักฐาน Lab 5–7 | `docs/labs/` |
 | ขั้นตอนทำงานของทีม | `docs/workflow.md` |
 | การมีส่วนร่วมของทีม | `docs/contributions.md` |
