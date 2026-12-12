@@ -6,10 +6,10 @@
 
 | Issue | อาการ | สถานะ | การแก้ | Re-test |
 |---|---|---|---|---|
-| #37 (UAT Lab 6, SO-F01) | login พาไป route ที่จำไว้โดยไม่เช็ก role (Participant เจอ 403) | ปิดแล้ว | PR #38, #39 | เทสต์อัตโนมัติผ่าน; ทีม SO re-test ผ่าน 4/4 ที่ `9a3204d` (Lab 6) และอีกครั้งที่ `v3.0-sprint3` (B-1..B-4, 2026-12-11) |
+| #37 (UAT Lab 6, SO-F01) | login พาไป route ที่จำไว้โดยไม่เช็ก role (Participant เจอ 403) | ปิดแล้ว | PR #38, #39 | ทีม SO re-test ผ่าน 4/4 (B-1..B-4) |
 | #42 (F-04) | `POST /api/goals` ตอบ 500 เมื่อ `target_minutes` เกินช่วง INTEGER | ปิดแล้ว | PR #47, release PR #52 | เทสต์อัตโนมัติผ่าน |
 
-ไม่มี defect ที่เปิดค้างใน GitHub Issues ณ วันที่ข้างต้น (issue #23 ที่เปิดอยู่เป็นงานปฏิบัติการและเอกสารของ Lab 5) UAT อิสระของ `v3.0-sprint3` โดยทีม SO (2026-12-11 และ 2026-12-12) ผ่าน 21/21 ไม่พบ defect ใหม่ (`docs/labs/lab-06/final-retest.md`)
+ไม่มี defect ที่เปิดค้างใน GitHub Issues ณ วันที่ข้างต้น (issue #23 ที่เปิดอยู่เป็นงานปฏิบัติการและเอกสารของ Lab 5) UAT อิสระของ v3.0-sprint3 ไม่พบ defect ใหม่
 
 ## 2. Technical debt และข้อจำกัด
 
